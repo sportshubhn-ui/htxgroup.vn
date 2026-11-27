@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="320" height="90">
+  <rect width="320" height="90" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <g transform="translate(18, 15)">
+    <path d="M10 45 C15 30, 25 20, 35 30 C45 40, 50 25, 55 15 C55 30, 45 50, 35 45 C25 40, 20 50, 10 45 Z" fill="#007791"/>
+    <path d="M15 52 C25 46, 35 52, 45 46 C50 43, 53 45, 55 42" stroke="#10B981" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="84" y="34" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="900" fill="#0F2D59">BÌNH LỤC QUẢNG TÂY</text>
+  <text x="84" y="49" font-family="'Segoe UI', Arial, sans-serif" font-size="9" font-weight="700" fill="#047857">TÀI NGUYÊN KÊNH ĐÀO</text>
+  <text x="84" y="64" font-family="'Segoe UI', Arial, sans-serif" font-size="8" font-weight="600" fill="#64748B">Guangxi Pinglu Canal Resources</text>
+</svg>

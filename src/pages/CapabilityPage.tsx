@@ -7,8 +7,7 @@ import {
   ShieldCheck,
   Warehouse,
   Wrench,
-  ChevronRight,
-  AlertCircle
+  ChevronRight
 } from 'lucide-react'
 
 export function CapabilityPage() {
@@ -92,33 +91,97 @@ export function CapabilityPage() {
           </div>
 
           <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-            Hồ sơ năng lực (Profile) bản chuẩn bị cho công tác đấu thầu và hợp tác doanh nghiệp bao gồm: Giới thiệu pháp nhân, năng lực tài chính, danh mục thiết bị, quy trình tiếp nhận xử lý phế thải và danh mục vật liệu cung ứng.
+            Hồ sơ năng lực (Profile) bản chuẩn bị cho công tác đấu thầu và hợp tác doanh nghiệp bao gồm: Giới thiệu pháp nhân, 2 lĩnh vực kinh doanh cốt lõi (Xử lý chất thải xây dựng tại bãi Ngõ 46 Liên Mạc & Phân phối VLXD cát đá xi măng bê tông), danh mục thiết bị cơ giới và các đối tác chiến lược tiêu biểu.
           </p>
 
-          <div className="p-4 bg-gray-50 rounded-2xl border border-gray-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="p-4 bg-emerald-50/70 rounded-2xl border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <strong className="text-sm font-bold text-gray-900 block">
+              <strong className="text-sm font-bold text-emerald-950 block">
                 Profile Doanh Nghiệp Hành Tinh Xanh (Green Planet) 2026
               </strong>
-              <span className="text-xs text-gray-500">
-                Định dạng: PDF • Bản tóm tắt giới thiệu năng lực doanh nghiệp
+              <span className="text-xs text-emerald-800">
+                Định dạng: Trực tuyến & In ấn PDF A4 • Bản chính thức giới thiệu năng lực
               </span>
             </div>
 
-            <a
-              href={`tel:${companyInfo.hotline.replace(/\s/g, '')}`}
-              className="px-5 py-2.5 bg-[#064D35] hover:bg-[#043826] text-white rounded-xl text-xs font-bold uppercase tracking-wider transition flex items-center gap-2 shrink-0 cursor-pointer shadow-xs"
-            >
-              <Download className="w-4 h-4 text-[#B2E5C0]" />
-              <span>Yêu cầu gửi hồ sơ qua Zalo / Email</span>
-            </a>
+            <div className="flex flex-wrap gap-2.5 shrink-0">
+              <a
+                href="/ho-so-nang-luc"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 bg-[#064D35] hover:bg-[#043826] text-white rounded-xl text-xs font-bold uppercase tracking-wider transition flex items-center gap-2 cursor-pointer shadow-xs"
+              >
+                <FileText className="w-4 h-4 text-[#B2E5C0]" />
+                <span>Xem & In Profile PDF</span>
+              </a>
+
+              <a
+                href={`tel:${companyInfo.hotline.replace(/\s/g, '')}`}
+                className="px-4 py-2.5 bg-white border border-[#064D35] text-[#064D35] hover:bg-emerald-50 rounded-xl text-xs font-bold uppercase tracking-wider transition flex items-center gap-2 cursor-pointer"
+              >
+                <Download className="w-4 h-4" />
+                <span>Gửi qua Zalo</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Strategic Partners Section */}
+        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-emerald-900/10 shadow-xs mb-10 space-y-6">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#064D35] bg-emerald-100 px-3.5 py-1 rounded-full">
+              Khách hàng & Hợp tác
+            </span>
+            <h3 className="text-xl sm:text-2xl font-extrabold uppercase text-[#064D35]">
+              ĐỐI TÁC THÂN THIẾT TIÊU BIỂU
+            </h3>
+            <p className="text-xs text-gray-600">
+              Đồng hành cùng các tập đoàn bất động sản, tổng thầu xây dựng và tổ chức tài nguyên quốc tế.
+            </p>
           </div>
 
-          <div className="flex items-start gap-2 text-[11px] text-gray-500 bg-amber-50 p-3 rounded-xl border border-amber-200">
-            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-            <span>
-              Để đảm bảo bảo mật thông tin dự án, file hồ sơ bản đầy đủ (kèm báo cáo tài chính và giấy phép) sẽ được gửi trực tiếp cho đối tác và chủ đầu tư có nhu cầu thực tế.
-            </span>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+            <div className="p-5 rounded-2xl border border-gray-200 bg-[#FFFCF6] flex flex-col justify-between text-center space-y-3">
+              <img
+                src="/images/partners/logo-van-phu.svg"
+                alt="Công ty Cổ phần Đầu tư Văn Phú - Invest"
+                className="h-16 w-auto object-contain mx-auto"
+              />
+              <div className="space-y-1">
+                <h4 className="text-xs font-bold text-gray-900">VĂN PHÚ - INVEST</h4>
+                <p className="text-[11px] text-gray-500 leading-snug">
+                  Thu gom giải phóng mặt bằng trạc thải & cung ứng vật tư xây dựng dự án cao cấp.
+                </p>
+              </div>
+            </div>
+
+            <div className="p-5 rounded-2xl border border-gray-200 bg-[#FFFCF6] flex flex-col justify-between text-center space-y-3">
+              <img
+                src="/images/partners/logo-compa.svg"
+                alt="Công ty Cổ phần Thiết kế & Xây dựng Compa"
+                className="h-16 w-auto object-contain mx-auto"
+              />
+              <div className="space-y-1">
+                <h4 className="text-xs font-bold text-gray-900">COMPA CONSTRUCTION</h4>
+                <p className="text-[11px] text-gray-500 leading-snug">
+                  Tổng thầu thi công; xử lý chất thải xây dựng và cung ứng cát đá bê tông hoàn thiện.
+                </p>
+              </div>
+            </div>
+
+            <div className="p-5 rounded-2xl border border-gray-200 bg-[#FFFCF6] flex flex-col justify-between text-center space-y-3">
+              <img
+                src="/images/partners/logo-binh-luc-quang-tay.svg"
+                alt="Công ty TNHH Phát triển Tài nguyên Kênh đào Bình Lục Quảng Tây"
+                className="h-16 w-auto object-contain mx-auto"
+              />
+              <div className="space-y-1">
+                <h4 className="text-xs font-bold text-gray-900">BÌNH LỤC QUẢNG TÂY</h4>
+                <p className="text-[11px] text-gray-500 leading-snug">
+                  Hợp tác công nghệ tái sinh chất thải và phát triển tài nguyên vật liệu công trình tuần hoàn.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
