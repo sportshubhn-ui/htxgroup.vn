@@ -526,61 +526,40 @@ export function HomePage() {
       </section>
 
       {/* 9. ĐỐI TÁC THÂN THIẾT */}
-      <section className="py-16 bg-[#FFFCF6] border-t border-emerald-900/10">
+      <section className="py-14 sm:py-16 bg-[#FFFCF6] border-t border-emerald-900/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-[#064D35] bg-emerald-100 px-3.5 py-1 rounded-full">
-              Khách hàng & Đối tác
+              Khách hàng thân thiết
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase text-[#064D35] tracking-tight mt-3">
-              ĐỐI TÁC THÂN THIẾT TIÊU BIỂU
+              ĐỐI TÁC CHIẾN LƯỢC
             </h2>
-            <p className="mt-2 text-xs sm:text-sm text-gray-600">
-              Đồng hành cùng các tập đoàn bất động sản, tổng thầu xây dựng và tổ chức tài nguyên quốc tế.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            <div className="p-6 rounded-2xl border border-emerald-900/10 bg-white shadow-2xs flex flex-col justify-between text-center space-y-4 hover:shadow-md transition">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 items-center max-w-4xl mx-auto">
+            <div className="h-28 sm:h-32 p-6 rounded-2xl border border-emerald-900/10 bg-white shadow-2xs flex items-center justify-center hover:shadow-md transition">
               <img
-                src="/images/partners/logo-van-phu.svg"
+                src="/images/partners/logo-van-phu.png"
                 alt="Công ty Cổ phần Đầu tư Văn Phú - Invest"
-                className="h-16 w-auto object-contain mx-auto"
+                className="max-h-14 sm:max-h-16 w-auto max-w-[85%] object-contain"
               />
-              <div className="space-y-1.5">
-                <h4 className="text-sm font-bold text-gray-900">VĂN PHÚ - INVEST</h4>
-                <p className="text-xs text-gray-600 leading-relaxed">
-                  Tập đoàn đầu tư bất động sản đô thị cao cấp. Hợp tác thu gom giải phóng mặt bằng trạc thải & cung ứng vật tư xây dựng.
-                </p>
-              </div>
             </div>
 
-            <div className="p-6 rounded-2xl border border-emerald-900/10 bg-white shadow-2xs flex flex-col justify-between text-center space-y-4 hover:shadow-md transition">
+            <div className="h-28 sm:h-32 p-6 rounded-2xl border border-emerald-900/10 bg-white shadow-2xs flex items-center justify-center hover:shadow-md transition">
               <img
-                src="/images/partners/logo-compa.svg"
+                src="/images/partners/logo-compa.png"
                 alt="Công ty Cổ phần Thiết kế & Xây dựng Compa"
-                className="h-16 w-auto object-contain mx-auto"
+                className="max-h-16 sm:max-h-20 w-auto max-w-[85%] object-contain"
               />
-              <div className="space-y-1.5">
-                <h4 className="text-sm font-bold text-gray-900">COMPA CONSTRUCTION</h4>
-                <p className="text-xs text-gray-600 leading-relaxed">
-                  Tổng thầu thi công xây dựng và hoàn thiện. Đồng hành xử lý trạc thải và cung ứng cát đá bê tông công trình.
-                </p>
-              </div>
             </div>
 
-            <div className="p-6 rounded-2xl border border-emerald-900/10 bg-white shadow-2xs flex flex-col justify-between text-center space-y-4 hover:shadow-md transition">
+            <div className="h-28 sm:h-32 p-6 rounded-2xl border border-emerald-900/10 bg-white shadow-2xs flex items-center justify-center hover:shadow-md transition">
               <img
                 src="/images/partners/logo-binh-luc-quang-tay.svg"
                 alt="Công ty TNHH Phát triển Tài nguyên Kênh đào Bình Lục Quảng Tây"
-                className="h-16 w-auto object-contain mx-auto"
+                className="max-h-14 sm:max-h-16 w-auto max-w-[85%] object-contain"
               />
-              <div className="space-y-1.5">
-                <h4 className="text-sm font-bold text-gray-900">BÌNH LỤC QUẢNG TÂY</h4>
-                <p className="text-xs text-gray-600 leading-relaxed">
-                  Đơn vị khai thác tài nguyên đại dự án Kênh đào Bình Lục. Hợp tác chuyển giao công nghệ tái sinh chất thải rắn tuần hoàn.
-                </p>
-              </div>
             </div>
           </div>
         </div>

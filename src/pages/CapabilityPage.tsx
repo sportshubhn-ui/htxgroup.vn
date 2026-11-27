@@ -130,57 +130,36 @@ export function CapabilityPage() {
         <div className="bg-white rounded-3xl p-6 sm:p-10 border border-emerald-900/10 shadow-xs mb-10 space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider text-[#064D35] bg-emerald-100 px-3.5 py-1 rounded-full">
-              Khách hàng & Hợp tác
+              Khách hàng thân thiết
             </span>
             <h3 className="text-xl sm:text-2xl font-extrabold uppercase text-[#064D35]">
-              ĐỐI TÁC THÂN THIẾT TIÊU BIỂU
+              ĐỐI TÁC CHIẾN LƯỢC
             </h3>
-            <p className="text-xs text-gray-600">
-              Đồng hành cùng các tập đoàn bất động sản, tổng thầu xây dựng và tổ chức tài nguyên quốc tế.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
-            <div className="p-5 rounded-2xl border border-gray-200 bg-[#FFFCF6] flex flex-col justify-between text-center space-y-3">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2 items-center max-w-4xl mx-auto">
+            <div className="h-28 sm:h-32 p-6 rounded-2xl border border-gray-200 bg-[#FFFCF6] flex items-center justify-center hover:shadow-md transition">
               <img
-                src="/images/partners/logo-van-phu.svg"
+                src="/images/partners/logo-van-phu.png"
                 alt="Công ty Cổ phần Đầu tư Văn Phú - Invest"
-                className="h-16 w-auto object-contain mx-auto"
+                className="max-h-14 sm:max-h-16 w-auto max-w-[85%] object-contain"
               />
-              <div className="space-y-1">
-                <h4 className="text-xs font-bold text-gray-900">VĂN PHÚ - INVEST</h4>
-                <p className="text-[11px] text-gray-500 leading-snug">
-                  Thu gom giải phóng mặt bằng trạc thải & cung ứng vật tư xây dựng dự án cao cấp.
-                </p>
-              </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-gray-200 bg-[#FFFCF6] flex flex-col justify-between text-center space-y-3">
+            <div className="h-28 sm:h-32 p-6 rounded-2xl border border-gray-200 bg-[#FFFCF6] flex items-center justify-center hover:shadow-md transition">
               <img
-                src="/images/partners/logo-compa.svg"
+                src="/images/partners/logo-compa.png"
                 alt="Công ty Cổ phần Thiết kế & Xây dựng Compa"
-                className="h-16 w-auto object-contain mx-auto"
+                className="max-h-16 sm:max-h-20 w-auto max-w-[85%] object-contain"
               />
-              <div className="space-y-1">
-                <h4 className="text-xs font-bold text-gray-900">COMPA CONSTRUCTION</h4>
-                <p className="text-[11px] text-gray-500 leading-snug">
-                  Tổng thầu thi công; xử lý chất thải xây dựng và cung ứng cát đá bê tông hoàn thiện.
-                </p>
-              </div>
             </div>
 
-            <div className="p-5 rounded-2xl border border-gray-200 bg-[#FFFCF6] flex flex-col justify-between text-center space-y-3">
+            <div className="h-28 sm:h-32 p-6 rounded-2xl border border-gray-200 bg-[#FFFCF6] flex items-center justify-center hover:shadow-md transition">
               <img
                 src="/images/partners/logo-binh-luc-quang-tay.svg"
                 alt="Công ty TNHH Phát triển Tài nguyên Kênh đào Bình Lục Quảng Tây"
-                className="h-16 w-auto object-contain mx-auto"
+                className="max-h-14 sm:max-h-16 w-auto max-w-[85%] object-contain"
               />
-              <div className="space-y-1">
-                <h4 className="text-xs font-bold text-gray-900">BÌNH LỤC QUẢNG TÂY</h4>
-                <p className="text-[11px] text-gray-500 leading-snug">
-                  Hợp tác công nghệ tái sinh chất thải và phát triển tài nguyên vật liệu công trình tuần hoàn.
-                </p>
-              </div>
             </div>
           </div>
         </div>
