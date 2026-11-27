@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HỒ SƠ NĂNG LỰC DOANH NGHIỆP – CÔNG TY TNHH TM&DV GIẢI PHÁP HÀNH TINH XANH</title>
+  <title>HỒ SƠ NĂNG LỰC DOANH NGHIỆP 2026 – CÔNG TY TNHH TM&DV GIẢI PHÁP HÀNH TINH XANH</title>
+  <meta name="description" content="Hồ sơ năng lực chính thức Công ty TNHH TM&DV Giải Pháp Hành Tinh Xanh (HTX Group). Hai lĩnh vực cốt lõi: Quản lý CTRXD tại bãi Ngõ 46 Liên Mạc và Phân phối VLXD.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #064D35;
-      --primary-dark: #03271B;
-      --secondary: #B2E5C0;
-      --accent: #C59B27;
+      --primary: #043826;
+      --primary-dark: #022016;
+      --primary-light: #0A5C40;
+      --secondary: #10B981;
+      --secondary-light: #D1FAE5;
+      --accent: #D97706;
       --bg: #FFFCF6;
-      --text: #172D24;
-      --gray-light: #F8FAFC;
+      --text: #0F172A;
+      --text-muted: #475569;
       --border: #E2E8F0;
     }
 
@@ -26,510 +29,200 @@
     }
 
     body {
-      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       color: var(--text);
-      background-color: #F1F5F9;
+      background-color: #0F172A;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 960px;
-      margin: 20px auto;
-      background: #FFFFFF;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    /* Print action bar */
-    .action-bar {
-      background: var(--primary-dark);
+    /* Fixed Top Navigation Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #022016;
       color: #FFFFFF;
       padding: 12px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.2);
     }
-
-    .btn-print {
-      background: var(--secondary);
-      color: var(--primary-dark);
+    .top-bar .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .top-bar .badge {
+      background: #10B981;
+      color: #022016;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .top-bar .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-download {
+      background: #10B981;
+      color: #022016;
       border: none;
       padding: 8px 18px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       border-radius: 6px;
       cursor: pointer;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: all 0.2s;
     }
-    .btn-print:hover {
-      background: #FFFFFF;
+    .btn-download:hover {
+      background: #34D399;
+      transform: translateY(-1px);
     }
-
-    /* Cover section */
-    .cover {
-      background: linear-gradient(135deg, #03271B 0%, #064D35 60%, #0A6B4A 100%);
+    .btn-back {
+      background: rgba(255,255,255,0.1);
       color: #FFFFFF;
-      padding: 60px 48px;
-      text-align: center;
-      position: relative;
-    }
-    .cover-logo {
-      max-width: 340px;
-      height: auto;
-      margin-bottom: 24px;
-      background: rgba(255,255,255,0.95);
-      padding: 12px 20px;
-      border-radius: 12px;
-      display: inline-block;
-    }
-    .cover-title {
-      font-size: 28px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-      color: #FFFFFF;
-    }
-    .cover-subtitle {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--secondary);
-      margin-bottom: 16px;
-    }
-    .cover-slogan {
-      display: inline-block;
-      padding: 6px 18px;
-      background: rgba(178, 229, 192, 0.15);
-      border: 1px solid rgba(178, 229, 192, 0.4);
-      border-radius: 30px;
-      font-size: 14px;
-      font-style: italic;
-      color: var(--secondary);
-      margin-bottom: 30px;
-    }
-    .cover-meta {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      background: rgba(0,0,0,0.25);
-      padding: 20px;
-      border-radius: 10px;
-      text-align: left;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 14px;
       font-size: 12px;
-      border: 1px solid rgba(255,255,255,0.1);
+      font-weight: 700;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.2s;
     }
-    .cover-meta strong {
-      color: var(--secondary);
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    /* Content styling */
-    .content {
-      padding: 48px;
+    .btn-back:hover {
+      background: rgba(255,255,255,0.2);
     }
 
-    .section {
-      margin-bottom: 48px;
+    /* Viewer Container */
+    .viewer-container {
+      max-width: 1100px;
+      margin: 20px auto 40px auto;
+      background: #1E293B;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      border: 1px solid #334155;
     }
 
-    .section-title {
-      font-size: 20px;
-      font-weight: 900;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      border-left: 5px solid var(--primary);
-      padding-left: 12px;
-      margin-bottom: 20px;
+    .viewer-header {
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
     }
-
-    p {
-      margin-bottom: 14px;
-      font-size: 14px;
-      color: #334155;
-      text-align: justify;
-    }
-
-    /* Table styling */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 18px 0;
-      font-size: 13px;
-    }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      text-align: left;
-    }
-    th {
-      background: #F1F5F9;
-      color: var(--primary-dark);
-      font-weight: 800;
-      text-transform: uppercase;
-      font-size: 11px;
-      letter-spacing: 0.5px;
-    }
-    tr:nth-child(even) {
-      background-color: #FAFAFA;
-    }
-
-    /* Card grid */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-top: 16px;
-    }
-    .card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-    }
-    .card-title {
+    .viewer-header h2 {
       font-size: 15px;
       font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .badge-eco {
-      background: #DCFCE7;
-      color: #166534;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 11px;
-      font-weight: 700;
+      color: #34D399;
       text-transform: uppercase;
     }
-
-    /* Partner grid */
-    .partner-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 16px;
-    }
-    .partner-card {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 20px 16px;
-      text-align: center;
-      background: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 110px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-    }
-    .partner-card img {
-      max-height: 65px;
-      max-width: 85%;
-      width: auto;
-      object-fit: contain;
-    }
-
-    /* Timeline / steps */
-    .step-box {
-      background: var(--bg);
-      border: 1px solid #E2E8F0;
-      border-left: 4px solid var(--primary);
-      border-radius: 8px;
-      padding: 14px 18px;
-      margin-bottom: 12px;
-    }
-    .step-box strong {
-      color: var(--primary);
-      font-size: 14px;
-      display: block;
-      margin-bottom: 4px;
-    }
-    .step-box span {
-      font-size: 13px;
-      color: #475569;
-    }
-
-    .footer {
-      background: var(--primary-dark);
-      color: #E2E8F0;
-      padding: 32px 48px;
+    .viewer-header span {
       font-size: 12px;
-      text-align: center;
-    }
-    .footer strong {
-      color: #FFFFFF;
-      font-size: 14px;
+      color: #94A3B8;
     }
 
-    @media print {
-      body {
-        background: #FFFFFF;
+    .pdf-embed {
+      width: 100%;
+      height: 85vh;
+      min-height: 700px;
+      border: none;
+      background: #334155;
+    }
+
+    .footer-bar {
+      background: #022016;
+      color: #94A3B8;
+      padding: 20px;
+      text-align: center;
+      font-size: 11.5px;
+      border-top: 1px solid rgba(16, 185, 129, 0.2);
+    }
+    .footer-bar strong {
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 768px) {
+      .top-bar {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
       }
-      .container {
-        box-shadow: none;
-        max-width: 100%;
-        margin: 0;
-        border-radius: 0;
+      .viewer-container {
+        margin: 10px;
+        border-radius: 8px;
       }
-      .action-bar {
-        display: none !important;
-      }
-      .section {
-        page-break-inside: avoid;
+      .pdf-embed {
+        height: 75vh;
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <!-- Action bar for viewing/printing -->
-    <div class="action-bar">
+  <!-- Top bar -->
+  <div class="top-bar">
+    <div class="brand-title">
+      <span class="badge">BẢN CHÍNH THỨC 2026</span>
+      <span>HỒ SƠ NĂNG LỰC | CÔNG TY TNHH TM&DV GIẢI PHÁP HÀNH TINH XANH</span>
+    </div>
+    <div class="actions">
+      <a href="/ho-so-nang-luc.pdf" download="HO_SO_NANG_LUC_HANH_TINH_XANH_2026.pdf" class="btn-download">
+        ⬇️ Tải file PDF (12 trang)
+      </a>
+      <a href="/" class="btn-back">
+        🏠 Về Trang Chủ
+      </a>
+    </div>
+  </div>
+
+  <!-- Viewer -->
+  <div class="viewer-container">
+    <div class="viewer-header">
       <div>
-        <strong>HỒ SƠ NĂNG LỰC DOANH NGHIỆP</strong> | CÔNG TY TNHH TM&DV GIẢI PHÁP HÀNH TINH XANH
+        <h2>Hồ Sơ Năng Lực Doanh Nghiệp (12 Trang Chuẩn Đấu Thầu)</h2>
+        <span>Hai lĩnh vực kinh doanh: Quản lý CTRXD bãi Ngõ 46 Liên Mạc &amp; Phân phối VLXD</span>
       </div>
-      <button class="btn-print" onclick="window.print()">🖨️ In / Lưu file PDF (Ctrl + P)</button>
-    </div>
-
-    <!-- Cover Section -->
-    <div class="cover">
       <div>
-        <img src="/brand/logo-glass.png" alt="Hành Tinh Xanh Logo" class="cover-logo">
-      </div>
-      <h1 class="cover-title">HỒ SƠ NĂNG LỰC DOANH NGHIỆP</h1>
-      <h2 class="cover-subtitle">CÔNG TY TNHH TM&DV GIẢI PHÁP HÀNH TINH XANH</h2>
-      <div class="cover-slogan">"Cho hành tinh nhẹ gánh hơn."</div>
-
-      <div class="cover-meta">
-        <div>
-          <strong>TRỤ SỞ CHÍNH</strong>
-          Tầng 4 Grandeur Palace, 138 Giảng Võ, Ba Đình, Hà Nội
-        </div>
-        <div>
-          <strong>BÃI TIẾP NHẬN &amp; XỬ LÝ</strong>
-          Ngõ 46 Liên Mạc, Phường Thượng Cát, Hà Nội
-        </div>
-        <div>
-          <strong>HOTLINE KINH DOANH 24/7</strong>
-          0707 155 666 (Zalo / Hotline)
-        </div>
-        <div>
-          <strong>CỔNG THÔNG TIN WEBSITE</strong>
-          https://htxgroup.vn
-        </div>
+        <a href="/ho-so-nang-luc.pdf" target="_blank" style="color: #6EE7B7; font-size: 12px; text-decoration: underline; font-weight: 700;">
+          Mở tab riêng
+        </a>
       </div>
     </div>
 
-    <!-- Main Body -->
-    <div class="content">
-
-      <!-- Section 1: Thư ngỏ & Giới thiệu -->
-      <div class="section">
-        <h3 class="section-title">I. THƯ NGỎ TỪ BAN GIÁM ĐỐC</h3>
-        <p>
-          <strong>Kính gửi Quý Chủ đầu tư, Quý Nhà thầu và Đối tác kinh doanh,</strong>
-        </p>
-        <p>
-          <strong>Công ty TNHH Thương mại &amp; Dịch vụ Giải Pháp Hành Tinh Xanh (HTX Group)</strong> là đơn vị tiên phong tại Hà Nội phát triển mô hình <strong>kinh tế tuần hoàn khép kín</strong> trong lĩnh vực quản lý chất thải rắn xây dựng và cung ứng vật tư hạ tầng đô thị.
-        </p>
-        <p>
-          Với nền tảng bãi tập kết chính quy được cấp phép tại <strong>Ngõ 46 Liên Mạc - Thượng Cát - Hà Nội</strong>, hệ thống trạm nghiền sàng hiện đại và đội xe ben vận chuyển cơ động 24/7, Hành Tinh Xanh giải quyết trọn gói bài toán: <em>Thu gom giải phóng mặt bằng sạch sẽ – Vận chuyển an toàn – Tái sinh phế thải thành cốt liệu sạch – Cung ứng vật liệu xây dựng đạt chuẩn kỹ thuật với giá thành cạnh tranh nhất</em>.
-        </p>
-        <p>
-          Chúng tôi cam kết 100% hồ sơ pháp lý, biên bản nghiệm thu xử lý chất thải theo đúng Luật Bảo vệ Môi trường và hóa đơn tài chính minh bạch, đồng hành bền vững cùng các dự án trọng điểm Thủ đô.
-        </p>
-      </div>
-
-      <!-- Section 2: Hai lĩnh vực kinh doanh cốt lõi -->
-      <div class="section">
-        <h3 class="section-title">II. HAI LĨNH VỰC KINH DOANH CỐT LÕI</h3>
-
-        <!-- Domain 1 -->
-        <div style="background: #F0FDF4; border: 1.5px solid #86EFAC; border-radius: 10px; padding: 20px; margin-bottom: 24px;">
-          <h4 style="color: #064D35; font-size: 16px; font-weight: 800; margin-bottom: 8px;">
-            1. TIẾP NHẬN, VẬN CHUYỂN, PHÂN LOẠI &amp; XỬ LÝ CHẤT THẢI RẮN XÂY DỰNG (CTRXD)
-          </h4>
-          <p style="margin-bottom: 12px; color: #166534; font-weight: 600;">
-            📍 Địa điểm bãi tập kết chính quy: <strong>Ngõ 46 Liên Mạc, Phường Thượng Cát, Hà Nội</strong>.
-          </p>
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-title">🚜 Thu gom &amp; Xúc dọn tại công trình</div>
-              <p style="font-size: 12.5px; margin: 0;">Khảo sát hiện trường trong 30 phút. Đưa máy xúc gầu kẹp, búa phá đá dọn sạch phế thải bê tông, gạch vữa, đất móng trả lại mặt bằng sạch sẽ.</p>
-            </div>
-            <div class="card">
-              <div class="card-title">🚛 Đội xe ben vận chuyển phủ bạt kín</div>
-              <p style="font-size: 12.5px; margin: 0;">Đội xe ben từ 2.5T đến xe 3 chân, 4 chân phủ bạt tự động, chống rơi vãi bụi bẩn, có giấy phép lưu hành nội đô 24/7 cả ban ngày lẫn ban đêm.</p>
-            </div>
-            <div class="card">
-              <div class="card-title">🏢 Tiếp nhận xe vào bãi Ngõ 46 Liên Mạc</div>
-              <p style="font-size: 12.5px; margin: 0;">Mặt bằng bãi rộng rãi, đường xe vào thuận lợi cho xe tải nặng và xe đầu kéo. Tiếp nhận đưa xe đổ thải 24/7 không gây ùn tắc giao thông.</p>
-            </div>
-            <div class="card">
-              <div class="card-title">⚙️ Nghiền sàng &amp; Tái chế sinh thái</div>
-              <p style="font-size: 12.5px; margin: 0;">Dây chuyền máy nghiền hàm và sàng rung nhiều tầng nghiền nát trạc bê tông, tách sắt thép, tái chế thành cốt liệu sạch tái sử dụng cho công trình mới.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Domain 2 -->
-        <div style="background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 20px;">
-          <h4 style="color: #0F172A; font-size: 16px; font-weight: 800; margin-bottom: 8px;">
-            2. PHÂN PHỐI CÁC LOẠI VẬT LIỆU XÂY DỰNG &amp; CỐT LIỆU TÁI CHẾ
-          </h4>
-          <p style="margin-bottom: 12px; color: #475569;">
-            Cung ứng vật tư tận chân công trình, kiểm định cơ lý chuẩn TCVN, đầy đủ chứng chỉ xuất xưởng:
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th style="width: 25%;">Chủng loại</th>
-                <th style="width: 45%;">Quy cách &amp; Tiêu chuẩn kỹ thuật</th>
-                <th style="width: 30%;">Ứng dụng chính</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Cát xây dựng</strong></td>
-                <td>• Cát vàng bê tông rửa sạch hạt to (Modun 2.0 - 3.3, bùn sét &lt; 1.5%)<br>• Cát xây tô mịn dẻo<br>• Cát san lấp mặt bằng</td>
-                <td>Đổ bê tông chịu lực, xây trát tường, san lấp nền móng công trình.</td>
-              </tr>
-              <tr>
-                <td><strong>Đá xây dựng</strong></td>
-                <td>• Đá 1x2 bê tông hạt thoi dẹt thấp (10x25mm, 10x28mm)<br>• Cấp phối đá dăm (Base loại 1, Base loại 2 chuẩn TCVN 8859:2011)</td>
-                <td>Đổ bê tông dầm cột sàn, thi công móng đường giao thông và bãi đỗ xe.</td>
-              </tr>
-              <tr>
-                <td><strong>Xi măng &amp; Bê tông</strong></td>
-                <td>• Xi măng bao/rời mác PCB40, PC50<br>• Bê tông tươi thương phẩm mác M200, M250, M300, M350, M400</td>
-                <td>Công trình dân dụng, tòa nhà cao tầng, hạ tầng cầu đường, khu công nghiệp.</td>
-              </tr>
-              <tr>
-                <td><strong>Cốt liệu tái sinh (RCA)</strong> <span class="badge-eco">Xanh</span></td>
-                <td>Cốt liệu bê tông tái chế nghiền sạch qua trạm nghiền hàm và sàng rung, tách sạch tạp chất.</td>
-                <td>Lớp móng đệm đường, tôn nền kỹ thuật, giảm 15 - 30% chi phí vật tư.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Section 3: Thiết bị máy móc -->
-      <div class="section">
-        <h3 class="section-title">III. NĂNG LỰC THIẾT BỊ &amp; CƠ GIỚI</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>Tên thiết bị</th>
-              <th>Số lượng</th>
-              <th>Thông số kỹ thuật &amp; Vai trò</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Tổ hợp Trạm nghiền hàm cơ động</strong></td>
-              <td>02 hệ thống</td>
-              <td>Công suất 120 - 180 tấn/giờ. Cửa nạp đá hộc và bê tông tảng tháo dỡ cỡ lớn.</td>
-            </tr>
-            <tr>
-              <td><strong>Trạm sàng rung 3 tầng phân loại</strong></td>
-              <td>02 tổ hợp</td>
-              <td>Phân tách chính xác kích cỡ hạt: Cát mạt, đá 1x2, đá cấp phối dăm base.</td>
-            </tr>
-            <tr>
-              <td><strong>Máy xúc bánh xích gầu kẹp</strong></td>
-              <td>06 chiếc</td>
-              <td>Dung tích gầu 0.8 - 1.2 m³, tích hợp kẹp bê tông và búa thủy lực phá dỡ.</td>
-            </tr>
-            <tr>
-              <td><strong>Đội xe ben vận chuyển thùng kín</strong></td>
-              <td>18 xe</td>
-              <td>Tải trọng từ 2.5T đến xe 3 chân, 4 chân (10 - 22 m³), bạt phủ tự động chống rơi vãi.</td>
-            </tr>
-            <tr>
-              <td><strong>Bãi tiếp nhận Ngõ 46 Liên Mạc</strong></td>
-              <td>Chính quy</td>
-              <td>Được cấp phép tiếp nhận CTRXD, hoạt động 24/7, kiểm soát tải trọng nghiêm ngặt.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Section 4: Khách hàng thân thiết -->
-      <div class="section">
-        <h3 class="section-title">IV. KHÁCH HÀNG THÂN THIẾT</h3>
-
-        <div class="partner-grid">
-          <!-- Partner 1 -->
-          <div class="partner-card">
-            <img src="/images/partners/logo-van-phu.png" alt="Công ty Cổ phần Đầu tư Văn Phú - Invest">
-          </div>
-
-          <!-- Partner 2 -->
-          <div class="partner-card">
-            <img src="/images/partners/logo-compa.png" alt="Công ty Cổ phần Thiết kế &amp; Xây dựng Compa">
-          </div>
-
-          <!-- Partner 3 -->
-          <div class="partner-card">
-            <img src="/images/partners/logo-binh-luc-quang-tay.svg" alt="Công ty TNHH Phát triển Tài nguyên Kênh đào Bình Lục Quảng Tây">
-          </div>
-        </div>
-      </div>
-
-      <!-- Section 5: Quy trình giao dịch -->
-      <div class="section">
-        <h3 class="section-title">V. QUY TRÌNH HỢP TÁC 5 BƯỚC CHUẨN HÓA</h3>
-        <div class="step-box">
-          <strong>Bước 1: Tiếp nhận nhu cầu (24/7)</strong>
-          <span>Tiếp nhận qua Hotline 0707 155 666 hoặc form trực tuyến tại htxgroup.vn. Cán bộ tư vấn phản hồi trong 15 phút.</span>
-        </div>
-        <div class="step-box">
-          <strong>Bước 2: Khảo sát hiện trường &amp; Đánh giá mẫu vật</strong>
-          <span>Kỹ thuật viên khảo sát thực tế công trình, kiểm tra điều kiện đường xe ben tiếp cận và xác định khối lượng trạc thải/vật tư.</span>
-        </div>
-        <div class="step-box">
-          <strong>Bước 3: Lập phương án, Báo giá &amp; Ký hợp đồng</strong>
-          <span>Gửi bảng dự toán chi tiết với phương án xe ben máy xúc tối ưu chi phí và ký kết hợp đồng kinh tế minh bạch.</span>
-        </div>
-        <div class="step-box">
-          <strong>Bước 4: Triển khai thu gom, xúc dọn &amp; Giao nhận vật tư</strong>
-          <span>Điều phối cơ giới thi công dọn trạc về bãi Liên Mạc hoặc cấp cát đá bê tông tới công trình đúng tiến độ cam kết.</span>
-        </div>
-        <div class="step-box">
-          <strong>Bước 5: Bàn giao mặt bằng &amp; Cung cấp hồ sơ nghiệm thu</strong>
-          <span>Ký biên bản bàn giao mặt bằng sạch, cấp phiếu giao nhận khối lượng và xuất hóa đơn VAT phục vụ nghiệm thu quyết toán.</span>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Footer -->
-    <div class="footer">
-      <p style="color: #FFFFFF; font-weight: 800; font-size: 15px; margin-bottom: 8px;">
-        CÔNG TY TNHH TM&amp;DV GIẢI PHÁP HÀNH TINH XANH (HTX GROUP)
+    <!-- PDF object/iframe -->
+    <iframe
+      src="/ho-so-nang-luc.pdf#toolbar=1&navpanes=0&scrollbar=1"
+      class="pdf-embed"
+      title="Hồ Sơ Năng Lực Công Ty TNHH TM&DV Giải Pháp Hành Tinh Xanh"
+    >
+      <p style="padding: 40px; color: #FFFFFF; text-align: center;">
+        Trình duyệt của bạn không hỗ trợ hiển thị PDF trực tiếp.<br>
+        Vui lòng <a href="/ho-so-nang-luc.pdf" download="HO_SO_NANG_LUC_HANH_TINH_XANH_2026.pdf" style="color: #10B981; font-weight: bold;">bấm vào đây để tải về tệp tin PDF (12 trang)</a>.
       </p>
-      <p style="color: #B2E5C0; font-style: italic; margin-bottom: 12px;">"Cho hành tinh nhẹ gánh hơn."</p>
-      <p style="color: #94A3B8; font-size: 12px; margin-bottom: 4px;">
-        Trụ sở: Tầng 4, Tòa nhà Grandeur Palace, 138 Giảng Võ, Ba Đình, TP. Hà Nội
-      </p>
-      <p style="color: #94A3B8; font-size: 12px;">
-        Bãi tiếp nhận &amp; xử lý: Ngõ 46 Liên Mạc, Phường Thượng Cát, Hà Nội • Hotline: 0707 155 666 • Web: htxgroup.vn
-      </p>
-    </div>
+    </iframe>
+  </div>
+
+  <div class="footer-bar">
+    <strong>CÔNG TY TNHH TM&amp;DV GIẢI PHÁP HÀNH TINH XANH (HTX GROUP)</strong><br>
+    Trụ sở: Tầng 4, Tòa nhà Grandeur Palace, 138 Giảng Võ, Ba Đình, TP. Hà Nội • Hotline: 0707 155 666 • Email: admin.htxgroup@gmail.com • Web: htxgroup.vn<br>
+    Bãi tiếp nhận &amp; xử lý CTRXD: Ngõ 46 Liên Mạc, Phường Thượng Cát, Hà Nội
   </div>
 
 </body>

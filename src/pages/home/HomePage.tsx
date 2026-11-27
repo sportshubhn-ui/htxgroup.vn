@@ -530,37 +530,61 @@ export function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-[#064D35] bg-emerald-100 px-3.5 py-1 rounded-full">
-              Khách hàng thân thiết
+              Mạng lưới hợp tác
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase text-[#064D35] tracking-tight mt-3">
-              ĐỐI TÁC CHIẾN LƯỢC
+              Khách hàng thân thiết &amp; đối tác
             </h2>
+            <p className="mt-2 text-xs sm:text-sm text-gray-600">
+              Hành Tinh Xanh trân trọng các mối quan hệ đã được thiết lập với khách hàng và đối tác trong nước, quốc tế.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 items-center max-w-4xl mx-auto">
-            <div className="h-28 sm:h-32 p-6 rounded-2xl border border-emerald-900/10 bg-white shadow-2xs flex items-center justify-center hover:shadow-md transition">
-              <img
-                src="/images/partners/logo-van-phu.png"
-                alt="Công ty Cổ phần Đầu tư Văn Phú - Invest"
-                className="max-h-14 sm:max-h-16 w-auto max-w-[85%] object-contain"
-              />
+            <div className="p-6 rounded-2xl border border-emerald-900/10 bg-white shadow-2xs flex flex-col items-center justify-center text-center hover:shadow-md transition min-h-[160px]">
+              <div className="h-16 flex items-center justify-center mb-3">
+                <img
+                  src="/images/partners/logo-van-phu.png"
+                  alt="Công ty Cổ phần Phát triển BĐS Văn Phú"
+                  className="max-h-14 sm:max-h-16 w-auto max-w-[85%] object-contain"
+                />
+              </div>
+              <span className="text-xs font-bold text-gray-800">
+                Công ty Cổ phần Phát triển BĐS Văn Phú
+              </span>
             </div>
 
-            <div className="h-28 sm:h-32 p-6 rounded-2xl border border-emerald-900/10 bg-white shadow-2xs flex items-center justify-center hover:shadow-md transition">
-              <img
-                src="/images/partners/logo-compa.png"
-                alt="Công ty Cổ phần Thiết kế & Xây dựng Compa"
-                className="max-h-16 sm:max-h-20 w-auto max-w-[85%] object-contain"
-              />
+            <div className="p-6 rounded-2xl border border-emerald-900/10 bg-white shadow-2xs flex flex-col items-center justify-center text-center hover:shadow-md transition min-h-[160px]">
+              <div className="h-16 flex items-center justify-center mb-3">
+                <img
+                  src="/images/partners/logo-compa.png"
+                  alt="Công ty Cổ phần Thiết kế &amp; Xây dựng Compa"
+                  className="max-h-16 sm:max-h-20 w-auto max-w-[85%] object-contain"
+                />
+              </div>
+              <span className="text-xs font-bold text-gray-800">
+                Công ty Cổ phần Thiết kế &amp; Xây dựng Compa
+              </span>
             </div>
 
-            <div className="h-28 sm:h-32 p-6 rounded-2xl border border-emerald-900/10 bg-white shadow-2xs flex items-center justify-center hover:shadow-md transition">
-              <img
-                src="/images/partners/logo-binh-luc-quang-tay.svg"
-                alt="Công ty TNHH Phát triển Tài nguyên Kênh đào Bình Lục Quảng Tây"
-                className="max-h-14 sm:max-h-16 w-auto max-w-[85%] object-contain"
-              />
+            <div className="p-6 rounded-2xl border border-emerald-900/10 bg-white shadow-2xs flex flex-col items-center justify-center text-center hover:shadow-md transition min-h-[160px]">
+              <div className="h-16 flex items-center justify-center mb-3">
+                <img
+                  src="/images/partners/logo-binh-luc-quang-tay.svg"
+                  alt="Công ty TNHH Phát triển Tài nguyên Kênh đào Bình Lục Quảng Tây"
+                  className="max-h-14 sm:max-h-16 w-auto max-w-[85%] object-contain"
+                />
+              </div>
+              <span className="text-xs font-bold text-gray-800">
+                Công ty TNHH Phát triển Tài nguyên Kênh đào Bình Lục Quảng Tây
+              </span>
             </div>
+          </div>
+
+          <div className="mt-8 text-center">
+            <p className="text-xs font-semibold text-[#064D35]">
+              Cùng phát triển quan hệ hợp tác trên cơ sở uy tín, minh bạch và lợi ích lâu dài.
+            </p>
           </div>
         </div>
       </section>

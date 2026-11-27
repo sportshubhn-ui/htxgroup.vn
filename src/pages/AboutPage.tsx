@@ -1,11 +1,27 @@
 import { Link } from 'react-router-dom'
 import { SEO } from '@/components/common/SEO'
-import { companyInfo } from '@/data/htxData'
-import { ShieldCheck, Sprout, Target, Eye, Award, ChevronRight } from 'lucide-react'
+import {
+  companyInfo,
+  companyVision,
+  companyMission,
+  coreValues,
+  companyStrengths
+} from '@/data/htxData'
+import {
+  Sprout,
+  Target,
+  Eye,
+  ChevronRight,
+  TrendingUp,
+  Globe2,
+  CheckCircle2,
+  FileText,
+  Download
+} from 'lucide-react'
 
 export function AboutPage() {
   return (
-    <div className="bg-[#FFFCF6] min-h-[80vh] py-10 lg:py-14">
+    <div className="bg-[#FFFCF6] min-h-[80vh] py-10 lg:py-14 text-[#172D24]">
       <SEO
         title="Giới Thiệu Doanh Nghiệp – Hành Tinh Xanh"
         description="Tổng quan Công ty TNHH TM&DV Giải Pháp Hành Tinh Xanh. Trụ sở Tầng 4 Grandeur Palace 138 Giảng Võ. Bãi tập kết Ngõ 46 Liên Mạc - Thượng Cát - Hà Nội. Slogan: Cho hành tinh nhẹ gánh hơn."
@@ -31,9 +47,27 @@ export function AboutPage() {
           <p className="mt-3 text-base text-emerald-800 font-semibold italic">
             "{companyInfo.slogan}"
           </p>
-          <p className="mt-4 text-xs sm:text-sm text-gray-600 leading-relaxed">
-            Thành lập với sứ mệnh giải quyết bài toán phế thải xây dựng đô thị, Hành Tinh Xanh hướng tới mô hình kinh tế tuần hoàn: biến chất thải rắn xây dựng thành nguồn cốt liệu tái sinh có giá trị, giảm thiểu áp lực khai thác tài nguyên tự nhiên và bảo vệ môi trường Thủ đô.
+          <p className="mt-4 text-xs sm:text-sm text-gray-600 leading-relaxed text-justify">
+            Công ty TNHH TM&amp;DV Giải Pháp Hành Tinh Xanh tập trung vào hai lĩnh vực chính: <strong>tiếp nhận, phân loại và trung chuyển chất thải rắn xây dựng</strong>; <strong>phân phối vật liệu xây dựng</strong> phục vụ nhu cầu của các công trình. Chúng tôi lấy uy tín, tính minh bạch và trách nhiệm làm nền tảng hợp tác; đồng thời theo đuổi định hướng đưa vật liệu tái chế trở lại phục vụ xây dựng, góp phần sử dụng hiệu quả tài nguyên.
           </p>
+
+          <div className="pt-4 flex justify-center gap-3">
+            <a
+              href="/ho-so-nang-luc.pdf"
+              download="HO_SO_NANG_LUC_HANH_TINH_XANH_2026.pdf"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#064D35] hover:bg-[#043826] text-white text-xs font-bold uppercase rounded-xl transition shadow-xs"
+            >
+              <Download className="w-4 h-4 text-[#B2E5C0]" />
+              <span>Tải Hồ sơ năng lực PDF (12 Trang)</span>
+            </a>
+            <Link
+              to="/ho-so-nang-luc"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-[#064D35] text-[#064D35] hover:bg-emerald-50 text-xs font-bold uppercase rounded-xl transition"
+            >
+              <FileText className="w-4 h-4" />
+              <span>Xem trực tuyến</span>
+            </Link>
+          </div>
         </div>
 
         {/* Brand identity story card */}
@@ -52,23 +86,23 @@ export function AboutPage() {
               Ý nghĩa biểu trưng nhận diện
             </span>
             <h2 className="text-xl font-bold text-gray-900">
-              Khối cầu xanh nguyên khối & Quỹ đạo elip tuần hoàn
+              Khối cầu xanh nguyên khối &amp; Quỹ đạo elip tuần hoàn
             </h2>
-            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed text-justify">
               Biểu trưng của Hành Tinh Xanh khắc họa một tinh cầu xanh thuần khiết được ôm trọn bởi quỹ đạo elip chuyển động không ngừng. Quỹ đạo này tượng trưng cho vòng tuần hoàn sinh thái vĩnh cửu: nơi mà chất thải từ công trình cũ được tái sinh thành vật liệu cho công trình mới, để Trái Đất luôn nhẹ gánh và phát triển bền vững.
             </p>
           </div>
         </div>
 
-        {/* Vision & Mission */}
+        {/* Vision & Mission (Synchronized with Page 4) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-emerald-900/10 shadow-xs space-y-3">
             <div className="w-10 h-10 rounded-xl bg-emerald-100 text-[#064D35] flex items-center justify-center">
               <Eye className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-bold text-[#064D35] uppercase">Tầm nhìn chiến lược</h3>
+            <h3 className="text-lg font-bold text-[#064D35] uppercase">Tầm nhìn</h3>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              Trở thành thương hiệu dẫn đầu tại khu vực phía Bắc trong lĩnh vực thu gom, trung chuyển và tái chế chất thải rắn xây dựng (CTRXD) theo các tiêu chuẩn công nghệ cao và kinh tế tuần hoàn tiên tiến.
+              {companyVision}
             </p>
           </div>
 
@@ -76,34 +110,79 @@ export function AboutPage() {
             <div className="w-10 h-10 rounded-xl bg-emerald-100 text-[#064D35] flex items-center justify-center">
               <Target className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-bold text-[#064D35] uppercase">Sứ mệnh cốt lõi</h3>
+            <h3 className="text-lg font-bold text-[#064D35] uppercase">Sứ mệnh</h3>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              Đồng hành cùng chủ đầu tư, tổng thầu và cơ quan quản lý đô thị trong việc thu dọn sạch sẽ, hợp pháp và minh bạch 100% phế thải công trình; cung cấp nguồn vật liệu cát đá tái chế đạt chuẩn chất lượng cho hạ tầng giao thông và dân dụng.
+              {companyMission}
             </p>
           </div>
         </div>
 
-        {/* Core Principles */}
+        {/* Core Values: Tín – Tâm – Tinh (Synchronized with Page 5) */}
         <div className="bg-white rounded-3xl p-6 sm:p-10 border border-emerald-900/10 shadow-xs mb-10 space-y-6">
-          <h3 className="text-lg font-bold text-gray-900 uppercase text-center">
-            Cam kết hoạt động của Hành Tinh Xanh
-          </h3>
+          <div className="text-center">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#064D35] bg-emerald-100 px-3.5 py-1 rounded-full">
+              Triết lý kinh doanh
+            </span>
+            <h3 className="text-xl font-bold text-gray-900 uppercase mt-3">
+              Giá trị cốt lõi: Tín – Tâm – Tinh
+            </h3>
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            <div className="space-y-2 text-center p-4 bg-gray-50 rounded-2xl">
-              <ShieldCheck className="w-8 h-8 text-[#064D35] mx-auto" />
-              <h4 className="font-bold text-sm text-gray-900">Pháp lý minh bạch</h4>
-              <p className="text-xs text-gray-600">Cơ sở bãi tập kết và quy trình tiếp nhận phế thải tuân thủ tuyệt đối quy định bảo vệ môi trường.</p>
-            </div>
-            <div className="space-y-2 text-center p-4 bg-gray-50 rounded-2xl">
-              <Award className="w-8 h-8 text-[#064D35] mx-auto" />
-              <h4 className="font-bold text-sm text-gray-900">Chính xác & Trung thực</h4>
-              <p className="text-xs text-gray-600">Tiếp nhận và tập kết tại bãi chính quy được cấp phép của công ty, lập biên bản giao nhận rõ ràng, minh bạch.</p>
-            </div>
-            <div className="space-y-2 text-center p-4 bg-gray-50 rounded-2xl">
-              <Sprout className="w-8 h-8 text-[#064D35] mx-auto" />
-              <h4 className="font-bold text-sm text-gray-900">Vì môi trường xanh</h4>
-              <p className="text-xs text-gray-600">Cam kết không đổ trộm, không gây rơi vãi bụi bẩn trên các tuyến đường vận tải.</p>
-            </div>
+            {coreValues.map((val) => (
+              <div key={val.key} className="space-y-3 p-5 bg-[#FFFCF6] rounded-2xl border border-emerald-900/10">
+                <div className="text-2xl font-black text-[#064D35]">
+                  {val.key}
+                </div>
+                <h4 className="font-bold text-sm text-gray-900">
+                  {val.title}
+                </h4>
+                <div className="space-y-1.5">
+                  {val.tags.map((tag) => (
+                    <div key={tag} className="flex items-center gap-1.5 text-xs text-gray-600">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <span>{tag}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-xs text-gray-500 text-center italic">
+            Những giá trị này định hướng cách Hành Tinh Xanh làm việc với khách hàng, đối tác và cộng đồng trong mỗi hoạt động kinh doanh.
+          </p>
+        </div>
+
+        {/* Company Strengths (Synchronized with Page 6) */}
+        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-emerald-900/10 shadow-xs mb-10 space-y-6">
+          <div className="text-center">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#064D35] bg-emerald-100 px-3.5 py-1 rounded-full">
+              Nền tảng hợp tác
+            </span>
+            <h3 className="text-xl font-bold text-gray-900 uppercase mt-3">
+              Thế mạnh doanh nghiệp
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {companyStrengths.map((str, idx) => (
+              <div key={idx} className="p-5 bg-[#FFFCF6] rounded-2xl border border-emerald-900/10 space-y-2">
+                <div className="flex items-center gap-2">
+                  {idx === 0 ? (
+                    <TrendingUp className="w-5 h-5 text-[#064D35]" />
+                  ) : (
+                    <Globe2 className="w-5 h-5 text-[#064D35]" />
+                  )}
+                  <h4 className="font-bold text-sm text-gray-900">
+                    {str.title}
+                  </h4>
+                </div>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  {str.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -111,7 +190,7 @@ export function AboutPage() {
         <div className="p-6 sm:p-8 bg-gradient-to-r from-[#064D35] to-[#03271B] text-white rounded-3xl flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
           <div className="space-y-1 text-center sm:text-left">
             <h4 className="text-lg font-bold">Quý khách cần tư vấn hoặc báo giá trực tiếp?</h4>
-            <p className="text-xs text-[#B2E5C0]">Hotline tiếp nhận 24/7: {companyInfo.hotline}</p>
+            <p className="text-xs text-[#B2E5C0]">Hotline tiếp nhận 24/7: {companyInfo.hotline} • Email: {companyInfo.email}</p>
           </div>
           <div className="flex gap-3">
             <Link

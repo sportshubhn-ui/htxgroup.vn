@@ -19,7 +19,8 @@ export const companyInfo = {
   slogan: 'Cho hành tinh nhẹ gánh hơn.',
   hotline: '0707 155 666',
   phoneAlt: '0707 155 666',
-  email: 'info@htxgroup.vn',
+  email: 'admin.htxgroup@gmail.com',
+  emailAlt: 'info@htxgroup.vn',
   website: 'https://htxgroup.vn',
   domain: 'htxgroup.vn',
   officeAddress: 'Tầng 4, Tòa nhà Grandeur Palace, 138 Giảng Võ, Phường Kim Mã, Quận Ba Đình, TP. Hà Nội',
@@ -31,6 +32,59 @@ export const companyInfo = {
   facebook: 'https://facebook.com/htxgroup.vn',
   zalo: 'https://zalo.me/0707155666',
 }
+
+export const companyVision =
+  'Trở thành một trong những doanh nghiệp hàng đầu trong lĩnh vực chất thải rắn xây dựng và vật liệu tái chế, góp phần phát triển kinh tế tuần hoàn trong ngành xây dựng.'
+
+export const companyMission =
+  'Đưa vật liệu tái chế từ chất thải rắn xây dựng ứng dụng rộng rãi vào công trình và san lấp mặt bằng; cung cấp các giải pháp và nguồn vật liệu phù hợp với nhu cầu khách hàng.'
+
+export const coreValues = [
+  {
+    key: 'TÍN',
+    title: 'Giữ vững cam kết',
+    tags: ['Chất lượng', 'An toàn', 'Cam kết', 'Trách nhiệm', 'Tin cậy'],
+  },
+  {
+    key: 'TÂM',
+    title: 'Hợp tác bằng sự chân thành',
+    tags: ['Trung thực', 'Minh bạch', 'Hợp tác', 'Tôn trọng', 'Nhiệt huyết'],
+  },
+  {
+    key: 'TINH',
+    title: 'Làm việc hiệu quả',
+    tags: ['Hiệu quả', 'Lành nghề', 'Sáng tạo', 'Chính xác', 'Kỷ luật'],
+  },
+]
+
+export const companyStrengths = [
+  {
+    title: 'Tiềm lực tài chính',
+    desc: 'Nguồn lực tài chính là nền tảng để chủ động thu xếp vốn, tổ chức đơn hàng và xây dựng kế hoạch cung ứng phù hợp với từng dự án.',
+  },
+  {
+    title: 'Quan hệ trong và ngoài nước',
+    desc: 'Các mối quan hệ đã được thiết lập với những tập đoàn lớn mở ra cơ hội kết nối nguồn hàng, trao đổi công nghệ và phát triển hợp tác dài hạn.',
+  },
+]
+
+export const partnersData = [
+  {
+    name: 'Công ty Cổ phần Phát triển BĐS Văn Phú',
+    shortName: 'Văn Phú - Invest',
+    logo: '/images/partners/logo-van-phu.png',
+  },
+  {
+    name: 'Công ty Cổ phần Thiết kế & Xây dựng Compa',
+    shortName: 'Compa Design & Construction',
+    logo: '/images/partners/logo-compa.png',
+  },
+  {
+    name: 'Công ty TNHH Phát triển Tài nguyên Kênh đào Bình Lục Quảng Tây',
+    shortName: 'Tài nguyên Kênh đào Bình Lục Quảng Tây',
+    logo: '/images/partners/logo-binh-luc-quang-tay.svg',
+  },
+]
 
 export const navigationItems: NavItem[] = [
   {

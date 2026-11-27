@@ -78,9 +78,25 @@ export function Footer() {
             </ul>
 
             <h5 className="text-xs font-bold uppercase tracking-wider text-white pt-3 border-t border-emerald-800/60">
-              Dịch vụ & Vật liệu
+              Dịch vụ &amp; Hồ sơ năng lực
             </h5>
             <ul className="space-y-1.5 text-xs text-emerald-200/80">
+              <li>
+                <a
+                  href="/ho-so-nang-luc.pdf"
+                  download="HO_SO_NANG_LUC_HANH_TINH_XANH_2026.pdf"
+                  className="hover:text-white transition flex items-center gap-1 font-bold text-[#B2E5C0]"
+                >
+                  <ArrowRight className="w-3 h-3 text-[#B2E5C0]" />
+                  <span>Tải Hồ sơ năng lực (PDF 12 trang)</span>
+                </a>
+              </li>
+              <li>
+                <Link to="/ho-so-nang-luc" className="hover:text-white transition flex items-center gap-1">
+                  <ArrowRight className="w-3 h-3 text-[#B2E5C0]" />
+                  <span>Xem hồ sơ năng lực trực tuyến</span>
+                </Link>
+              </li>
               <li>
                 <Link to="/dich-vu/thu-gom" className="hover:text-white transition flex items-center gap-1">
                   <ArrowRight className="w-3 h-3 text-[#B2E5C0]" />
@@ -97,12 +113,6 @@ export function Footer() {
                 <Link to="/vat-lieu/cot-lieu-tai-che" className="hover:text-white transition flex items-center gap-1">
                   <ArrowRight className="w-3 h-3 text-[#B2E5C0]" />
                   <span>Cốt liệu bê tông tái chế (RCA)</span>
-                </Link>
-              </li>
-              <li>
-                <Link to="/vat-lieu" className="hover:text-white transition flex items-center gap-1">
-                  <ArrowRight className="w-3 h-3 text-[#B2E5C0]" />
-                  <span>Catalog cát đá xây dựng</span>
                 </Link>
               </li>
             </ul>
