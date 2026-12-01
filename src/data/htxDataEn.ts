@@ -421,78 +421,104 @@ export const faqListEn = [
 ]
 
 export const newsArticlesEn: NewsArticle[] = [
-  // === PRESS COVERAGE (PRESERVING ORIGINAL ARTICLE TITLE, ORIGINAL IMAGE & DIRECT LINK) ===
+  // === PRESS COVERAGE (ORIGINAL HEADLINE, AUTHENTIC PHOTO & SOURCE CITATION — READ ON-SITE) ===
   {
     slug: 'congluan-ha-noi-tim-loi-giai-dua-vat-lieu-tai-che-vao-cong-trinh-xay-dung',
     category: 'bao-chi',
     categoryLabel: 'Press',
-    sourceName: 'Cong Luan Newspaper (congluan.vn)',
-    externalUrl: 'https://congluan.vn/ha-noi-tim-loi-giai-dua-vat-lieu-tai-che-vao-cong-trinh-xay-dung-post369166.html',
+    sourceName: 'Cong Luan Newspaper (Báo Nhà báo & Công luận)',
     date: '28/11/2026',
     image: '/images/press/congluan-vat-lieu-tai-che.webp',
     title: 'Hà Nội tìm lời giải đưa vật liệu tái chế vào công trình xây dựng',
     excerpt: 'Facing demolition waste accumulation alongside leveling material shortages, Hanoi opens demand via public investment, standardized technical norms, and stricter site oversight.',
-    content: '<p>Read the original article on congluan.vn.</p>'
+    content: `<p>Since early 2026, construction and demolition (C&amp;D) waste volumes in Hanoi have peaked at up to <strong>10,000 tons per day</strong>, driven by old housing demolition and site clearance for major infrastructure corridors including Ring Roads 1, 2.5, 3, and 3.5, new urban townships, and flood-control works.</p>
+    <h2>Rising Disposal Pressure vs. Material Shortages</h2>
+    <p>Surging debris volumes strain collection fleets and reception yards while rapid infrastructure construction spikes demand for leveling and backfill aggregates amid finite natural sand and stone supplies.</p>
+    <h2>Unlocking Demand through Public Works &amp; Technical Norms</h2>
+    <p>Hanoi is shifting its mindset from landfilling to treating demolition rubble as a valuable <strong>secondary resource</strong>, anchored in its 2030 Master Scheme, newly issued economic-technical norms, and mandatory legal waste-transfer contracts for developers and contractors.</p>`
   },
   {
     slug: 'thanhnien-ha-noi-yeu-cau-phan-loai-chat-thai-ran-xay-dung-truoc-khi-tai-che',
     category: 'bao-chi',
     categoryLabel: 'Press',
-    sourceName: 'Thanh Nien Newspaper (thanhnien.vn)',
-    externalUrl: 'https://thanhnien.vn/ha-noi-yeu-cau-phan-loai-chat-thai-ran-xay-dung-truoc-khi-tai-che-185261126160842225.htm',
+    sourceName: 'Thanh Nien Newspaper (Báo Thanh Niên)',
     date: '26/11/2026',
     image: '/images/press/thanhnien-phan-loai-ctrxd.png',
     title: 'Hà Nội yêu cầu phân loại chất thải rắn xây dựng trước khi tái chế',
     excerpt: 'Hanoi People’s Committee issued Decision 164/2026/QD-UBND (Nov 23, 2026) establishing economic-technical norms for producing recycled materials from demolition waste using mobile RM 70 GO crushers.',
-    content: '<p>Read the original article on thanhnien.vn.</p>'
+    content: `<p>The Hanoi People’s Committee has issued <strong>Decision No. 164/2026/QD-UBND</strong> (dated Nov 23, 2026; effective Dec 3, 2026) setting economic-technical norms for producing recycled aggregates from demolished structures using mobile crushing and screening plants.</p>
+    <h2>Three Official Norm Codes</h2>
+    <ul>
+      <li><strong>TC.0001:</strong> Recycled leveling and backfill material from demolition debris.</li>
+      <li><strong>TC.0002:</strong> Recycled road-base aggregate for urban traffic roads.</li>
+      <li><strong>TC.0003:</strong> Coarse recycled aggregate for concrete production.</li>
+    </ul>
+    <h2>Mandatory Pre-Sorting &amp; Quality Testing</h2>
+    <p>Effective December 3, 2026, C&amp;D waste entering recycling lines must be pre-sorted, sized under 600mm, and completely free of hazardous or household waste. All finished recycled aggregates must undergo laboratory quality verification prior to project application.</p>`
   },
   {
     slug: 'baotintuc-ha-noi-de-xuat-uu-dai-doanh-nghiep-tai-che-phe-thai-xay-dung',
     category: 'bao-chi',
     categoryLabel: 'Press',
-    sourceName: 'Vietnam News Agency (baotintuc.vn)',
-    externalUrl: 'https://baotintuc.vn/ha-noi-de-xuat-uu-dai-doanh-nghiep-tai-che-phe-thai-xay-dung-post1406046.html',
+    sourceName: 'Vietnam News Agency (Báo Tin tức - TTXVN)',
     date: '26/11/2026',
     image: '/images/press/baotintuc-uu-dai-tai-che.webp',
     title: 'Hà Nội đề xuất ưu đãi doanh nghiệp tái chế phế thải xây dựng',
     excerpt: 'Hanoi proposes financial, land, and tax incentives supporting enterprises engaged in C&D waste collection, haulage, recycling, and reuse.',
-    content: '<p>Read the original article on baotintuc.vn.</p>'
+    content: `<p>At a social feedback conference hosted by the Hanoi Fatherland Front Committee on November 25, 2026, municipal authorities presented a draft People’s Council Resolution proposing financial, land, and tax incentives for construction waste collection, transport, recycling, and reuse.</p>
+    <h2>Proposed Financial, Land &amp; Tax Support</h2>
+    <ul>
+      <li>Quality-testing expenses and on-site pilot construction costs for recycled materials are proposed to be deductible at <strong>200% of actual expenditure</strong> for corporate tax calculation.</li>
+      <li>Eligible beneficiaries include licensed haulers, recycling plant investors, building material producers, and developers utilizing recycled products.</li>
+      <li>Qualified organizations may access preferential loans, land-lease incentives, and fee reductions.</li>
+    </ul>
+    <h2>End-to-End Digital Tracking</h2>
+    <p>The draft also outlines a digital database tracking C&amp;D waste from generation to recycled product utilization via GPS fleet monitoring, handover manifests, and weighbridge volume confirmation.</p>`
   },
   {
     slug: 'hanoimoi-do-phe-thai-xay-dung-o-ha-noi-xu-phat-nghiem-dong-thoi-khuyen-khich-tai-che',
     category: 'bao-chi',
     categoryLabel: 'Press',
-    sourceName: 'Hanoi Moi Newspaper (hanoimoi.vn)',
-    externalUrl: 'https://hanoimoi.vn/do-phe-thai-xay-dung-o-ha-noi-xu-phat-nghiem-dong-thoi-khuyen-khich-tai-che-1767597.html',
+    sourceName: 'Hanoi Moi Newspaper (Báo Hà Nội Mới)',
     date: '25/11/2026',
     image: '/images/press/hanoimoi-xu-phat-tai-che.jpg',
     title: 'Đổ phế thải xây dựng ở Hà Nội: Xử phạt nghiêm, đồng thời khuyến khích tái chế',
     excerpt: 'Alongside strict enforcement against illegal C&D dumping, Hanoi develops incentive policies for lawful waste collection, transport, and recycling toward a greener city.',
-    content: '<p>Read the original article on hanoimoi.vn.</p>'
+    content: `<p>Construction, renovation, and demolition generate large volumes of soil, stone, bricks, concrete, and mortar. Without compliant haulage and disposal, unmanaged rubble causes urban dust pollution, blocks drainage canals, and degrades streetscapes.</p>
+    <h2>Shared Accountability for Project Owners &amp; Haulers</h2>
+    <p>Under Article 6 of Vietnam’s Law on Environmental Protection, improper dumping or transport of solid waste is strictly prohibited. Environmental liability extends beyond truck operators to developers, site owners, and contractors who hire unlicensed disposal services.</p>
+    <h2>Pairing Strict Penalties with Recycling Incentives</h2>
+    <p>Alongside heightened inspections and heavy fines against illegal dumping, Hanoi is finalizing incentive mechanisms for lawful collection and recycling enterprises to build a greener, sustainable capital.</p>`
   },
   {
     slug: 'baoxaydung-ha-noi-yeu-cau-bo-tri-quy-dat-dua-cong-nghe-vao-xu-ly-ctrxd-tai-cho',
     category: 'bao-chi',
     categoryLabel: 'Press',
-    sourceName: 'Construction Newspaper (baoxaydung.vn)',
-    externalUrl: 'https://baoxaydung.vn/ha-noi-yeu-cau-bo-tri-quy-dat-dua-cong-nghe-vao-xu-ly-chat-thai-ran-xay-dung-tai-cho-1922608191500059.htm',
+    sourceName: 'Construction Newspaper (Báo Xây dựng)',
     date: '19/08/2026',
     image: '/images/press/baoxaydung-quy-dat-cong-nghe.jpg',
     title: 'Hà Nội yêu cầu bố trí quỹ đất, đưa công nghệ vào xử lý chất thải rắn xây dựng tại chỗ',
     excerpt: 'Hanoi instructs local wards and communes to allocate land for C&D waste reception yards and deploy on-site recycling technology to cut transport costs and curb illegal dumping.',
-    content: '<p>Read the original article on baoxaydung.vn.</p>'
+    content: `<p>During a dedicated municipal working session on August 19, 2026, Hanoi leadership reviewed comprehensive plans for managing construction solid waste, domestic waste, and sludge across the city.</p>
+    <h2>3,000–3,400 Tons/Day Average, Peaking at 10,000 Tons/Day</h2>
+    <p>According to Hanoi’s Department of Agriculture and Environment, the capital currently generates <strong>3,000–3,400 tons of C&amp;D waste daily</strong> (peaking near <strong>10,000 tons/day</strong> during major clearance drives), of which roughly 90% is recyclable inert material. Daily average volumes are forecast to reach 5,000 tons by 2030.</p>
+    <h2>Local Reception Land &amp; Processing Technology</h2>
+    <p>City leaders instructed local wards and communes to urgently allocate land for licensed reception yards equipped with modern crushing and screening technology, reducing haulage distances and eliminating illegal dumping.</p>`
   },
   {
     slug: 'vnexpress-ha-noi-se-tai-che-phe-thai-xay-dung-ngay-tai-cong-truong',
     category: 'bao-chi',
     categoryLabel: 'Press',
-    sourceName: 'VnExpress (vnexpress.net)',
-    externalUrl: 'https://vnexpress.net/ha-noi-se-tai-che-phe-thai-xay-dung-ngay-tai-cong-truong-5102241.html',
+    sourceName: 'VnExpress (Báo VnExpress)',
     date: '28/07/2026',
     image: '/images/press/vnexpress-tai-che-tai-cong-truong.png',
     title: 'Hà Nội sẽ tái chế phế thải xây dựng ngay tại công trường',
     excerpt: 'The city directs site-clearance projects to recycle construction solid waste on-site into backfill, roadbed, and foundation materials.',
-    content: '<p>Read the original article on vnexpress.net.</p>'
+    content: `<p>On July 27, 2026, the Chairman of the Hanoi People’s Committee signed a Directive strengthening the management, stabilization, and recycling of construction solid waste for direct reuse in urban projects.</p>
+    <h2>Maximizing Reuse of Natural Subgrades &amp; Excavated Soil</h2>
+    <p>For upcoming projects, project management boards and consultants must conduct thorough geotechnical surveys to maximize natural subgrades and stabilize excavated soil for reuse in site leveling and internal roadbases rather than excavating and discarding it.</p>
+    <h2>On-Site Recycling During Site Clearance</h2>
+    <p>For active and upcoming construction sites with adequate space, developers are directed to crush and recycle demolition waste right on-site during land clearance and reuse the resulting aggregates for leveling, embankment fill, and foundation sub-bases.</p>`
   },
 
   // === OFFICIAL LEGAL DECREES & CIRCULARS (CLEAN DOCUMENT FORMAT, NO AI PHOTOS) ===

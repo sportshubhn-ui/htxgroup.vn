@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom'
 import { useSiteData } from '@/hooks/useSiteData'
 import { SEO } from '@/components/common/SEO'
-import { Calendar, ChevronRight, Share2, Printer, ArrowLeft, Scale, ArrowRight, ExternalLink } from 'lucide-react'
+import { Calendar, ChevronRight, Share2, Printer, ArrowLeft, Scale, Newspaper, ArrowRight } from 'lucide-react'
 
 export function NewsDetailPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -14,7 +14,6 @@ export function NewsDetailPage() {
     categoryLabel: t('Tin tức', 'News'),
     docNumber: undefined,
     sourceName: companyInfo.shortName,
-    externalUrl: undefined,
     title: t('Bài viết không tìm thấy', 'Article Not Found'),
     date: '',
     image: undefined,
@@ -28,8 +27,10 @@ export function NewsDetailPage() {
     ),
   }
 
+  const isPress = article.category === 'bao-chi'
+
   const relatedArticles = newsArticles
-    .filter((a) => a.slug !== article.slug && !a.externalUrl)
+    .filter((a) => a.slug !== article.slug)
     .slice(0, 3)
 
   return (
@@ -46,7 +47,9 @@ export function NewsDetailPage() {
         <nav className="flex items-center text-xs text-gray-500 mb-6 gap-2 flex-wrap">
           <Link to="/" className="hover:text-[#064D35]">{t('Trang Chủ', 'Home')}</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <Link to="/tin-tuc" className="hover:text-[#064D35]">{t('Tin Tức & Pháp Lý', 'News & Regulations')}</Link>
+          <Link to={isPress ? '/bao-chi' : '/tin-tuc'} className="hover:text-[#064D35]">
+            {isPress ? t('Điểm tin Báo chí', 'Press Coverage') : t('Tin Tức & Pháp Lý', 'News & Regulations')}
+          </Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-gray-900 font-medium truncate max-w-xs">{article.title}</span>
         </nav>
@@ -55,7 +58,7 @@ export function NewsDetailPage() {
           {/* Category & Document Number badges */}
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="inline-flex items-center gap-1 px-3 py-1 bg-emerald-100 text-[#064D35] text-xs font-bold uppercase rounded-full">
-              <Scale className="w-3.5 h-3.5" />
+              {isPress ? <Newspaper className="w-3.5 h-3.5" /> : <Scale className="w-3.5 h-3.5" />}
               <span>{article.categoryLabel}</span>
             </span>
             {article.docNumber && (
@@ -66,7 +69,7 @@ export function NewsDetailPage() {
             {article.date && (
               <span className="inline-flex items-center gap-1.5 text-xs text-gray-500 font-medium ml-auto">
                 <Calendar className="w-3.5 h-3.5 text-[#064D35]" />
-                <span>{t('Cập nhật:', 'Updated:')} {article.date}</span>
+                <span>{isPress ? t('Ngày đăng:', 'Published:') : t('Cập nhật:', 'Updated:')} {article.date}</span>
               </span>
             )}
           </div>
@@ -77,7 +80,7 @@ export function NewsDetailPage() {
 
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-gray-500 pb-4 mb-6 border-b border-gray-100">
             <span>
-              {t('Nguồn / Cơ quan ban hành:', 'Source / Issuing Authority:')}{' '}
+              {isPress ? t('Nguồn:', 'Source:') : t('Nguồn / Cơ quan ban hành:', 'Source / Issuing Authority:')}{' '}
               <strong className="text-gray-800">{article.sourceName || companyInfo.name}</strong>
             </span>
             <div className="flex items-center gap-3">
@@ -103,13 +106,18 @@ export function NewsDetailPage() {
 
           {/* Only render image when an authentic image is attached */}
           {article.image && (
-            <div className="mb-8 rounded-2xl overflow-hidden border border-gray-100 shadow-xs">
+            <figure className="mb-8 rounded-2xl overflow-hidden border border-gray-100 shadow-xs bg-gray-50">
               <img
                 src={article.image}
                 alt={article.title}
-                className="w-full h-auto max-h-[440px] object-cover mx-auto"
+                className="w-full h-auto max-h-[460px] object-cover mx-auto"
               />
-            </div>
+              {isPress && article.sourceName && (
+                <figcaption className="px-4 py-2 text-[11px] text-gray-500 italic text-right border-t border-gray-100">
+                  {t('Ảnh tư liệu — Nguồn:', 'Press photo — Source:')} {article.sourceName}
+                </figcaption>
+              )}
+            </figure>
           )}
 
           {article.excerpt && (
@@ -118,23 +126,24 @@ export function NewsDetailPage() {
             </div>
           )}
 
-          {article.externalUrl ? (
-            <div className="py-4">
-              <a
-                href={article.externalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#064D35] hover:bg-[#043826] text-white font-bold text-xs uppercase rounded-xl transition shadow-xs"
-              >
-                <span>{t(`Đọc toàn văn bài gốc tại ${article.sourceName}`, `Read Original Article on ${article.sourceName}`)}</span>
-                <ExternalLink className="w-4 h-4 text-[#B2E5C0]" />
-              </a>
+          <div
+            className="prose max-w-none text-gray-700 leading-relaxed text-sm sm:text-base space-y-4 [&>p]:mb-4 [&>p]:leading-relaxed [&>img]:rounded-xl [&>img]:my-4 [&>h2]:text-lg [&>h2]:sm:text-xl [&>h2]:font-extrabold [&>h2]:text-[#064D35] [&>h2]:pt-2 [&>h3]:text-base [&>h3]:font-bold [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:space-y-2 [&>ul>li]:leading-relaxed"
+            dangerouslySetInnerHTML={{ __html: article.content }}
+          />
+
+          {/* Clear Source Citation Footer */}
+          {article.sourceName && (
+            <div className="mt-8 px-4 py-3 bg-[#FFFCF6] border border-emerald-900/15 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600">
+              <span>
+                {isPress ? t('Nguồn tin:', 'Source:') : t('Cơ quan ban hành / Nguồn:', 'Issuing Authority / Source:')}{' '}
+                <strong className="text-[#064D35]">{article.sourceName}</strong>
+              </span>
+              {article.date && (
+                <span className="text-gray-500">
+                  {t('Ngày đăng:', 'Published:')} {article.date}
+                </span>
+              )}
             </div>
-          ) : (
-            <div
-              className="prose max-w-none text-gray-700 leading-relaxed text-sm sm:text-base space-y-4 [&>p]:mb-4 [&>p]:leading-relaxed [&>img]:rounded-xl [&>img]:my-4 [&>h2]:text-lg [&>h2]:sm:text-xl [&>h2]:font-extrabold [&>h2]:text-[#064D35] [&>h2]:pt-2 [&>h3]:text-base [&>h3]:font-bold [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:space-y-2 [&>ul>li]:leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: article.content }}
-            />
           )}
 
           {/* Consultation CTA */}
@@ -160,11 +169,15 @@ export function NewsDetailPage() {
 
           <div className="mt-8 pt-6 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
             <Link
-              to="/tin-tuc"
+              to={isPress ? '/bao-chi' : '/tin-tuc'}
               className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#064D35] hover:text-emerald-700"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>{t('Quay lại danh mục tin tức & văn bản', 'Back to News & Regulations')}</span>
+              <span>
+                {isPress
+                  ? t('Quay lại điểm tin báo chí', 'Back to Press Coverage')
+                  : t('Quay lại danh mục tin tức & văn bản', 'Back to News & Regulations')}
+              </span>
             </Link>
             <a
               href={`tel:${companyInfo.hotline.replace(/\s/g, '')}`}

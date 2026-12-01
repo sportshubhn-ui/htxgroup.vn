@@ -11,8 +11,7 @@ import {
   Sprout,
   Search,
   FileText,
-  BookOpen,
-  ExternalLink
+  BookOpen
 } from 'lucide-react'
 
 export function NewsPage() {
@@ -182,8 +181,6 @@ export function NewsPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredArticles.map((article) => {
-              const isExternal = Boolean(article.externalUrl)
-
               // Clean official document card for Legal Circulars & Decrees (no AI photos!)
               if (article.category === 'phap-ly' && !article.image) {
                 return (
@@ -235,7 +232,8 @@ export function NewsPage() {
                 )
               }
 
-              // Press card (original title + original image + direct link to original article) or HTX card
+              // Press card (original title + original image + source citation, opens on-site) or HTX card
+              const isPress = article.category === 'bao-chi'
               return (
                 <article
                   key={article.slug}
@@ -244,44 +242,32 @@ export function NewsPage() {
                   <div>
                     {article.image && (
                       <div className="h-48 overflow-hidden relative bg-gray-100">
-                        {isExternal ? (
-                          <a href={article.externalUrl} target="_blank" rel="noopener noreferrer" className="block w-full h-full">
-                            <img
-                              src={article.image}
-                              alt={article.title}
-                              className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                            />
-                          </a>
-                        ) : (
-                          <Link to={`/${article.slug}`} className="block w-full h-full">
-                            <img
-                              src={article.image}
-                              alt={article.title}
-                              className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                            />
-                          </Link>
-                        )}
+                        <Link to={`/${article.slug}`} className="block w-full h-full">
+                          <img
+                            src={article.image}
+                            alt={article.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                          />
+                        </Link>
                         <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#064D35]/95 text-[#B2E5C0] text-[10px] font-bold uppercase rounded-md shadow-xs">
-                          {article.sourceName || article.categoryLabel}
+                          {isPress
+                            ? `${t('Nguồn:', 'Source:')} ${article.sourceName}`
+                            : article.sourceName || article.categoryLabel}
                         </span>
                       </div>
                     )}
                     <div className="p-5">
                       <div className="flex items-center justify-between gap-2 text-[11px] text-emerald-800 font-semibold mb-2">
-                        <span className="truncate">{article.sourceName}</span>
+                        <span className="truncate">
+                          {isPress ? `${t('Nguồn:', 'Source:')} ${article.sourceName}` : article.sourceName}
+                        </span>
                         <span className="flex items-center gap-1 text-gray-500 shrink-0">
                           <Calendar className="w-3.5 h-3.5" />
                           <span>{article.date}</span>
                         </span>
                       </div>
                       <h2 className="font-bold text-sm sm:text-base text-gray-900 group-hover:text-[#064D35] transition line-clamp-3 leading-snug">
-                        {isExternal ? (
-                          <a href={article.externalUrl} target="_blank" rel="noopener noreferrer">
-                            {article.title}
-                          </a>
-                        ) : (
-                          <Link to={`/${article.slug}`}>{article.title}</Link>
-                        )}
+                        <Link to={`/${article.slug}`}>{article.title}</Link>
                       </h2>
                       <p className="mt-2 text-xs text-gray-600 line-clamp-3 leading-relaxed">
                         {article.excerpt}
@@ -290,25 +276,13 @@ export function NewsPage() {
                   </div>
 
                   <div className="px-5 pb-5 pt-2 border-t border-gray-100 flex items-center justify-between">
-                    {isExternal ? (
-                      <a
-                        href={article.externalUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#064D35] hover:text-emerald-700"
-                      >
-                        <span>{t('Đọc bài gốc', 'Read Original Article')}</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    ) : (
-                      <Link
-                        to={`/${article.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#064D35] hover:text-emerald-700"
-                      >
-                        <span>{t('Đọc chi tiết', 'Read Details')}</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    )}
+                    <Link
+                      to={`/${article.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#064D35] hover:text-emerald-700"
+                    >
+                      <span>{t('Đọc chi tiết', 'Read Details')}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
                   </div>
                 </article>
               )

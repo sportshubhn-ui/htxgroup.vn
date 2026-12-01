@@ -439,7 +439,6 @@ export interface NewsArticle {
   categoryLabel: string
   docNumber?: string
   sourceName?: string
-  externalUrl?: string
   date: string
   image?: string
   title: string
@@ -448,78 +447,107 @@ export interface NewsArticle {
 }
 
 export const newsArticles: NewsArticle[] = [
-  // === THÔNG TIN BÁO CHÍ (GIỮ NGUYÊN TIÊU ĐỀ, ẢNH & LINK BÀI GỐC) ===
+  // === THÔNG TIN BÁO CHÍ (GIỮ NGUYÊN TIÊU ĐỀ, ẢNH THẬT & TRÍCH DẪN NGUỒN, ĐỌC TRỰC TIẾP TRÊN WEBSITE) ===
   {
     slug: 'congluan-ha-noi-tim-loi-giai-dua-vat-lieu-tai-che-vao-cong-trinh-xay-dung',
     category: 'bao-chi',
     categoryLabel: 'Báo chí',
     sourceName: 'Báo Nhà báo & Công luận',
-    externalUrl: 'https://congluan.vn/ha-noi-tim-loi-giai-dua-vat-lieu-tai-che-vao-cong-trinh-xay-dung-post369166.html',
     date: '28/11/2026',
     image: '/images/press/congluan-vat-lieu-tai-che.webp',
     title: 'Hà Nội tìm lời giải đưa vật liệu tái chế vào công trình xây dựng',
     excerpt: 'Đứng trước nghịch lý phế thải phá dỡ ùn ứ trong khi các dự án hạ tầng thiếu hụt vật liệu san lấp, Hà Nội chọn cách mở "đầu ra" bằng đầu tư công, chuẩn hóa định mức kỹ thuật và siết kiểm soát hiện trường để đưa vật liệu tái chế vào công trình.',
-    content: '<p>Xem toàn văn bài viết gốc trên Báo Nhà báo &amp; Công luận.</p>'
+    content: `<p>Từ đầu năm 2026, khối lượng chất thải rắn xây dựng phát sinh trên địa bàn Hà Nội có thời điểm lên tới <strong>10.000 tấn mỗi ngày</strong>. Nguồn phát sinh lớn này tập trung chủ yếu từ hoạt động phá dỡ nhà ở cũ và giải phóng mặt bằng phục vụ hàng loạt công trình hạ tầng giao thông trọng điểm như Vành đai 1, Vành đai 2,5, Vành đai 3, Vành đai 3,5 cùng các khu đô thị mới và dự án chống ngập úng.</p>
+    <h2>Áp lực bãi tập kết và nhu cầu vật liệu san lấp tăng vọt</h2>
+    <p>Khối lượng phế thải phát sinh dồn dập tạo áp lực nặng nề lên hạ tầng thu gom, vận chuyển và diện tích bãi tập kết. Bê tông, gạch vỡ sau phá dỡ nếu không được kiểm soát chặt chẽ sẽ chiếm dụng mặt bằng, phát tán bụi và làm gia tăng nguy cơ đổ trộm tại các khu đất trống, hành lang sông hồ.</p>
+    <p>Ở chiều ngược lại, tiến độ thi công hàng loạt dự án giao thông và chỉnh trang đô thị khiến nhu cầu về vật liệu xây dựng, đặc biệt là vật liệu san lấp, tăng cao trong khi nguồn tài nguyên đất, cát, đá tự nhiên ngày càng hữu hạn.</p>
+    <h2>Mở "đầu ra" bằng định mức kỹ thuật và đầu tư công</h2>
+    <p>Thực tế này đặt Hà Nội trước yêu cầu chuyển đổi tư duy quản trị: không coi phế thải xây dựng là gánh nặng chôn lấp mà xác định là nguồn <strong>"tài nguyên thứ cấp"</strong> thay thế vật liệu tự nhiên. Định hướng này đã được cụ thể hóa trong Đề án tổng thể quản lý chất thải rắn xây dựng đến năm 2030, gắn với chuẩn hóa định mức kỹ thuật và siết chặt hợp đồng thu gom – xử lý hợp pháp của chủ đầu tư, nhà thầu.</p>`
   },
   {
     slug: 'thanhnien-ha-noi-yeu-cau-phan-loai-chat-thai-ran-xay-dung-truoc-khi-tai-che',
     category: 'bao-chi',
     categoryLabel: 'Báo chí',
     sourceName: 'Báo Thanh Niên',
-    externalUrl: 'https://thanhnien.vn/ha-noi-yeu-cau-phan-loai-chat-thai-ran-xay-dung-truoc-khi-tai-che-185261126160842225.htm',
     date: '26/11/2026',
     image: '/images/press/thanhnien-phan-loai-ctrxd.png',
     title: 'Hà Nội yêu cầu phân loại chất thải rắn xây dựng trước khi tái chế',
     excerpt: 'UBND thành phố Hà Nội vừa ban hành Quyết định số 164/2026/QĐ-UBND ngày 23.11.2026 về định mức kinh tế - kỹ thuật công tác sản xuất vật liệu tái chế từ chất thải rắn xây dựng trong phá dỡ công trình trên địa bàn, sử dụng hệ thống máy nghiền sàng di động RM 70 GO.',
-    content: '<p>Xem toàn văn bài viết gốc trên Báo Thanh Niên.</p>'
+    content: `<p>UBND thành phố Hà Nội vừa ban hành <strong>Quyết định số 164/2026/QĐ-UBND</strong> (ngày 23/11/2026, có hiệu lực từ ngày 03/12/2026) về định mức kinh tế - kỹ thuật công tác sản xuất vật liệu tái chế từ chất thải rắn xây dựng trong phá dỡ công trình trên địa bàn, sử dụng hệ thống máy nghiền sàng di động RM 70 GO.</p>
+    <h2>03 mã định mức dự toán chính thức</h2>
+    <ul>
+      <li><strong>TC.0001:</strong> Sản xuất vật liệu san lấp tái chế từ phế thải phá dỡ công trình.</li>
+      <li><strong>TC.0002:</strong> Sản xuất vật liệu cấp phối tái chế từ chất thải rắn xây dựng làm lớp móng đường giao thông đô thị.</li>
+      <li><strong>TC.0003:</strong> Sản xuất cốt liệu lớn tái chế cho bê tông từ phế thải phá dỡ công trình.</li>
+    </ul>
+    <h2>Yêu cầu bắt buộc về phân loại và kiểm định chất lượng</h2>
+    <p>Từ ngày 03/12/2026, chất thải rắn xây dựng đưa vào tái chế ở Hà Nội <strong>bắt buộc phải được phân loại</strong>; kích thước lớn nhất của nguyên liệu đầu vào nhỏ hơn 600mm, không lẫn chất thải nguy hại hay chất thải rắn sinh hoạt. Sản phẩm tái chế đầu ra phải đạt tiêu chuẩn kỹ thuật tương ứng và được thí nghiệm, kiểm tra chất lượng trước khi đưa vào sử dụng.</p>
+    <p>Định mức mới là cơ sở pháp lý để các cơ quan chuyên môn thẩm định dự án, dự toán, đồng thời giúp chủ đầu tư và nhà thầu xác định giá sản phẩm vật liệu tái chế minh bạch cho các công trình trên địa bàn Thủ đô.</p>`
   },
   {
     slug: 'baotintuc-ha-noi-de-xuat-uu-dai-doanh-nghiep-tai-che-phe-thai-xay-dung',
     category: 'bao-chi',
     categoryLabel: 'Báo chí',
     sourceName: 'Báo Tin tức (TTXVN)',
-    externalUrl: 'https://baotintuc.vn/ha-noi-de-xuat-uu-dai-doanh-nghiep-tai-che-phe-thai-xay-dung-post1406046.html',
     date: '26/11/2026',
     image: '/images/press/baotintuc-uu-dai-tai-che.webp',
     title: 'Hà Nội đề xuất ưu đãi doanh nghiệp tái chế phế thải xây dựng',
     excerpt: 'Hà Nội đề xuất áp dụng các chính sách ưu đãi về tài chính, đất đai và thuế đối với hoạt động thu gom, vận chuyển, tái chế, tái sử dụng chất thải rắn xây dựng.',
-    content: '<p>Xem toàn văn bài viết gốc trên Báo Tin tức (TTXVN).</p>'
+    content: `<p>Tại hội nghị phản biện xã hội đối với dự thảo Nghị quyết của HĐND Thành phố do Ủy ban MTTQ Việt Nam TP Hà Nội tổ chức chiều 25/11/2026, Thành phố đã đề xuất hàng loạt chính sách hỗ trợ, ưu đãi về tài chính, đất đai và thuế đối với hoạt động thu gom, vận chuyển, tái chế và tái sử dụng chất thải rắn xây dựng.</p>
+    <h2>Đề xuất ưu đãi thuế, đất đai và vốn vay</h2>
+    <ul>
+      <li>Một số khoản chi phí kiểm định chất lượng sản phẩm tái chế và thi công thử nghiệm tại công trình được đề xuất tính vào chi phí được trừ khi xác định thu nhập chịu thuế ở mức <strong>200% chi phí thực tế</strong>.</li>
+      <li>Đối tượng thụ hưởng bao gồm đơn vị vận chuyển, doanh nghiệp đầu tư cơ sở xử lý – tái chế chất thải, cơ sở sản xuất vật liệu xây dựng và chủ đầu tư sử dụng sản phẩm tái chế trong công trình.</li>
+      <li>Các tổ chức, cá nhân đáp ứng điều kiện được xem xét hỗ trợ vay vốn, ưu đãi tiền thuê đất, phí và lệ phí.</li>
+    </ul>
+    <h2>Số hóa kiểm soát vận chuyển và chất lượng đầu ra</h2>
+    <p>Dự thảo cũng đề xuất xây dựng hệ thống dữ liệu quản lý CTRXD xuyên suốt từ công trình phát sinh tới khâu tiêu thụ sản phẩm sau tái chế. Hoạt động vận chuyển được kiểm soát chặt qua thiết bị định vị, chứng từ giao nhận và xác nhận khối lượng tại nơi tiếp nhận.</p>`
   },
   {
     slug: 'hanoimoi-do-phe-thai-xay-dung-o-ha-noi-xu-phat-nghiem-dong-thoi-khuyen-khich-tai-che',
     category: 'bao-chi',
     categoryLabel: 'Báo chí',
     sourceName: 'Báo Hà Nội Mới',
-    externalUrl: 'https://hanoimoi.vn/do-phe-thai-xay-dung-o-ha-noi-xu-phat-nghiem-dong-thoi-khuyen-khich-tai-che-1767597.html',
     date: '25/11/2026',
     image: '/images/press/hanoimoi-xu-phat-tai-che.jpg',
     title: 'Đổ phế thải xây dựng ở Hà Nội: Xử phạt nghiêm, đồng thời khuyến khích tái chế',
     excerpt: 'Bên cạnh việc tăng cường kiểm tra, xử lý nghiêm hành vi đổ trộm phế thải xây dựng, Hà Nội đang xây dựng chính sách hỗ trợ, ưu đãi đối với hoạt động thu gom, vận chuyển, tái chế, tái sử dụng chất thải rắn xây dựng, hướng tới phát triển đô thị xanh, văn minh và bền vững.',
-    content: '<p>Xem toàn văn bài viết gốc trên Báo Hà Nội Mới.</p>'
+    content: `<p>Quá trình xây dựng, sửa chữa, cải tạo và phá dỡ công trình làm phát sinh nhiều loại chất thải như đất, đá, gạch vỡ, bê tông và vữa xây dựng. Nếu không được thu gom, vận chuyển và xử lý đúng quy định, các nguồn thải này sẽ gây ô nhiễm môi trường, phát sinh bụi mịn và cản trở dòng chảy thoát nước đô thị.</p>
+    <h2>Trách nhiệm liên đới của chủ đầu tư và đơn vị vận chuyển</h2>
+    <p>Thực tế cho thấy, để tiết kiệm chi phí, một số chủ công trình hoặc nhà thầu lựa chọn dịch vụ thu gom tự phát giá rẻ mà không kiểm tra điểm tiếp nhận phế thải hợp pháp. Theo Điều 6 Luật Bảo vệ môi trường hiện hành, hành vi vận chuyển, chôn lấp, đổ thải chất thải rắn không đúng quy trình kỹ thuật là hành vi bị nghiêm cấm.</p>
+    <p>Trách nhiệm bảo vệ môi trường không chỉ thuộc về người trực tiếp vận chuyển, đổ thải mà còn gắn liền với chủ đầu tư, chủ công trình và nhà thầu thi công.</p>
+    <h2>Kết hợp chế tài nghiêm và chính sách thúc đẩy tái chế</h2>
+    <p>Song hành cùng kiểm tra, xử phạt nghiêm nạn đổ trộm, Hà Nội đang hoàn thiện khung chính sách ưu đãi cho hoạt động thu gom, vận chuyển chính quy và tái chế CTRXD nhằm hướng tới phát triển đô thị xanh, văn minh và bền vững.</p>`
   },
   {
     slug: 'baoxaydung-ha-noi-yeu-cau-bo-tri-quy-dat-dua-cong-nghe-vao-xu-ly-ctrxd-tai-cho',
     category: 'bao-chi',
     categoryLabel: 'Báo chí',
     sourceName: 'Báo Xây dựng',
-    externalUrl: 'https://baoxaydung.vn/ha-noi-yeu-cau-bo-tri-quy-dat-dua-cong-nghe-vao-xu-ly-chat-thai-ran-xay-dung-tai-cho-1922608191500059.htm',
     date: '19/08/2026',
     image: '/images/press/baoxaydung-quy-dat-cong-nghe.jpg',
     title: 'Hà Nội yêu cầu bố trí quỹ đất, đưa công nghệ vào xử lý chất thải rắn xây dựng tại chỗ',
     excerpt: 'TP Hà Nội yêu cầu các xã, phường khẩn trương bố trí quỹ đất hình thành điểm tập kết, tiếp nhận và ứng dụng công nghệ xử lý chất thải rắn xây dựng ngay tại địa bàn, qua đó giảm chi phí vận chuyển và hạn chế tình trạng đổ trộm.',
-    content: '<p>Xem toàn văn bài viết gốc trên Báo Xây dựng.</p>'
+    content: `<p>Sáng 19/8/2026, lãnh đạo Thành ủy Hà Nội chủ trì buổi làm việc chuyên đề về công tác xử lý chất thải rắn xây dựng, chất thải rắn sinh hoạt và bùn thải trên toàn địa bàn Thành phố.</p>
+    <h2>Phát sinh 3.000 – 3.400 tấn/ngày, cao điểm tới 10.000 tấn/ngày</h2>
+    <p>Theo báo cáo của Sở Nông nghiệp và Môi trường Hà Nội, Thủ đô hiện phát sinh trung bình <strong>3.000 – 3.400 tấn chất thải rắn xây dựng mỗi ngày</strong>, thời điểm cao điểm giải phóng mặt bằng lên tới khoảng <strong>10.000 tấn/ngày</strong>. Khoảng 90% khối lượng này là vật liệu vô cơ có thể nghiền sàng, tái chế thành cốt liệu xây dựng. Dự báo đến năm 2030, khối lượng phát sinh bình quân đạt khoảng 5.000 tấn/ngày.</p>
+    <h2>Bố trí điểm tập kết hợp pháp và ứng dụng công nghệ tái chế</h2>
+    <p>Thành phố yêu cầu các xã, phường khẩn trương rà soát, bố trí quỹ đất hình thành các điểm tập kết, tiếp nhận hợp pháp kết hợp ứng dụng công nghệ nghiền sàng xử lý chất thải rắn xây dựng ngay tại địa bàn, vừa giảm cự ly và chi phí vận chuyển vừa triệt tiêu tình trạng đổ trộm phế thải.</p>`
   },
   {
     slug: 'vnexpress-ha-noi-se-tai-che-phe-thai-xay-dung-ngay-tai-cong-truong',
     category: 'bao-chi',
     categoryLabel: 'Báo chí',
     sourceName: 'Báo VnExpress',
-    externalUrl: 'https://vnexpress.net/ha-noi-se-tai-che-phe-thai-xay-dung-ngay-tai-cong-truong-5102241.html',
     date: '28/07/2026',
     image: '/images/press/vnexpress-tai-che-tai-cong-truong.png',
     title: 'Hà Nội sẽ tái chế phế thải xây dựng ngay tại công trường',
     excerpt: 'Thành phố yêu cầu các dự án trong giai đoạn giải phóng mặt bằng phải tái chế chất thải rắn ngay tại công trường, sản phẩm tái chế dùng san lấp, đắp nền, làm móng.',
-    content: '<p>Xem toàn văn bài viết gốc trên Báo VnExpress.</p>'
+    content: `<p>Ngày 27/7/2026, Chủ tịch UBND TP Hà Nội đã ký ban hành Chỉ thị về việc tăng cường công tác quản lý, xử lý, gia cố và tái chế chất thải rắn xây dựng tận dụng trực tiếp cho các công trình xây dựng trên địa bàn Thành phố.</p>
+    <h2>Tận dụng tối đa đất đào và cốt nền tự nhiên</h2>
+    <p>Đối với các dự án chưa khởi công, Thành phố yêu cầu các Ban Quản lý dự án và chủ đầu tư chỉ đạo đơn vị tư vấn khảo sát kỹ địa chất, lựa chọn giải pháp kinh tế – kỹ thuật tối ưu nhằm tận dụng tối đa cốt nền tự nhiên. Đơn vị thi công không được đào bỏ lớp nền cũ khi chưa có giải pháp gia cố, tận dụng đất đào làm đất san nền và móng đường cho chính dự án.</p>
+    <h2>Bắt buộc tái chế phế thải ngay giai đoạn giải phóng mặt bằng</h2>
+    <p>Đối với các dự án sắp và đang triển khai, Thành phố yêu cầu ngay trong giai đoạn giải phóng mặt bằng phải tổ chức xử lý, tái chế chất thải rắn tại công trường (khi đủ mặt bằng), tận dụng sản phẩm cốt liệu tái chế cho công tác san lấp, đắp nền và làm lớp móng công trình.</p>`
   },
 
   // === THÔNG TƯ, NGHỊ ĐỊNH & QUYẾT ĐỊNH PHÁP LÝ (TRÌNH BÀY DẠNG VĂN BẢN CHÍNH THỐNG, KHÔNG DÙNG ẢNH AI) ===

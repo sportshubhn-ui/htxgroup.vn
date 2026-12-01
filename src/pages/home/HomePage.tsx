@@ -691,7 +691,7 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* 3 Authentic Press Articles (Exact original titles, images & links) */}
+          {/* 3 Authentic Press Articles (Original titles, authentic press photos & source citations) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             {newsArticles
               .filter((a) => a.category === 'bao-chi')
@@ -702,10 +702,8 @@ export function HomePage() {
                   className="bg-[#FFFCF6] rounded-2xl overflow-hidden border border-emerald-900/10 shadow-2xs hover:shadow-md transition flex flex-col justify-between group"
                 >
                   <div>
-                    <a
-                      href={article.externalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      to={`/${article.slug}`}
                       className="block relative h-44 bg-gray-100 overflow-hidden"
                     >
                       <img
@@ -714,18 +712,20 @@ export function HomePage() {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <span className="absolute top-2.5 left-2.5 px-2.5 py-1 bg-[#064D35]/95 text-[#B2E5C0] text-[10px] font-bold uppercase rounded-md shadow-xs">
-                        {article.sourceName}
+                        {t('Nguồn:', 'Source:')} {article.sourceName}
                       </span>
-                    </a>
+                    </Link>
                     <div className="p-5 space-y-2">
                       <div className="flex items-center justify-between text-[11px] text-gray-500">
-                        <span className="font-semibold text-emerald-800 truncate">{article.sourceName}</span>
+                        <span className="font-semibold text-emerald-800 truncate">
+                          {t('Nguồn:', 'Source:')} {article.sourceName}
+                        </span>
                         <span className="shrink-0 ml-2">{article.date}</span>
                       </div>
                       <h3 className="font-bold text-sm text-gray-900 group-hover:text-[#064D35] transition line-clamp-3 leading-snug">
-                        <a href={article.externalUrl} target="_blank" rel="noopener noreferrer">
+                        <Link to={`/${article.slug}`}>
                           {article.title}
-                        </a>
+                        </Link>
                       </h3>
                       <p className="text-xs text-gray-600 line-clamp-3 leading-relaxed">
                         {article.excerpt}
@@ -733,15 +733,13 @@ export function HomePage() {
                     </div>
                   </div>
                   <div className="px-5 pb-5 pt-2">
-                    <a
-                      href={article.externalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      to={`/${article.slug}`}
                       className="inline-flex items-center gap-1 text-xs font-bold uppercase text-[#064D35] hover:text-emerald-700"
                     >
-                      <span>{t('Đọc bài gốc', 'Read Original')}</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
+                      <span>{t('Đọc chi tiết', 'Read Details')}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
                   </div>
                 </article>
               ))}
