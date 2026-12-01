@@ -1,15 +1,23 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { SEO } from '@/components/common/SEO'
-import { faqList, companyInfo } from '@/data/htxData'
+import { useSiteData } from '@/hooks/useSiteData'
 import { ChevronDown, Search, HelpCircle, ChevronRight, Phone } from 'lucide-react'
 
 export function FaqPage() {
+  const { faqList, companyInfo, t, lang } = useSiteData()
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
-  const categories = ['all', 'Tiếp nhận', 'Vận hành', 'Dịch vụ', 'Vật liệu', 'Báo giá']
+  useEffect(() => {
+    setSelectedCategory('all')
+  }, [lang])
+
+  const categories = useMemo(
+    () => ['all', ...Array.from(new Set(faqList.map((f) => f.category)))],
+    [faqList]
+  )
 
   const filteredFaqs = useMemo(() => {
     return faqList.filter((f) => {
@@ -20,34 +28,40 @@ export function FaqPage() {
         f.answer.toLowerCase().includes(searchQuery.toLowerCase())
       return matchCat && matchQuery
     })
-  }, [selectedCategory, searchQuery])
+  }, [selectedCategory, searchQuery, faqList])
 
   return (
     <div className="bg-[#FFFCF6] min-h-[80vh] py-10 lg:py-14">
       <SEO
-        title="Câu Hỏi Thường Gặp (FAQ) – Hành Tinh Xanh"
-        description="Giải đáp các câu hỏi thường gặp về thủ tục đổ phế thải tại bãi Ngõ 46 Liên Mạc - Thượng Cát - Hà Nội, quy trình thu gom, xe ben vận chuyển và báo giá vật liệu."
+        title={t('Câu Hỏi Thường Gặp (FAQ) – Hành Tinh Xanh', 'Frequently Asked Questions (FAQ) – Green Planet')}
+        description={t(
+          'Giải đáp các câu hỏi thường gặp về thủ tục đổ phế thải tại bãi Ngõ 46 Liên Mạc - Thượng Cát - Hà Nội, quy trình thu gom, xe ben vận chuyển và báo giá vật liệu.',
+          'Answers to common questions about C&D waste drop-off procedures at Alley 46 Lien Mac Yard, on-site collection, haulage, and material quotations.'
+        )}
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav className="flex items-center text-xs text-gray-500 mb-6 gap-2">
-          <Link to="/" className="hover:text-[#064D35]">Trang Chủ</Link>
+          <Link to="/" className="hover:text-[#064D35]">{t('Trang Chủ', 'Home')}</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-gray-900 font-semibold">Hỏi đáp thường gặp</span>
+          <span className="text-gray-900 font-semibold">{t('Hỏi đáp thường gặp', 'FAQ')}</span>
         </nav>
 
         {/* Heading */}
         <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-100 text-[#064D35] text-xs font-bold rounded-full mb-3 uppercase tracking-wider">
             <HelpCircle className="w-3.5 h-3.5" />
-            <span>Hỗ trợ khách hàng</span>
+            <span>{t('Hỗ trợ khách hàng', 'Customer Support')}</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-extrabold uppercase text-[#064D35] tracking-tight">
-            CÂU HỎI THƯỜNG GẶP (FAQ)
+            {t('CÂU HỎI THƯỜNG GẶP (FAQ)', 'FREQUENTLY ASKED QUESTIONS')}
           </h1>
           <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-            Các câu hỏi phổ biến nhất về thủ tục tiếp nhận chất thải rắn xây dựng, điều kiện vào bãi Ngõ 46 Liên Mạc - Thượng Cát - Hà Nội và chính sách cung cấp vật liệu.
+            {t(
+              'Các câu hỏi phổ biến nhất về thủ tục tiếp nhận chất thải rắn xây dựng, điều kiện vào bãi Ngõ 46 Liên Mạc - Thượng Cát - Hà Nội và chính sách cung cấp vật liệu.',
+              'Most common questions regarding construction waste reception, Lien Mac Yard access conditions, and material supply policies.'
+            )}
           </p>
         </div>
 
@@ -58,7 +72,10 @@ export function FaqPage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm kiếm câu hỏi (vd: bãi Liên Mạc, thủ tục cân xe, cốt liệu tái chế...)"
+              placeholder={t(
+                'Tìm kiếm câu hỏi (vd: bãi Liên Mạc, thủ tục cân xe, cốt liệu tái chế...)',
+                'Search questions (e.g., Lien Mac yard, drop-off procedure, RCA...)'
+              )}
               className="w-full h-12 pl-11 pr-4 text-xs sm:text-sm bg-white border border-emerald-900/10 rounded-2xl shadow-xs focus:ring-2 focus:ring-[#064D35] focus:outline-none"
             />
             <Search className="w-5 h-5 text-gray-400 absolute left-3.5 top-3.5" />
@@ -75,7 +92,7 @@ export function FaqPage() {
                     : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'
                 }`}
               >
-                {cat === 'all' ? 'Tất cả chủ đề' : cat}
+                {cat === 'all' ? t('Tất cả chủ đề', 'All Topics') : cat}
               </button>
             ))}
           </div>
@@ -85,7 +102,7 @@ export function FaqPage() {
         <div className="space-y-3 mb-12">
           {filteredFaqs.length === 0 ? (
             <div className="text-center py-12 bg-white rounded-2xl border border-gray-200 text-gray-500">
-              <p className="text-sm">Không tìm thấy câu hỏi phù hợp với từ khóa của bạn.</p>
+              <p className="text-sm">{t('Không tìm thấy câu hỏi phù hợp với từ khóa của bạn.', 'No questions matched your search.')}</p>
               <button
                 onClick={() => {
                   setSearchQuery('')
@@ -93,7 +110,7 @@ export function FaqPage() {
                 }}
                 className="mt-3 text-xs font-bold text-[#064D35] underline"
               >
-                Xem tất cả câu hỏi
+                {t('Xem tất cả câu hỏi', 'View All Questions')}
               </button>
             </div>
           ) : (
@@ -109,7 +126,7 @@ export function FaqPage() {
                     className="w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-gray-50/70 transition"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="px-2 py-0.5 bg-emerald-100 text-[#064D35] text-[10px] font-bold rounded uppercase">
+                      <span className="px-2 py-0.5 bg-emerald-100 text-[#064D35] text-[10px] font-bold rounded uppercase shrink-0">
                         {faq.category}
                       </span>
                       <h3 className="font-bold text-xs sm:text-sm text-gray-900">
@@ -136,23 +153,28 @@ export function FaqPage() {
 
         {/* Contact banner */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-emerald-900/10 shadow-xs text-center space-y-3">
-          <h4 className="text-base font-bold text-gray-900">Bạn có câu hỏi riêng về công trình của mình?</h4>
+          <h4 className="text-base font-bold text-gray-900">
+            {t('Bạn có câu hỏi riêng về công trình của mình?', 'Have a specific question about your project?')}
+          </h4>
           <p className="text-xs text-gray-500">
-            Hãy liên hệ với đội ngũ chuyên môn của chúng tôi để được giải đáp cụ thể theo đặc thù công trường.
+            {t(
+              'Hãy liên hệ với đội ngũ chuyên môn của chúng tôi để được giải đáp cụ thể theo đặc thù công trường.',
+              'Contact our specialists for tailored answers based on your site conditions.'
+            )}
           </p>
-          <div className="pt-2 flex justify-center gap-3">
+          <div className="pt-2 flex flex-wrap justify-center gap-3">
             <a
               href={`tel:${companyInfo.hotline.replace(/\s/g, '')}`}
               className="px-5 py-2.5 bg-[#064D35] text-white rounded-xl text-xs font-bold uppercase transition flex items-center gap-2"
             >
               <Phone className="w-3.5 h-3.5" />
-              <span>Gọi ngay: {companyInfo.hotline}</span>
+              <span>{t('Gọi ngay:', 'Call Now:')} {companyInfo.hotline}</span>
             </a>
             <Link
               to="/lien-he"
               className="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-xl text-xs font-bold uppercase transition"
             >
-              Gửi biểu mẫu liên hệ
+              {t('Gửi biểu mẫu liên hệ', 'Send Contact Form')}
             </Link>
           </div>
         </div>

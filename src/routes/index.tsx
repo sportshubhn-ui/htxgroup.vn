@@ -23,18 +23,27 @@ import { VideoPage } from '@/pages/VideoPage'
 import { AdminPage } from '@/pages/AdminPage'
 import { DynamicContentPage } from '@/pages/DynamicContentPage'
 import { Link } from 'react-router-dom'
+import { useLanguage } from '@/context/LanguageContext'
 
 function NotFound() {
+  const { t } = useLanguage()
   return (
     <div className="py-24 text-center bg-[#FFFCF6] min-h-[60vh] flex flex-col items-center justify-center">
       <h1 className="text-6xl font-black text-[#064D35]">404</h1>
-      <p className="text-xl font-bold text-gray-800 mt-4">Không tìm thấy trang yêu cầu</p>
-      <p className="text-sm text-gray-500 mt-2">Trang bạn đang tìm kiếm không tồn tại hoặc đã được chuyển sang địa chỉ mới.</p>
+      <p className="text-xl font-bold text-gray-800 mt-4">
+        {t('Không tìm thấy trang yêu cầu', 'Page Not Found')}
+      </p>
+      <p className="text-sm text-gray-500 mt-2">
+        {t(
+          'Trang bạn đang tìm kiếm không tồn tại hoặc đã được chuyển sang địa chỉ mới.',
+          'The page you are looking for does not exist or has been moved to a new address.'
+        )}
+      </p>
       <Link
         to="/"
         className="mt-6 px-6 py-2.5 bg-[#064D35] hover:bg-[#043826] text-white text-xs font-bold uppercase rounded-xl tracking-wider transition"
       >
-        Về trang chủ
+        {t('Về trang chủ', 'Back to Home')}
       </Link>
     </div>
   )

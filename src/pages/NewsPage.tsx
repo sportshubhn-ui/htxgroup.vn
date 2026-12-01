@@ -1,33 +1,38 @@
 import { Link } from 'react-router-dom'
-import { newsArticles } from '@/data/htxData'
+import { useSiteData } from '@/hooks/useSiteData'
 import { SEO } from '@/components/common/SEO'
 import { Calendar, ArrowRight, ChevronRight } from 'lucide-react'
 
 export function NewsPage() {
+  const { newsArticles, t } = useSiteData()
+
   return (
     <div className="bg-gray-50 py-10 lg:py-14 min-h-[70vh]">
       <SEO
-        title="Tin Tức Sự Kiện"
-        description="Tin tức hoạt động, quy định xử lý chất thải rắn xây dựng và công nghệ tái chế bảo vệ môi trường của Hành Tinh Xanh."
+        title={t('Tin Tức Sự Kiện', 'News & Events')}
+        description={t(
+          'Tin tức hoạt động, quy định xử lý chất thải rắn xây dựng và công nghệ tái chế bảo vệ môi trường của Hành Tinh Xanh.',
+          'Operational updates, construction waste management regulations, and green recycling technologies from Green Planet.'
+        )}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav className="flex items-center text-xs text-gray-500 mb-6 gap-2">
-          <Link to="/" className="hover:text-emerald-700">Trang Chủ</Link>
+          <Link to="/" className="hover:text-emerald-700">{t('Trang Chủ', 'Home')}</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-gray-900 font-medium">Tin Tức</span>
+          <span className="text-gray-900 font-medium">{t('Tin Tức', 'News')}</span>
         </nav>
 
         <div className="mb-10 text-center">
           <h1 className="text-2xl sm:text-3xl font-extrabold uppercase text-gray-900 tracking-tight">
-            TIN TỨC & SỰ KIỆN MÔI TRƯỜNG
+            {t('TIN TỨC & SỰ KIỆN MÔI TRƯỜNG', 'ENVIRONMENTAL NEWS & UPDATES')}
           </h1>
           <div className="w-20 h-1 bg-emerald-600 mx-auto mt-3" />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {newsArticles.map((article: typeof newsArticles[0]) => (
+          {newsArticles.map((article) => (
             <article
               key={article.slug}
               className="bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition flex flex-col justify-between group"
@@ -59,7 +64,7 @@ export function NewsPage() {
                   to={`/${article.slug}`}
                   className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 hover:text-emerald-800"
                 >
-                  <span>Xem chi tiết</span>
+                  <span>{t('Xem chi tiết', 'Read More')}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>

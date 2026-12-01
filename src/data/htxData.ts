@@ -82,7 +82,7 @@ export const partnersData = [
   {
     name: 'Công ty TNHH Phát triển Tài nguyên Kênh đào Bình Lục Quảng Tây',
     shortName: 'Tài nguyên Kênh đào Bình Lục Quảng Tây',
-    logo: '/images/partners/logo-binh-luc-quang-tay.svg',
+    logo: '/images/partners/logo-binh-luc-quang-tay.png',
   },
 ]
 

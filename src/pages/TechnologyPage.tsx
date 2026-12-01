@@ -1,75 +1,96 @@
 import { Link } from 'react-router-dom'
 import { SEO } from '@/components/common/SEO'
+import { useSiteData } from '@/hooks/useSiteData'
 import { Recycle, ChevronRight, ArrowRight } from 'lucide-react'
 
 export function TechnologyPage() {
+  const { t } = useSiteData()
+
   const processSteps = [
     {
       step: '01',
-      title: 'Tiếp nhận & Kiểm tra phân loại đầu vào',
-      desc: 'Phương tiện chở bê tông tháo dỡ và trạc thải tiếp nhận và tập kết tại bãi chính quy được cấp phép của công ty ở Liên Mạc - Thượng Cát. Cán bộ kỹ thuật kiểm tra và phân loại sơ bộ trước khi tập kết.',
-      icon: 'Scale'
+      title: t('Tiếp nhận & Kiểm tra phân loại đầu vào', 'Intake Reception & Preliminary Sorting'),
+      desc: t(
+        'Phương tiện chở bê tông tháo dỡ và trạc thải tiếp nhận và tập kết tại bãi chính quy được cấp phép của công ty ở Liên Mạc - Thượng Cát. Cán bộ kỹ thuật kiểm tra và phân loại sơ bộ trước khi tập kết.',
+        'Vehicles hauling demolished concrete and rubble enter our licensed yard in Lien Mac – Thuong Cat. Technical officers verify and pre-sort incoming material before staging.'
+      ),
     },
     {
       step: '02',
-      title: 'Đập thô & Tách sắt thép bằng máy xúc gầu kẹp',
-      desc: 'Máy xúc gắn búa thủy lực đập vỡ các khối dầm sàn bê tông quá khổ thành kích thước dưới 600mm. Gầu kẹp thủy lực phân tách các thanh sắt thép xây dựng tái chế riêng.',
-      icon: 'Hammer'
+      title: t('Đập thô & Tách sắt thép bằng máy xúc gầu kẹp', 'Primary Breaking & Rebar Separation'),
+      desc: t(
+        'Máy xúc gắn búa thủy lực đập vỡ các khối dầm sàn bê tông quá khổ thành kích thước dưới 600mm. Gầu kẹp thủy lực phân tách các thanh sắt thép xây dựng tái chế riêng.',
+        'Excavators fitted with hydraulic breakers reduce oversized slabs to under 600mm, while hydraulic grapples separate reinforcing steel bars for metal recycling.'
+      ),
     },
     {
       step: '03',
-      title: 'Nghiền đập thứ cấp bằng máy nghiền kẹp hàm',
-      desc: 'Phế liệu bê tông được cấp liên tục vào buồng nghiền kẹp hàm chịu mài mòn cao, phá vỡ cấu trúc đá vữa thành các mảnh cốt liệu nhỏ theo khe xả điều chỉnh.',
-      icon: 'Cog'
+      title: t('Nghiền đập thứ cấp bằng máy nghiền kẹp hàm', 'Secondary Jaw Crushing'),
+      desc: t(
+        'Phế liệu bê tông được cấp liên tục vào buồng nghiền kẹp hàm chịu mài mòn cao, phá vỡ cấu trúc đá vữa thành các mảnh cốt liệu nhỏ theo khe xả điều chỉnh.',
+        'Concrete rubble is continuously fed into heavy-duty wear-resistant jaw crushers to reduce chunks into controlled aggregate sizes.'
+      ),
     },
     {
       step: '04',
-      title: 'Băng tải từ tính hút sạch kim loại thừa',
-      desc: 'Băng chuyền từ tính siêu mạnh hút toàn bộ mạt sắt, đinh ốc, sợi thép văng còn sót lại trong dòng cốt liệu, đảm bảo sản phẩm đầu ra đạt độ tinh khiết tối đa.',
-      icon: 'Magnet'
+      title: t('Băng tải từ tính hút sạch kim loại thừa', 'Overband Magnetic Metal Extraction'),
+      desc: t(
+        'Băng chuyền từ tính siêu mạnh hút toàn bộ mạt sắt, đinh ốc, sợi thép văng còn sót lại trong dòng cốt liệu, đảm bảo sản phẩm đầu ra đạt độ tinh khiết tối đa.',
+        'High-intensity magnetic conveyors remove all remaining steel wires, bolts, and ferrous particles to guarantee clean, pure recycled aggregates.'
+      ),
     },
     {
       step: '05',
-      title: 'Sàng rung phân cấp đa tầng (Screening)',
-      desc: 'Dây chuyền máy sàng 3 tầng lưới phân tách dòng hạt thành: Mạt đá nghiền (0-5mm), Cốt liệu dăm (10-25mm) và Cấp phối đá dăm tái chế (RCA).',
-      icon: 'Layers'
+      title: t('Sàng rung phân cấp đa tầng (Screening)', 'Multi-Deck Vibrating Screening'),
+      desc: t(
+        'Dây chuyền máy sàng 3 tầng lưới phân tách dòng hạt thành: Mạt đá nghiền (0-5mm), Cốt liệu dăm (10-25mm) và Cấp phối đá dăm tái chế (RCA).',
+        '3-deck vibrating screens classify crushed output into crushed fines (0–5mm), coarse aggregate (10–25mm), and graded recycled road-base (RCA).'
+      ),
     },
     {
       step: '06',
-      title: 'Thử nghiệm chất lượng & Bàn giao công trình',
-      desc: 'Lấy mẫu kiểm tra thành phần hạt, độ hao mòn va đập và hệ số đầm nén trước khi xuất kho cho các dự án giao thông, tôn nền công trình xanh.',
-      icon: 'Check'
-    }
+      title: t('Thử nghiệm chất lượng & Bàn giao công trình', 'Quality Testing & Project Delivery'),
+      desc: t(
+        'Lấy mẫu kiểm tra thành phần hạt, độ hao mòn va đập và hệ số đầm nén trước khi xuất kho cho các dự án giao thông, tôn nền công trình xanh.',
+        'Samples are tested for particle gradation, abrasion resistance, and compaction factor prior to dispatch for roadworks and green leveling projects.'
+      ),
+    },
   ]
 
   return (
     <div className="bg-[#FFFCF6] min-h-[80vh] py-10 lg:py-14">
       <SEO
-        title="Công Nghệ Tái Chế CTRXD – Giải Pháp Tuần Hoàn Xanh"
-        description="Quy trình công nghệ nghiền sàng tái chế bê tông và chất thải rắn xây dựng khép kín tại bãi Ngõ 46 Liên Mạc - Thượng Cát - Hà Nội. Tiết kiệm tài nguyên và bảo vệ môi trường."
+        title={t('Công Nghệ Tái Chế CTRXD – Giải Pháp Tuần Hoàn Xanh', 'C&D Waste Recycling Technology – Green Circular Solutions')}
+        description={t(
+          'Quy trình công nghệ nghiền sàng tái chế bê tông và chất thải rắn xây dựng khép kín tại bãi Ngõ 46 Liên Mạc - Thượng Cát - Hà Nội. Tiết kiệm tài nguyên và bảo vệ môi trường.',
+          'Closed-loop crushing and screening technology recycling concrete and construction waste at Alley 46 Lien Mac, Thuong Cat, Hanoi.'
+        )}
       />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav className="flex items-center text-xs text-gray-500 mb-6 gap-2">
-          <Link to="/" className="hover:text-[#064D35]">Trang Chủ</Link>
+          <Link to="/" className="hover:text-[#064D35]">{t('Trang Chủ', 'Home')}</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <Link to="/nang-luc" className="hover:text-[#064D35]">Năng lực</Link>
+          <Link to="/nang-luc" className="hover:text-[#064D35]">{t('Năng lực', 'Capabilities')}</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-gray-900 font-semibold">Công nghệ tái chế</span>
+          <span className="text-gray-900 font-semibold">{t('Công nghệ tái chế', 'Recycling Technology')}</span>
         </nav>
 
         {/* Heading */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-100 text-[#064D35] text-xs font-bold rounded-full mb-3 uppercase tracking-wider">
             <Recycle className="w-3.5 h-3.5" />
-            <span>Kinh tế tuần hoàn</span>
+            <span>{t('Kinh tế tuần hoàn', 'Circular Economy')}</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-extrabold uppercase text-[#064D35] tracking-tight">
-            QUY TRÌNH CÔNG NGHỆ XỬ LÝ & TÁI CHẾ
+            {t('QUY TRÌNH CÔNG NGHỆ XỬ LÝ & TÁI CHẾ', 'WASTE PROCESSING & RECYCLING WORKFLOW')}
           </h1>
           <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-            Mô hình xử lý khép kín biến phế thải bê tông công trình thành nguồn cốt liệu xây dựng đạt chuẩn kỹ thuật, thay thế nguồn đá tự nhiên và giải quyết triệt để vấn đề đổ thải bừa bãi.
+            {t(
+              'Mô hình xử lý khép kín biến phế thải bê tông công trình thành nguồn cốt liệu xây dựng đạt chuẩn kỹ thuật, thay thế nguồn đá tự nhiên và giải quyết triệt để vấn đề đổ thải bừa bãi.',
+              'A closed-loop recycling model transforming concrete demolition debris into engineered aggregates, conserving natural quarries and eliminating illegal dumping.'
+            )}
           </p>
         </div>
 
@@ -105,23 +126,26 @@ export function TechnologyPage() {
         {/* CTA */}
         <div className="p-8 bg-gradient-to-r from-[#064D35] to-[#03271B] text-white rounded-3xl text-center space-y-4 shadow-md">
           <h3 className="text-xl font-bold uppercase tracking-wide">
-            Đồng hành cùng Hành Tinh Xanh kiến tạo công trình xanh
+            {t('Đồng hành cùng Hành Tinh Xanh kiến tạo công trình xanh', 'Partner with Green Planet to Build Greener Projects')}
           </h3>
           <p className="text-xs sm:text-sm text-[#B2E5C0] max-w-xl mx-auto">
-            Sử dụng cốt liệu tái chế (RCA) giúp doanh nghiệp đạt chứng chỉ công trình xanh (LOTUS, LEED) và tối ưu 20-30% chi phí so với vật liệu khai thác tự nhiên.
+            {t(
+              'Sử dụng cốt liệu tái chế (RCA) giúp doanh nghiệp đạt chứng chỉ công trình xanh (LOTUS, LEED) và tối ưu 20-30% chi phí so với vật liệu khai thác tự nhiên.',
+              'Using Recycled Concrete Aggregate (RCA) supports green building certifications (LOTUS, LEED) while saving 20–30% compared to virgin quarried aggregates.'
+            )}
           </p>
-          <div className="pt-2 flex justify-center gap-4">
+          <div className="pt-2 flex flex-wrap justify-center gap-4">
             <Link
               to="/vat-lieu/cot-lieu-tai-che"
               className="px-6 py-3 bg-[#B2E5C0] hover:bg-emerald-200 text-[#064D35] font-bold text-xs uppercase tracking-wider rounded-xl transition"
             >
-              Xem mẫu cốt liệu RCA
+              {t('Xem mẫu cốt liệu RCA', 'View RCA Samples')}
             </Link>
             <Link
               to="/yeu-cau-bao-gia"
               className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition border border-white/20"
             >
-              Yêu cầu báo giá
+              {t('Yêu cầu báo giá', 'Request Quote')}
             </Link>
           </div>
         </div>

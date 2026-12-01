@@ -1,37 +1,45 @@
 import { Link } from 'react-router-dom'
 import { SEO } from '@/components/common/SEO'
-import { equipmentData } from '@/data/htxData'
+import { useSiteData } from '@/hooks/useSiteData'
 import { Wrench, CheckCircle, ChevronRight } from 'lucide-react'
 
 export function EquipmentPage() {
+  const { equipmentData, t } = useSiteData()
+
   return (
     <div className="bg-[#FFFCF6] min-h-[80vh] py-10 lg:py-14">
       <SEO
-        title="Năng Lực Thiết Bị & Đội Xe – Hành Tinh Xanh"
-        description="Dây chuyền máy nghiền kẹp hàm di động, máy sàng rung 3 tầng, máy xúc bánh xích gầu kẹp và đội xe tải ben 3 chân 4 chân của Hành Tinh Xanh."
+        title={t('Năng Lực Thiết Bị & Đội Xe – Hành Tinh Xanh', 'Equipment & Fleet Capabilities – Green Planet')}
+        description={t(
+          'Dây chuyền máy nghiền kẹp hàm di động, máy sàng rung 3 tầng, máy xúc bánh xích gầu kẹp và đội xe tải ben 3 chân 4 chân của Hành Tinh Xanh.',
+          'Mobile jaw crushing lines, 3-deck vibrating screens, hydraulic grapple tracked excavators, and 3-axle / 4-axle dump truck fleet of Green Planet.'
+        )}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav className="flex items-center text-xs text-gray-500 mb-6 gap-2">
-          <Link to="/" className="hover:text-[#064D35]">Trang Chủ</Link>
+          <Link to="/" className="hover:text-[#064D35]">{t('Trang Chủ', 'Home')}</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <Link to="/nang-luc" className="hover:text-[#064D35]">Năng lực</Link>
+          <Link to="/nang-luc" className="hover:text-[#064D35]">{t('Năng lực', 'Capabilities')}</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-gray-900 font-semibold">Thiết bị & Đội xe</span>
+          <span className="text-gray-900 font-semibold">{t('Thiết bị & Đội xe', 'Equipment & Fleet')}</span>
         </nav>
 
         {/* Heading */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-100 text-[#064D35] text-xs font-bold rounded-full mb-3 uppercase tracking-wider">
             <Wrench className="w-3.5 h-3.5" />
-            <span>Cơ giới hiện đại</span>
+            <span>{t('Cơ giới hiện đại', 'Modern Machinery')}</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-extrabold uppercase text-[#064D35] tracking-tight">
-            NĂNG LỰC THIẾT BỊ & PHƯƠNG TIỆN
+            {t('NĂNG LỰC THIẾT BỊ & PHƯƠNG TIỆN', 'EQUIPMENT & FLEET CAPABILITIES')}
           </h1>
           <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-            Hành Tinh Xanh đầu tư đồng bộ hệ thống thiết bị cơ giới chuyên dụng phục vụ công tác phá dỡ, thu gom, vận chuyển và nghiền sàng tái chế chất thải rắn xây dựng.
+            {t(
+              'Hành Tinh Xanh đầu tư đồng bộ hệ thống thiết bị cơ giới chuyên dụng phục vụ công tác phá dỡ, thu gom, vận chuyển và nghiền sàng tái chế chất thải rắn xây dựng.',
+              'Green Planet invests in an integrated fleet of heavy machinery dedicated to demolition, loading, haulage, crushing, and recycling of construction solid waste.'
+            )}
           </p>
         </div>
 
@@ -49,7 +57,7 @@ export function EquipmentPage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <span className="absolute bottom-2 left-2 px-2 py-0.5 bg-black/60 text-white text-[10px] rounded backdrop-blur-xs">
-                  Hình minh họa
+                  {t('Hình minh họa', 'Illustrative Photo')}
                 </span>
                 <span className="absolute top-3 right-3 px-3 py-1 bg-[#064D35] text-[#B2E5C0] text-[11px] font-bold rounded shadow-xs">
                   {item.status}
@@ -62,12 +70,14 @@ export function EquipmentPage() {
                     {item.name}
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                    <strong>Vai trò chính:</strong> {item.role}
+                    <strong>{t('Vai trò chính:', 'Primary Role:')}</strong> {item.role}
                   </p>
                 </div>
 
                 <div className="space-y-2 pt-2 border-t border-gray-100 text-xs">
-                  <span className="font-bold text-[#064D35] block">Đặc điểm kỹ thuật nổi bật:</span>
+                  <span className="font-bold text-[#064D35] block">
+                    {t('Đặc điểm kỹ thuật nổi bật:', 'Key Technical Highlights:')}
+                  </span>
                   <div className="space-y-1.5">
                     {item.features.map((feat, idx) => (
                       <div key={idx} className="flex items-center gap-2 text-gray-700">
@@ -83,7 +93,7 @@ export function EquipmentPage() {
                     to="/yeu-cau-bao-gia"
                     className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-[#064D35] text-xs font-bold uppercase rounded-lg transition"
                   >
-                    <span>Liên hệ thuê thiết bị / Dịch vụ</span>
+                    <span>{t('Liên hệ thuê thiết bị / Dịch vụ', 'Inquire About Machinery / Services')}</span>
                   </Link>
                 </div>
               </div>

@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router-dom'
 import { SEO } from '@/components/common/SEO'
-import { servicesData, companyInfo } from '@/data/htxData'
+import { useSiteData } from '@/hooks/useSiteData'
 import {
   ChevronRight,
   CheckCircle2,
@@ -10,15 +10,21 @@ import {
 
 export function ServiceDetailPage() {
   const { slug } = useParams<{ slug: string }>()
+  const { servicesData, companyInfo, t } = useSiteData()
   const service = servicesData.find((s) => s.slug === slug)
 
   if (!service) {
     return (
       <div className="py-20 text-center max-w-xl mx-auto px-4">
-        <h2 className="text-2xl font-bold text-gray-800">Không tìm thấy dịch vụ</h2>
-        <p className="text-gray-500 mt-2 text-sm">Dịch vụ bạn đang tìm không tồn tại hoặc đã được cập nhật đường dẫn mới.</p>
+        <h2 className="text-2xl font-bold text-gray-800">{t('Không tìm thấy dịch vụ', 'Service Not Found')}</h2>
+        <p className="text-gray-500 mt-2 text-sm">
+          {t(
+            'Dịch vụ bạn đang tìm không tồn tại hoặc đã được cập nhật đường dẫn mới.',
+            'The service you are looking for does not exist or has been moved.'
+          )}
+        </p>
         <Link to="/dich-vu" className="mt-6 inline-block px-5 py-2.5 bg-[#064D35] text-white rounded-lg text-xs font-bold uppercase">
-          Về danh mục dịch vụ
+          {t('Về danh mục dịch vụ', 'Back to Services')}
         </Link>
       </div>
     )
@@ -27,17 +33,17 @@ export function ServiceDetailPage() {
   return (
     <div className="bg-[#FFFCF6] min-h-[80vh] py-10 lg:py-14">
       <SEO
-        title={`${service.name} – Giải Pháp Hành Tinh Xanh`}
-        description={`${service.name}. ${service.shortDesc} Phục vụ tại Hà Nội, liên hệ 0707 155 666.`}
+        title={`${service.name} – ${companyInfo.shortName}`}
+        description={`${service.name}. ${service.shortDesc} ${t('Phục vụ tại Hà Nội, liên hệ 0707 155 666.', 'Serving Hanoi, contact 0707 155 666.')}`}
         image={service.image}
       />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav className="flex items-center text-xs text-gray-500 mb-6 gap-2">
-          <Link to="/" className="hover:text-[#064D35]">Trang Chủ</Link>
+          <Link to="/" className="hover:text-[#064D35]">{t('Trang Chủ', 'Home')}</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <Link to="/dich-vu" className="hover:text-[#064D35]">Dịch vụ</Link>
+          <Link to="/dich-vu" className="hover:text-[#064D35]">{t('Dịch vụ', 'Services')}</Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-gray-900 font-semibold">{service.name}</span>
         </nav>
@@ -53,7 +59,7 @@ export function ServiceDetailPage() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-end p-6 sm:p-10">
               <div className="text-white space-y-2 max-w-3xl">
                 <span className="inline-block px-3 py-1 bg-[#064D35] text-[#B2E5C0] text-xs font-bold uppercase rounded-full">
-                  Dịch vụ chuyên nghiệp
+                  {t('Dịch vụ chuyên nghiệp', 'Professional Service')}
                 </span>
                 <h1 className="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
                   {service.name}
@@ -61,7 +67,7 @@ export function ServiceDetailPage() {
               </div>
             </div>
             <span className="absolute top-3 right-3 px-2 py-0.5 bg-black/60 text-white text-[10px] rounded backdrop-blur-xs">
-              Hình minh họa
+              {t('Hình minh họa', 'Illustrative Photo')}
             </span>
           </div>
 
@@ -69,7 +75,7 @@ export function ServiceDetailPage() {
             {/* Overview */}
             <div>
               <h2 className="text-sm font-bold uppercase tracking-wider text-[#064D35] mb-2">
-                Tổng quan dịch vụ
+                {t('Tổng quan dịch vụ', 'Service Overview')}
               </h2>
               <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
                 {service.shortDesc}
@@ -79,11 +85,11 @@ export function ServiceDetailPage() {
             {/* Scope and Target Customers */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-emerald-50/50 p-6 rounded-2xl border border-emerald-100">
               <div className="space-y-1">
-                <span className="text-xs font-bold uppercase text-[#064D35]">Khách hàng mục tiêu:</span>
+                <span className="text-xs font-bold uppercase text-[#064D35]">{t('Khách hàng mục tiêu:', 'Target Clients:')}</span>
                 <p className="text-xs text-gray-700">{service.targetCustomers}</p>
               </div>
               <div className="space-y-1">
-                <span className="text-xs font-bold uppercase text-[#064D35]">Phạm vi thực hiện:</span>
+                <span className="text-xs font-bold uppercase text-[#064D35]">{t('Phạm vi thực hiện:', 'Service Scope:')}</span>
                 <p className="text-xs text-gray-700">{service.scope}</p>
               </div>
             </div>
@@ -91,7 +97,7 @@ export function ServiceDetailPage() {
             {/* Accepted waste */}
             <div className="space-y-3">
               <h3 className="text-sm font-bold uppercase tracking-wider text-gray-900">
-                Các loại phế thải tiếp nhận & xử lý
+                {t('Các loại phế thải tiếp nhận & xử lý', 'Accepted Waste Categories')}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {service.acceptedWaste.map((item, i) => (
@@ -106,7 +112,7 @@ export function ServiceDetailPage() {
             {/* Step-by-step Process */}
             <div className="space-y-4">
               <h3 className="text-sm font-bold uppercase tracking-wider text-gray-900">
-                Quy trình triển khai tiêu chuẩn 5 bước
+                {t('Quy trình triển khai tiêu chuẩn 5 bước', '5-Step Standard Execution Process')}
               </h3>
               <div className="space-y-3">
                 {service.process.map((step, idx) => (
@@ -123,7 +129,7 @@ export function ServiceDetailPage() {
             {/* Action CTA */}
             <div className="pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="text-xs text-gray-600">
-                <span>Cần tư vấn trực tiếp và khảo sát khối lượng tại công trường?</span>
+                <span>{t('Cần tư vấn trực tiếp và khảo sát khối lượng tại công trường?', 'Need direct consultation and on-site volume survey?')}</span>
               </div>
 
               <div className="flex items-center gap-3 w-full sm:w-auto">
@@ -140,7 +146,7 @@ export function ServiceDetailPage() {
                   className="flex-1 sm:flex-none px-6 py-3 bg-[#064D35] hover:bg-[#043826] text-white font-bold text-xs uppercase rounded-xl transition flex items-center justify-center gap-2 shadow-md"
                 >
                   <Send className="w-4 h-4 text-[#B2E5C0]" />
-                  <span>Yêu cầu báo giá</span>
+                  <span>{t('Yêu cầu báo giá', 'Request Quote')}</span>
                 </Link>
               </div>
             </div>
