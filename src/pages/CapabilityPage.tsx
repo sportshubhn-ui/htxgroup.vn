@@ -343,47 +343,33 @@ export function CapabilityPage() {
 
         {/* 6. THẾ MẠNH DOANH NGHIỆP */}
         <section className="bg-white rounded-3xl p-6 sm:p-10 border border-emerald-900/10 shadow-xs mb-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-md">
-                <img
-                  src="/images/banner-htx-engineers-crusher.jpg"
-                  alt={t('Thế mạnh doanh nghiệp', 'Corporate Strengths')}
-                  className="w-full h-72 sm:h-84 object-cover"
-                />
-              </div>
-            </div>
+          <div className="text-center max-w-3xl mx-auto mb-8">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#064D35] bg-emerald-100 px-3.5 py-1 rounded-full">
+              {t('Nền tảng hợp tác', 'Foundation for Partnership')}
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold uppercase text-[#064D35] tracking-tight mt-3">
+              {t('Thế mạnh doanh nghiệp', 'Corporate Strengths')}
+            </h2>
+          </div>
 
-            <div className="lg:col-span-7 space-y-6">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#064D35] bg-emerald-100 px-3.5 py-1 rounded-full">
-                  {t('Nền tảng hợp tác', 'Foundation for Partnership')}
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold uppercase text-[#064D35] tracking-tight mt-3">
-                  {t('Thế mạnh doanh nghiệp', 'Corporate Strengths')}
-                </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {companyStrengths.map((str, idx) => (
+              <div key={idx} className="p-6 bg-[#FFFCF6] rounded-2xl border border-emerald-900/10 space-y-2.5">
+                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-[#064D35] flex items-center justify-center">
+                  {idx === 0 ? (
+                    <TrendingUp className="w-5 h-5" />
+                  ) : (
+                    <Globe2 className="w-5 h-5" />
+                  )}
+                </div>
+                <h4 className="font-bold text-base text-gray-900">
+                  {str.title}
+                </h4>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  {str.desc}
+                </p>
               </div>
-
-              <div className="space-y-4">
-                {companyStrengths.map((str, idx) => (
-                  <div key={idx} className="p-4 bg-[#FFFCF6] rounded-xl border border-emerald-900/10 space-y-1">
-                    <div className="flex items-center gap-2">
-                      {idx === 0 ? (
-                        <TrendingUp className="w-4 h-4 text-[#064D35] shrink-0" />
-                      ) : (
-                        <Globe2 className="w-4 h-4 text-[#064D35] shrink-0" />
-                      )}
-                      <h4 className="font-bold text-sm text-gray-900">
-                        {str.title}
-                      </h4>
-                    </div>
-                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed pl-6">
-                      {str.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 

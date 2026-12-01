@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom'
 import { useSiteData } from '@/hooks/useSiteData'
 import { SEO } from '@/components/common/SEO'
-import { Calendar, ChevronRight, Share2, Printer, ArrowLeft, Scale, ArrowRight } from 'lucide-react'
+import { Calendar, ChevronRight, Share2, Printer, ArrowLeft, Scale, ArrowRight, ExternalLink } from 'lucide-react'
 
 export function NewsDetailPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -14,9 +14,10 @@ export function NewsDetailPage() {
     categoryLabel: t('Tin tức', 'News'),
     docNumber: undefined,
     sourceName: companyInfo.shortName,
+    externalUrl: undefined,
     title: t('Bài viết không tìm thấy', 'Article Not Found'),
     date: '',
-    image: '/images/banner-htx-engineers-crusher.jpg',
+    image: undefined,
     excerpt: t(
       'Bài viết bạn yêu cầu hiện không tồn tại hoặc đã bị di chuyển.',
       'The article you requested does not exist or has been moved.'
@@ -28,7 +29,7 @@ export function NewsDetailPage() {
   }
 
   const relatedArticles = newsArticles
-    .filter((a) => a.slug !== article.slug)
+    .filter((a) => a.slug !== article.slug && !a.externalUrl)
     .slice(0, 3)
 
   return (
@@ -100,6 +101,7 @@ export function NewsDetailPage() {
             </div>
           </div>
 
+          {/* Only render image when an authentic image is attached */}
           {article.image && (
             <div className="mb-8 rounded-2xl overflow-hidden border border-gray-100 shadow-xs">
               <img
@@ -116,10 +118,24 @@ export function NewsDetailPage() {
             </div>
           )}
 
-          <div
-            className="prose max-w-none text-gray-700 leading-relaxed text-sm sm:text-base space-y-4 [&>p]:mb-4 [&>p]:leading-relaxed [&>img]:rounded-xl [&>img]:my-4 [&>h2]:text-lg [&>h2]:sm:text-xl [&>h2]:font-extrabold [&>h2]:text-[#064D35] [&>h2]:pt-2 [&>h3]:text-base [&>h3]:font-bold [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:space-y-2 [&>ul>li]:leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: article.content }}
-          />
+          {article.externalUrl ? (
+            <div className="py-4">
+              <a
+                href={article.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#064D35] hover:bg-[#043826] text-white font-bold text-xs uppercase rounded-xl transition shadow-xs"
+              >
+                <span>{t(`Đọc toàn văn bài gốc tại ${article.sourceName}`, `Read Original Article on ${article.sourceName}`)}</span>
+                <ExternalLink className="w-4 h-4 text-[#B2E5C0]" />
+              </a>
+            </div>
+          ) : (
+            <div
+              className="prose max-w-none text-gray-700 leading-relaxed text-sm sm:text-base space-y-4 [&>p]:mb-4 [&>p]:leading-relaxed [&>img]:rounded-xl [&>img]:my-4 [&>h2]:text-lg [&>h2]:sm:text-xl [&>h2]:font-extrabold [&>h2]:text-[#064D35] [&>h2]:pt-2 [&>h3]:text-base [&>h3]:font-bold [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:space-y-2 [&>ul>li]:leading-relaxed"
+              dangerouslySetInnerHTML={{ __html: article.content }}
+            />
+          )}
 
           {/* Consultation CTA */}
           <div className="mt-8 p-5 bg-gradient-to-r from-[#064D35] to-[#03271B] text-white rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -159,7 +175,7 @@ export function NewsDetailPage() {
           </div>
         </article>
 
-        {/* Related Articles */}
+        {/* Related Legal Documents & Articles */}
         <div className="mt-12">
           <div className="flex items-center justify-between mb-5">
             <h3 className="text-base sm:text-lg font-extrabold uppercase text-[#064D35]">

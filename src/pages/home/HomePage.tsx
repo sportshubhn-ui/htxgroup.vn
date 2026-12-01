@@ -663,62 +663,69 @@ export function HomePage() {
                 {t('Pháp lý & Báo chí', 'Regulations & Press')}
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold uppercase text-[#064D35] tracking-tight mt-3">
-                {t('THÔNG TƯ, NGHỊ ĐỊNH & TIN TỨC CTRXD MỚI NHẤT', 'LATEST C&D WASTE REGULATIONS & PRESS UPDATES')}
+                {t('BÁO CHÍ & THÔNG TƯ NGHỊ ĐỊNH CTRXD MỚI NHẤT', 'LATEST PRESS & C&D WASTE REGULATIONS')}
               </h2>
               <p className="mt-2 text-xs sm:text-sm text-gray-600 max-w-2xl">
                 {t(
-                  'Cập nhật liên tục các quyết định, chỉ thị, nghị định mới nhất của Chính phủ và UBND TP Hà Nội cùng điểm tin báo chí về tái chế chất thải rắn xây dựng.',
-                  'Stay updated with the latest Government decrees, circulars, Hanoi People’s Committee directives, and industry press on construction waste recycling.'
+                  'Điểm tin nguyên bản từ báo chí chính thống cùng các văn bản Thông tư, Nghị định, Quyết định mới nhất về quản lý và tái chế chất thải rắn xây dựng.',
+                  'Original coverage from leading newspapers alongside the latest official decrees, circulars, and directives on construction waste recycling.'
                 )}
               </p>
             </div>
 
-            <Link
-              to="/tin-tuc"
-              className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#064D35] text-[#064D35] hover:bg-emerald-50 rounded-xl text-xs font-bold uppercase tracking-wider transition shrink-0"
-            >
-              <span>{t('Xem tất cả tin tức & văn bản', 'View All News & Legal Docs')}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <Link
+                to="/bao-chi"
+                className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#064D35] text-[#064D35] hover:bg-emerald-50 rounded-xl text-xs font-bold uppercase tracking-wider transition"
+              >
+                <span>{t('Điểm tin báo chí', 'Press Digest')}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                to="/tin-tuc?cat=phap-ly"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#064D35] text-white hover:bg-[#043826] rounded-xl text-xs font-bold uppercase tracking-wider transition"
+              >
+                <span>{t('Thông tư & Nghị định', 'Circulars & Decrees')}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#B2E5C0]" />
+              </Link>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* 3 Authentic Press Articles (Exact original titles, images & links) */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             {newsArticles
-              .filter((a) =>
-                [
-                  'quyet-dinh-164-2026-qd-ubnd-ha-noi-dinh-muc-tai-che-ctrxd',
-                  'nghi-dinh-05-2025-nd-cp-va-thong-tu-07-2025-tt-btnmt-luat-bvmt',
-                  'ha-noi-3400-tan-ctrxd-ngay-lo-trinh-2030-bat-buoc-vat-lieu-tai-che',
-                ].includes(a.slug)
-              )
+              .filter((a) => a.category === 'bao-chi')
+              .slice(0, 3)
               .map((article) => (
                 <article
                   key={article.slug}
                   className="bg-[#FFFCF6] rounded-2xl overflow-hidden border border-emerald-900/10 shadow-2xs hover:shadow-md transition flex flex-col justify-between group"
                 >
                   <div>
-                    <div className="relative h-44 bg-gray-100 overflow-hidden">
+                    <a
+                      href={article.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block relative h-44 bg-gray-100 overflow-hidden"
+                    >
                       <img
                         src={article.image}
                         alt={article.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <span className="absolute top-2.5 left-2.5 px-2.5 py-1 bg-[#064D35]/95 text-[#B2E5C0] text-[10px] font-bold uppercase rounded-md shadow-xs">
-                        {article.categoryLabel}
+                        {article.sourceName}
                       </span>
-                      {article.docNumber && (
-                        <span className="absolute bottom-2 right-2 px-2 py-0.5 bg-black/70 text-white text-[10px] font-mono font-bold rounded backdrop-blur-xs">
-                          {article.docNumber}
-                        </span>
-                      )}
-                    </div>
+                    </a>
                     <div className="p-5 space-y-2">
                       <div className="flex items-center justify-between text-[11px] text-gray-500">
                         <span className="font-semibold text-emerald-800 truncate">{article.sourceName}</span>
                         <span className="shrink-0 ml-2">{article.date}</span>
                       </div>
-                      <h3 className="font-bold text-sm text-gray-900 group-hover:text-[#064D35] transition line-clamp-2 leading-snug">
-                        <Link to={`/${article.slug}`}>{article.title}</Link>
+                      <h3 className="font-bold text-sm text-gray-900 group-hover:text-[#064D35] transition line-clamp-3 leading-snug">
+                        <a href={article.externalUrl} target="_blank" rel="noopener noreferrer">
+                          {article.title}
+                        </a>
                       </h3>
                       <p className="text-xs text-gray-600 line-clamp-3 leading-relaxed">
                         {article.excerpt}
@@ -726,16 +733,52 @@ export function HomePage() {
                     </div>
                   </div>
                   <div className="px-5 pb-5 pt-2">
-                    <Link
-                      to={`/${article.slug}`}
+                    <a
+                      href={article.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-bold uppercase text-[#064D35] hover:text-emerald-700"
                     >
-                      <span>{t('Đọc chi tiết', 'Read Details')}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+                      <span>{t('Đọc bài gốc', 'Read Original')}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                 </article>
               ))}
+          </div>
+
+          {/* Clean Typographic Legal Reference Strip (Zero AI images) */}
+          <div className="bg-[#FFFCF6] rounded-2xl p-5 border border-emerald-900/15">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <span className="text-xs font-extrabold uppercase text-[#064D35] tracking-wider">
+                {t('Văn bản Thông tư, Nghị định & Quyết định mới cập nhật:', 'Recently Updated Circulars, Decrees & Decisions:')}
+              </span>
+              <Link to="/tin-tuc?cat=phap-ly" className="text-xs font-bold text-[#064D35] hover:underline shrink-0">
+                {t('Xem tất cả →', 'View all →')}
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {newsArticles
+                .filter((a) => a.category === 'phap-ly')
+                .slice(0, 3)
+                .map((doc) => (
+                  <Link
+                    key={doc.slug}
+                    to={`/${doc.slug}`}
+                    className="p-3.5 bg-white rounded-xl border border-emerald-900/10 border-l-4 border-l-[#064D35] hover:shadow-xs transition group flex flex-col justify-between gap-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2 py-0.5 bg-emerald-50 text-[#064D35] font-mono text-[10px] font-extrabold rounded">
+                        {doc.docNumber}
+                      </span>
+                      <span className="text-[10px] text-gray-400">{doc.date}</span>
+                    </div>
+                    <p className="text-xs font-bold text-gray-900 group-hover:text-[#064D35] line-clamp-2 leading-snug">
+                      {doc.title}
+                    </p>
+                  </Link>
+                ))}
+            </div>
           </div>
         </div>
       </section>

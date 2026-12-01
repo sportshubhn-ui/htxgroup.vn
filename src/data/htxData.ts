@@ -439,14 +439,90 @@ export interface NewsArticle {
   categoryLabel: string
   docNumber?: string
   sourceName?: string
+  externalUrl?: string
   date: string
-  image: string
+  image?: string
   title: string
   excerpt: string
   content: string
 }
 
 export const newsArticles: NewsArticle[] = [
+  // === THÔNG TIN BÁO CHÍ (GIỮ NGUYÊN TIÊU ĐỀ, ẢNH & LINK BÀI GỐC) ===
+  {
+    slug: 'congluan-ha-noi-tim-loi-giai-dua-vat-lieu-tai-che-vao-cong-trinh-xay-dung',
+    category: 'bao-chi',
+    categoryLabel: 'Báo chí',
+    sourceName: 'Báo Nhà báo & Công luận',
+    externalUrl: 'https://congluan.vn/ha-noi-tim-loi-giai-dua-vat-lieu-tai-che-vao-cong-trinh-xay-dung-post369166.html',
+    date: '28/11/2026',
+    image: '/images/press/congluan-vat-lieu-tai-che.webp',
+    title: 'Hà Nội tìm lời giải đưa vật liệu tái chế vào công trình xây dựng',
+    excerpt: 'Đứng trước nghịch lý phế thải phá dỡ ùn ứ trong khi các dự án hạ tầng thiếu hụt vật liệu san lấp, Hà Nội chọn cách mở "đầu ra" bằng đầu tư công, chuẩn hóa định mức kỹ thuật và siết kiểm soát hiện trường để đưa vật liệu tái chế vào công trình.',
+    content: '<p>Xem toàn văn bài viết gốc trên Báo Nhà báo &amp; Công luận.</p>'
+  },
+  {
+    slug: 'thanhnien-ha-noi-yeu-cau-phan-loai-chat-thai-ran-xay-dung-truoc-khi-tai-che',
+    category: 'bao-chi',
+    categoryLabel: 'Báo chí',
+    sourceName: 'Báo Thanh Niên',
+    externalUrl: 'https://thanhnien.vn/ha-noi-yeu-cau-phan-loai-chat-thai-ran-xay-dung-truoc-khi-tai-che-185261126160842225.htm',
+    date: '26/11/2026',
+    image: '/images/press/thanhnien-phan-loai-ctrxd.png',
+    title: 'Hà Nội yêu cầu phân loại chất thải rắn xây dựng trước khi tái chế',
+    excerpt: 'UBND thành phố Hà Nội vừa ban hành Quyết định số 164/2026/QĐ-UBND ngày 23.11.2026 về định mức kinh tế - kỹ thuật công tác sản xuất vật liệu tái chế từ chất thải rắn xây dựng trong phá dỡ công trình trên địa bàn, sử dụng hệ thống máy nghiền sàng di động RM 70 GO.',
+    content: '<p>Xem toàn văn bài viết gốc trên Báo Thanh Niên.</p>'
+  },
+  {
+    slug: 'baotintuc-ha-noi-de-xuat-uu-dai-doanh-nghiep-tai-che-phe-thai-xay-dung',
+    category: 'bao-chi',
+    categoryLabel: 'Báo chí',
+    sourceName: 'Báo Tin tức (TTXVN)',
+    externalUrl: 'https://baotintuc.vn/ha-noi-de-xuat-uu-dai-doanh-nghiep-tai-che-phe-thai-xay-dung-post1406046.html',
+    date: '26/11/2026',
+    image: '/images/press/baotintuc-uu-dai-tai-che.webp',
+    title: 'Hà Nội đề xuất ưu đãi doanh nghiệp tái chế phế thải xây dựng',
+    excerpt: 'Hà Nội đề xuất áp dụng các chính sách ưu đãi về tài chính, đất đai và thuế đối với hoạt động thu gom, vận chuyển, tái chế, tái sử dụng chất thải rắn xây dựng.',
+    content: '<p>Xem toàn văn bài viết gốc trên Báo Tin tức (TTXVN).</p>'
+  },
+  {
+    slug: 'hanoimoi-do-phe-thai-xay-dung-o-ha-noi-xu-phat-nghiem-dong-thoi-khuyen-khich-tai-che',
+    category: 'bao-chi',
+    categoryLabel: 'Báo chí',
+    sourceName: 'Báo Hà Nội Mới',
+    externalUrl: 'https://hanoimoi.vn/do-phe-thai-xay-dung-o-ha-noi-xu-phat-nghiem-dong-thoi-khuyen-khich-tai-che-1767597.html',
+    date: '25/11/2026',
+    image: '/images/press/hanoimoi-xu-phat-tai-che.jpg',
+    title: 'Đổ phế thải xây dựng ở Hà Nội: Xử phạt nghiêm, đồng thời khuyến khích tái chế',
+    excerpt: 'Bên cạnh việc tăng cường kiểm tra, xử lý nghiêm hành vi đổ trộm phế thải xây dựng, Hà Nội đang xây dựng chính sách hỗ trợ, ưu đãi đối với hoạt động thu gom, vận chuyển, tái chế, tái sử dụng chất thải rắn xây dựng, hướng tới phát triển đô thị xanh, văn minh và bền vững.',
+    content: '<p>Xem toàn văn bài viết gốc trên Báo Hà Nội Mới.</p>'
+  },
+  {
+    slug: 'baoxaydung-ha-noi-yeu-cau-bo-tri-quy-dat-dua-cong-nghe-vao-xu-ly-ctrxd-tai-cho',
+    category: 'bao-chi',
+    categoryLabel: 'Báo chí',
+    sourceName: 'Báo Xây dựng',
+    externalUrl: 'https://baoxaydung.vn/ha-noi-yeu-cau-bo-tri-quy-dat-dua-cong-nghe-vao-xu-ly-chat-thai-ran-xay-dung-tai-cho-1922608191500059.htm',
+    date: '19/08/2026',
+    image: '/images/press/baoxaydung-quy-dat-cong-nghe.jpg',
+    title: 'Hà Nội yêu cầu bố trí quỹ đất, đưa công nghệ vào xử lý chất thải rắn xây dựng tại chỗ',
+    excerpt: 'TP Hà Nội yêu cầu các xã, phường khẩn trương bố trí quỹ đất hình thành điểm tập kết, tiếp nhận và ứng dụng công nghệ xử lý chất thải rắn xây dựng ngay tại địa bàn, qua đó giảm chi phí vận chuyển và hạn chế tình trạng đổ trộm.',
+    content: '<p>Xem toàn văn bài viết gốc trên Báo Xây dựng.</p>'
+  },
+  {
+    slug: 'vnexpress-ha-noi-se-tai-che-phe-thai-xay-dung-ngay-tai-cong-truong',
+    category: 'bao-chi',
+    categoryLabel: 'Báo chí',
+    sourceName: 'Báo VnExpress',
+    externalUrl: 'https://vnexpress.net/ha-noi-se-tai-che-phe-thai-xay-dung-ngay-tai-cong-truong-5102241.html',
+    date: '28/07/2026',
+    image: '/images/press/vnexpress-tai-che-tai-cong-truong.png',
+    title: 'Hà Nội sẽ tái chế phế thải xây dựng ngay tại công trường',
+    excerpt: 'Thành phố yêu cầu các dự án trong giai đoạn giải phóng mặt bằng phải tái chế chất thải rắn ngay tại công trường, sản phẩm tái chế dùng san lấp, đắp nền, làm móng.',
+    content: '<p>Xem toàn văn bài viết gốc trên Báo VnExpress.</p>'
+  },
+
+  // === THÔNG TƯ, NGHỊ ĐỊNH & QUYẾT ĐỊNH PHÁP LÝ (TRÌNH BÀY DẠNG VĂN BẢN CHÍNH THỐNG, KHÔNG DÙNG ẢNH AI) ===
   {
     slug: 'quyet-dinh-164-2026-qd-ubnd-ha-noi-dinh-muc-tai-che-ctrxd',
     category: 'phap-ly',
@@ -454,24 +530,21 @@ export const newsArticles: NewsArticle[] = [
     docNumber: '164/2026/QĐ-UBND',
     sourceName: 'UBND TP Hà Nội',
     date: '23/11/2026',
-    image: '/images/equip-htx-crusher.jpg',
-    title: 'Quyết định 164/2026/QĐ-UBND của UBND TP Hà Nội: Đột phá định mức kinh tế - kỹ thuật sản xuất vật liệu tái chế từ CTRXD',
-    excerpt: 'UBND TP Hà Nội chính thức ban hành 03 mã định mức TC.0001, TC.0002 và TC.0003 cho công tác nghiền sàng tái chế phế thải phá dỡ công trình, tháo gỡ điểm nghẽn dự toán và thanh quyết toán vật liệu tái chế.',
-    content: `<p>Ngày <strong>23/11/2026</strong>, Ủy ban nhân dân Thành phố Hà Nội đã chính thức ban hành <strong>Quyết định số 164/2026/QĐ-UBND</strong> quy định định mức kinh tế - kỹ thuật công tác sản xuất vật liệu tái chế từ chất thải rắn xây dựng (CTRXD) trong hoạt động phá dỡ công trình bằng dây chuyền máy nghiền sàng di động.</p>
-    <h2>1. Chính thức thiết lập 03 nhóm mã định mức pháp lý</h2>
-    <p>Quyết định 164/2026/QĐ-UBND giải quyết triệt để rào cản lớn nhất lâu nay khi lập, thẩm định dự toán và nghiệm thu thanh quyết toán vật liệu tái chế trên địa bàn Thủ đô thông qua 03 nhóm mã định mức rõ ràng:</p>
+    title: 'Quyết định 164/2026/QĐ-UBND của UBND TP Hà Nội: Ban hành định mức kinh tế - kỹ thuật sản xuất vật liệu tái chế từ CTRXD',
+    excerpt: 'Ban hành 03 mã định mức TC.0001, TC.0002 (TCVN 13694:2023) và TC.0003 (TCVN 11969:2018) cho công tác nghiền sàng tái chế phế thải phá dỡ công trình, có hiệu lực từ 03/12/2026.',
+    content: `<p>Ngày <strong>23/11/2026</strong>, Ủy ban nhân dân Thành phố Hà Nội đã chính thức ban hành <strong>Quyết định số 164/2026/QĐ-UBND</strong> (có hiệu lực từ ngày 03/12/2026) quy định định mức kinh tế - kỹ thuật công tác sản xuất vật liệu tái chế từ chất thải rắn xây dựng (CTRXD) trong hoạt động phá dỡ công trình bằng dây chuyền máy nghiền sàng di động.</p>
+    <h2>1. Chính thức thiết lập 03 nhóm mã định mức dự toán</h2>
+    <p>Quyết định 164/2026/QĐ-UBND giải quyết điểm nghẽn lớn nhất lâu nay khi lập, thẩm định dự toán và nghiệm thu thanh quyết toán vật liệu tái chế trên địa bàn Thủ đô thông qua 03 nhóm mã định mức cho 100 m³ sản phẩm:</p>
     <ul>
       <li><strong>Mã TC.0001:</strong> Sản xuất vật liệu san lấp tái chế từ phế thải phá dỡ công trình.</li>
-      <li><strong>Mã TC.0002:</strong> Sản xuất vật liệu cấp phối tái chế từ CTRXD làm lớp móng đường giao thông đô thị.</li>
-      <li><strong>Mã TC.0003:</strong> Sản xuất cốt liệu lớn tái chế cho bê tông từ phế thải phá dỡ công trình.</li>
+      <li><strong>Mã TC.0002:</strong> Sản xuất vật liệu cấp phối tái chế từ CTRXD làm lớp móng đường giao thông đô thị (căn cứ tiêu chuẩn TCVN 13694:2023).</li>
+      <li><strong>Mã TC.0003:</strong> Sản xuất cốt liệu lớn tái chế cho bê tông từ phế thải phá dỡ công trình (căn cứ tiêu chuẩn TCVN 11969:2018).</li>
     </ul>
-    <h2>2. Yêu cầu kỹ thuật bắt buộc đối với nguyên liệu đầu vào & đầu ra</h2>
+    <h2>2. Yêu cầu kỹ thuật bắt buộc đối với nguyên liệu đầu vào &amp; đầu ra</h2>
     <ul>
       <li>CTRXD đưa vào nghiền sàng bắt buộc phải được phân loại trước khi tái chế, kích thước đầu vào phù hợp với thiết bị (nhỏ hơn 600mm đối với dây chuyền nghiền di động) và <strong>tuyệt đối không lẫn chất thải nguy hại hay rác sinh hoạt</strong>.</li>
       <li>Sản phẩm vật liệu tái chế đầu ra phải được lấy mẫu thí nghiệm, kiểm tra chất lượng đạt tiêu chuẩn kỹ thuật tương ứng trước khi đưa vào san lấp, làm lớp móng đường hoặc trộn bê tông.</li>
-    </ul>
-    <h2>3. Ý nghĩa đối với Chủ đầu tư & Nhà thầu tại Hà Nội</h2>
-    <p>Việc ban hành định mức chính thức tạo hành lang pháp lý minh bạch để các chủ đầu tư, ban quản lý dự án và tổng thầu tự tin đưa cốt liệu bê tông tái chế (RCA) vào hồ sơ dự toán, vừa tiết giảm 15–30% chi phí vật tư vừa tuân thủ mục tiêu kinh tế tuần hoàn của Thành phố.</p>`
+    </ul>`
   },
   {
     slug: 'chi-thi-18-ct-ubnd-ha-noi-tang-cuong-quan-ly-tai-che-ctrxd',
@@ -480,19 +553,16 @@ export const newsArticles: NewsArticle[] = [
     docNumber: '18/CT-UBND',
     sourceName: 'UBND TP Hà Nội',
     date: '27/07/2026',
-    image: '/images/service-htx-tiepnhan.jpg',
     title: 'Chỉ thị 18/CT-UBND của Chủ tịch UBND TP Hà Nội: Siết chặt quản lý, chấm dứt đổ trộm và ưu tiên tái chế CTRXD',
     excerpt: 'Quán triệt phương châm "6 rõ, 1 xuyên suốt", Chỉ thị 18/CT-UBND yêu cầu chấm dứt tình trạng đổ trộm phế thải xây dựng, gắn trách nhiệm người đứng đầu và thúc đẩy tái chế ngay tại nguồn.',
     content: `<p>Ngày <strong>27/07/2026</strong>, Chủ tịch UBND TP Hà Nội ký ban hành <strong>Chỉ thị số 18/CT-UBND</strong> về việc tăng cường công tác quản lý, xử lý, gia cố và tái chế chất thải rắn xây dựng tận dụng cho các công trình trên địa bàn Thành phố.</p>
     <h2>1. Phương châm hành động "6 rõ, 1 xuyên suốt"</h2>
     <p>Chỉ thị yêu cầu các sở, ngành và chính quyền cơ sở triển khai đồng bộ theo nguyên tắc: <em>rõ người, rõ việc, rõ thời gian, rõ trách nhiệm, rõ sản phẩm, rõ hiệu quả</em> và <em>một nhiệm vụ – một đầu mối xuyên suốt</em> trong toàn bộ vòng đời phát sinh, vận chuyển và xử lý CTRXD.</p>
-    <h2>2. Chấm dứt đổ trộm & siết chặt trách nhiệm địa bàn</h2>
+    <h2>2. Chấm dứt đổ trộm &amp; siết chặt trách nhiệm địa bàn</h2>
     <ul>
       <li>Chính quyền địa phương (UBND cấp xã, phường) chịu trách nhiệm trực tiếp nếu để xảy ra tình trạng tập kết, đổ trộm phế thải xây dựng sai quy định tại các khu đất trống, hành lang đê điều, sông ngòi, kênh mương.</li>
       <li>Các chủ đầu tư và đơn vị thi công bắt buộc ký hợp đồng chuyển giao phế thải với đơn vị có năng lực vận chuyển và bãi tiếp nhận hợp pháp, đầy đủ biên bản nghiệm thu khối lượng.</li>
-    </ul>
-    <h2>3. Ưu tiên tái chế ngay tại nguồn & sử dụng lại cho hạ tầng</h2>
-    <p>Thành phố khuyến khích mạnh mẽ việc phân loại, nghiền sàng tại chỗ hoặc đưa về các cơ sở tái chế tập trung để sản xuất cốt liệu san lấp, cấp phối móng đường phục vụ trực tiếp các dự án hạ tầng trọng điểm của Thủ đô.</p>`
+    </ul>`
   },
   {
     slug: 'nghi-dinh-05-2025-nd-cp-va-thong-tu-07-2025-tt-btnmt-luat-bvmt',
@@ -501,13 +571,12 @@ export const newsArticles: NewsArticle[] = [
     docNumber: '05/2025/NĐ-CP & 07/2025/TT-BTNMT',
     sourceName: 'Chính phủ • Bộ TN&MT',
     date: '28/02/2025',
-    image: '/images/quality-lab.jpg',
     title: 'Điểm mới Nghị định 05/2025/NĐ-CP & Thông tư 07/2025/TT-BTNMT về quản lý chất thải và hồ sơ môi trường dự án xây dựng',
     excerpt: 'Cập nhật các quy định sửa đổi Nghị định 08/2022/NĐ-CP và Thông tư 02/2022/TT-BTNMT về phân cấp thẩm định ĐTM, khu vực lưu giữ tạm thời CTRXD và kiểm soát dòng thải công trường.',
     content: `<p>Đầu năm 2025, Chính phủ ban hành <strong>Nghị định số 05/2025/NĐ-CP</strong> (có hiệu lực ngày 06/01/2025, sửa đổi bổ sung Nghị định 08/2022/NĐ-CP) cùng <strong>Thông tư số 07/2025/TT-BTNMT</strong> (ngày 28/02/2025, sửa đổi bổ sung Thông tư 02/2022/TT-BTNMT) nhằm hoàn thiện hệ thống hướng dẫn thi hành <strong>Luật Bảo vệ môi trường 2020</strong>.</p>
     <h2>1. Điểm mới nổi bật của Nghị định 05/2025/NĐ-CP</h2>
     <ul>
-      <li><strong>Cải cách thủ tục & phân cấp mạnh mẽ:</strong> Phân cấp thẩm quyền thẩm định báo cáo đánh giá tác động môi trường (ĐTM) từ cấp Bộ sang UBND cấp tỉnh đối với nhiều nhóm dự án đầu tư công và hạ tầng.</li>
+      <li><strong>Cải cách thủ tục &amp; phân cấp mạnh mẽ:</strong> Phân cấp thẩm quyền thẩm định báo cáo đánh giá tác động môi trường (ĐTM) từ cấp Bộ sang UBND cấp tỉnh đối với nhiều nhóm dự án đầu tư công và hạ tầng.</li>
       <li><strong>Kiểm soát chặt chẽ khu lưu giữ chất thải công trường:</strong> Bổ sung yêu cầu rõ ràng về hồ sơ môi trường, giấy phép môi trường và hạ tầng lưu giữ tạm thời chất thải rắn thông thường (bao gồm CTRXD) tách biệt hoàn toàn với chất thải nguy hại.</li>
     </ul>
     <h2>2. Yêu cầu khai báo theo Thông tư 07/2025/TT-BTNMT</h2>
@@ -523,7 +592,6 @@ export const newsArticles: NewsArticle[] = [
     docNumber: '45/2022/NĐ-CP',
     sourceName: 'Chính phủ • Luật BVMT 2020',
     date: '15/05/2025',
-    image: '/images/service-htx-vanchuyen.jpg',
     title: 'Điều 26 Nghị định 45/2022/NĐ-CP: Mức xử phạt rất nặng hành vi đổ trộm chất thải rắn xây dựng và vận chuyển rơi vãi',
     excerpt: 'Tổ chức vi phạm bị phạt gấp 02 lần mức phạt cá nhân (lên đến hàng trăm triệu đồng), buộc khôi phục hiện trạng ban đầu và chịu toàn bộ chi phí thu gom, xử lý về bãi hợp pháp.',
     content: `<p>Căn cứ <strong>Điều 64 Luật Bảo vệ môi trường 2020</strong>, chủ đầu tư và nhà thầu thi công bắt buộc phải thu gom, vận chuyển và chuyển giao chất thải rắn xây dựng đúng địa điểm quy hoạch. Mọi hành vi đổ trộm hoặc vận chuyển gây rơi vãi đều bị xử phạt nghiêm theo <strong>Nghị định số 45/2022/NĐ-CP</strong>.</p>
@@ -537,8 +605,7 @@ export const newsArticles: NewsArticle[] = [
     <ul>
       <li>Buộc khôi phục lại tình trạng môi trường ban đầu tại khu vực đổ thải trái phép.</li>
       <li>Buộc tự chi trả toàn bộ chi phí bốc xúc, vận chuyển và xử lý khối lượng chất thải về bãi tiếp nhận được cơ quan nhà nước có thẩm quyền cấp phép.</li>
-    </ul>
-    <p>Lựa chọn đơn vị vận chuyển phủ bạt kín và bãi tiếp nhận chính quy như <strong>Bãi Ngõ 46 Liên Mạc – Thượng Cát (Hành Tinh Xanh)</strong> giúp chủ đầu tư có đầy đủ biên bản giao nhận, hóa đơn VAT và loại bỏ hoàn toàn rủi ro pháp lý.</p>`
+    </ul>`
   },
   {
     slug: 'thong-tu-08-2017-tt-bxd-nguyen-tac-phan-loai-quan-ly-ctrxd',
@@ -547,7 +614,6 @@ export const newsArticles: NewsArticle[] = [
     docNumber: '08/2017/TT-BXD',
     sourceName: 'Bộ Xây dựng',
     date: '10/03/2025',
-    image: '/images/service-htx-thugom.jpg',
     title: 'Thông tư 08/2017/TT-BXD & Nguyên tắc cốt lõi phân loại, lưu giữ và chuyển giao chất thải rắn xây dựng tại công trường',
     excerpt: 'Hướng dẫn phân loại 3 nhóm CTRXD ngay tại nguồn (tái sử dụng/tái chế, chôn lấp, nguy hại), quy tắc không trộn lẫn và điều kiện phương tiện vận chuyển hợp chuẩn.',
     content: `<p><strong>Thông tư số 08/2017/TT-BXD</strong> của Bộ Xây dựng là văn bản nền tảng đặt ra các nguyên tắc kỹ thuật cốt lõi về quản lý chất thải rắn xây dựng, hiện vẫn được các địa phương kế thừa và cụ thể hóa trong các quy chế quản lý CTRXD kết hợp với Luật Bảo vệ môi trường 2020.</p>
@@ -555,54 +621,23 @@ export const newsArticles: NewsArticle[] = [
     <ul>
       <li><strong>Nhóm có khả năng tái chế, tái sử dụng:</strong> Bê tông khối, gạch vỡ, đá dăm, cốt thép, kim loại, gỗ, nhựa sạch — ưu tiên đưa vào nghiền sàng sản xuất cốt liệu tái sinh (RCA) hoặc tái sử dụng san lấp.</li>
       <li><strong>Nhóm không có khả năng tái chế:</strong> Đất đá tạp chất không đạt tiêu chuẩn tái chế phải được chuyển tới điểm xử lý, chôn lấp theo quy hoạch.</li>
-      <li><strong>Chất thải nguy hại phát sinh khi thi công:</strong> Giẻ lau dính dầu mỡ, thùng sơn, hóa chất, bóng đèn huỳnh quang... <em>tuyệt đối không trộn lẫn</em> vào chất thải xây dựng thông thường (nếu để lẫn mà không tách được, toàn bộ khối lượng phải xử lý như chất thải nguy hại với chi phí rất cao).</li>
+      <li><strong>Chất thải nguy hại phát sinh khi thi công:</strong> Giẻ lau dính dầu mỡ, thùng sơn, hóa chất, bóng đèn huỳnh quang... <em>tuyệt đối không trộn lẫn</em> vào chất thải xây dựng thông thường.</li>
     </ul>
-    <h2>2. Lưu giữ tạm thời & Chuyển giao đúng quy định</h2>
+    <h2>2. Lưu giữ tạm thời &amp; Chuyển giao đúng quy định</h2>
     <p>Phế thải phải được lưu giữ gọn trong phạm vi công trường, có che chắn bụi và không đổ ra vỉa hè hay cống thoát nước. Khi vận chuyển phải sử dụng xe chuyên dụng thùng kín phủ bạt, tuân thủ khung giờ và chuyển giao cho cơ sở tiếp nhận, tái chế hợp pháp.</p>`
   },
-  {
-    slug: 'ha-noi-3400-tan-ctrxd-ngay-lo-trinh-2030-bat-buoc-vat-lieu-tai-che',
-    category: 'bao-chi',
-    categoryLabel: 'Thông tin Báo chí',
-    sourceName: 'Tổng hợp Báo Xây dựng • Cổng TTĐT TP Hà Nội • Thanh Niên',
-    date: '25/11/2026',
-    image: '/images/banner-htx-international-team.jpg',
-    title: 'Hà Nội phát sinh 3.000 – 3.400 tấn CTRXD/ngày: Lộ trình đến 2030 bắt buộc 100% công trình vốn ngân sách dùng vật liệu tái chế',
-    excerpt: 'Theo Đề án Tổng thể quản lý CTRXD TP Hà Nội đến năm 2030 được các cơ quan báo chí ghi nhận, Thành phố đặt mục tiêu thu gom 90% CTRXD đô thị và tái chế ít nhất 60% thành vật liệu xây dựng.',
-    content: `<p>Theo ghi nhận từ <strong>Báo Xây dựng</strong>, <strong>Cổng Thông tin điện tử TP Hà Nội</strong> và <strong>Báo Thanh Niên</strong>, tốc độ phát triển hạ tầng và chỉnh trang đô thị mạnh mẽ đang tạo ra khoảng <strong>3.000 – 3.400 tấn chất thải rắn xây dựng mỗi ngày</strong> trên địa bàn Thủ đô, chủ yếu là bê tông, gạch đá và vật liệu vô cơ từ phá dỡ, giải phóng mặt bằng.</p>
-    <h2>1. Các mục tiêu đột phá của Đề án Tổng thể đến năm 2030</h2>
-    <ul>
-      <li>Thu gom và xử lý đạt quy chuẩn <strong>90%</strong> tổng lượng chất thải rắn xây dựng phát sinh tại khu vực đô thị.</li>
-      <li>Đạt tỷ lệ tái chế <strong>tối thiểu 60%</strong> lượng CTRXD thành các dòng vật liệu san lấp, cấp phối móng đường và cốt liệu bê tông tái sinh.</li>
-      <li>Thiết lập lộ trình bắt buộc <strong>100% các công trình xây dựng sử dụng vốn ngân sách nhà nước</strong> sử dụng vật liệu tái chế từ CTRXD thay thế vật liệu khai thác tự nhiên, đồng thời khuyến khích mạnh mẽ khối công trình vốn ngoài ngân sách.</li>
-    </ul>
-    <h2>2. Chuyển đổi từ "gánh nặng môi trường" thành "tài nguyên thứ cấp"</h2>
-    <p>Việc Hà Nội đồng thời ban hành Chỉ thị 18/CT-UBND và Quyết định định mức 164/2026/QĐ-UBND trong năm 2026 đã mở ra chu kỳ tăng trưởng mới cho ngành tái chế phế thải xây dựng, trực tiếp giải quyết bài toán khan hiếm cát đá san lấp cho các tuyến vành đai và hạ tầng trọng điểm.</p>`
-  },
-  {
-    slug: 'giai-phap-tai-che-chat-thai-ran-xay-dung-ha-noi',
-    category: 'bao-chi',
-    categoryLabel: 'Thông tin Báo chí',
-    sourceName: 'Báo Xây dựng • Kinh tế tuần hoàn',
-    date: '08/11/2026',
-    image: '/images/banner-htx-engineers-crusher.jpg',
-    title: 'Giải pháp thu gom và tái chế chất thải rắn xây dựng theo mô hình kinh tế tuần hoàn tại Hà Nội',
-    excerpt: 'Các doanh nghiệp tiên phong ứng dụng dây chuyền nghiền kẹp hàm và sàng rung di động đang giúp tái sinh tới 85% phế thải bê tông thành cốt liệu đạt chuẩn, giảm áp lực bãi chôn lấp.',
-    content: `<p>Trước sức ép ngày càng lớn về quỹ đất chôn lấp và sự khan hiếm nguồn tài nguyên cát đá tự nhiên, mô hình <strong>kinh tế tuần hoàn trong xây dựng</strong> đang trở thành xu hướng tất yếu được báo chí chuyên ngành và các hiệp hội xây dựng đánh giá cao.</p>
-    <h2>Công nghệ nghiền sàng khép kín — Chìa khóa tái sinh phế thải</h2>
-    <p>Thông qua hệ thống máy xúc gầu kẹp phá dỡ, trạm nghiền kẹp hàm cơ động công suất 120–180 tấn/giờ, băng tải từ tính tách sắt thép và máy sàng rung 3 tầng, giải pháp của <strong>Hành Tinh Xanh (HTX Group)</strong> cho phép tái sinh tới <strong>85%</strong> khối lượng bê tông phá dỡ thành cốt liệu sạch các cỡ hạt 0–5mm, 10–25mm và cấp phối đá dăm tái chế.</p>
-    <p>Mô hình này không chỉ giúp các tổng thầu giải phóng mặt bằng nhanh gọn, đầy đủ pháp lý mà còn đóng góp trực tiếp vào mục tiêu giảm phát thải carbon và tiêu chuẩn công trình xanh (LOTUS, LEED, ESG).</p>`
-  },
+
+  // === TIN TỨC HOẠT ĐỘNG HTX ===
   {
     slug: 'cong-bo-diem-tap-ket-ctrxd-lien-mac-tay-ho',
     category: 'hoat-dong',
     categoryLabel: 'Tin tức HTX',
     sourceName: 'Hành Tinh Xanh (HTX Group)',
     date: '05/11/2026',
-    image: '/images/banner-htx-facility-eco.jpg',
+    image: '/images/facility-lienmac.jpg',
     title: 'Công bố điểm tiếp nhận và tập kết chất thải rắn xây dựng tại Ngõ 46 Liên Mạc - Thượng Cát - Hà Nội',
     excerpt: 'Tiếp nhận và tập kết tại bãi chính quy được cấp phép của công ty phục vụ phế thải công trình 24/7 trên địa bàn Hà Nội.',
-    content: `<p>Nhằm hỗ trợ các chủ đầu tư và nhà thầu có điểm đổ thải hợp pháp, <strong>Công ty TNHH TM&DV Giải Pháp Hành Tinh Xanh</strong> chính thức vận hành điểm tiếp nhận và tập kết tại bãi chính quy được cấp phép của công ty ở <strong>Ngõ 46 Liên Mạc – Phường Thượng Cát – TP. Hà Nội</strong>.</p>
+    content: `<p>Nhằm hỗ trợ các chủ đầu tư và nhà thầu có điểm đổ thải hợp pháp, <strong>Công ty TNHH TM&amp;DV Giải Pháp Hành Tinh Xanh</strong> chính thức vận hành điểm tiếp nhận và tập kết tại bãi chính quy được cấp phép của công ty ở <strong>Ngõ 46 Liên Mạc – Phường Thượng Cát – TP. Hà Nội</strong>.</p>
     <h2>Hạ tầng tiếp nhận đồng bộ 24/7</h2>
     <ul>
       <li>Mặt bằng rộng rãi ven đê Liên Mạc, thuận lợi cho xe ben 2.5T, xe 3 chân, 4 chân và xe đầu kéo ra vào liên tục 24/7.</li>
