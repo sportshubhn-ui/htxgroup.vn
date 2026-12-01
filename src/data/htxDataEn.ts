@@ -1,4 +1,4 @@
-import type { NavItem } from './htxData'
+import type { NavItem, NewsArticle } from './htxData'
 
 export const companyInfoEn = {
   name: 'GREEN PLANET SOLUTIONS TRADING & SERVICE CO., LTD',
@@ -129,8 +129,9 @@ export const navigationItemsEn: NavItem[] = [
     title: 'News & Media',
     href: '/tin-tuc',
     children: [
-      { title: 'Industry & Company News', href: '/tin-tuc' },
-      { title: 'Press & Media', href: '/bao-chi' },
+      { title: 'Latest News & Regulations', href: '/tin-tuc' },
+      { title: 'Circulars & Decrees (C&D Waste)', href: '/tin-tuc?cat=phap-ly' },
+      { title: 'Industry Press Coverage', href: '/bao-chi' },
       { title: 'Photo Gallery', href: '/thu-vien' },
       { title: 'Company Documents', href: '/tai-lieu' },
       { title: 'FAQ', href: '/cau-hoi-thuong-gap' },
@@ -419,29 +420,185 @@ export const faqListEn = [
   },
 ]
 
-export const newsArticlesEn = [
+export const newsArticlesEn: NewsArticle[] = [
+  {
+    slug: 'quyet-dinh-164-2026-qd-ubnd-ha-noi-dinh-muc-tai-che-ctrxd',
+    category: 'phap-ly',
+    categoryLabel: 'Circulars & Decrees',
+    docNumber: '164/2026/QD-UBND',
+    sourceName: 'Hanoi People’s Committee',
+    date: '23/11/2026',
+    image: '/images/equip-htx-crusher.jpg',
+    title: 'Decision 164/2026/QD-UBND of Hanoi People’s Committee: Landmark Economic-Technical Norms for Recycled C&D Materials',
+    excerpt: 'Hanoi officially introduces three norm codes (TC.0001, TC.0002, TC.0003) for crushing and recycling demolition waste, removing the long-standing bottleneck in budgeting and cost settlement.',
+    content: `<p>On <strong>November 23, 2026</strong>, the Hanoi People’s Committee officially issued <strong>Decision No. 164/2026/QD-UBND</strong> establishing economic and technical norms for producing recycled materials from construction and demolition (C&D) waste using mobile crushing and screening lines.</p>
+    <h2>1. Three Official Norm Codes Established</h2>
+    <p>Decision 164/2026/QD-UBND creates a clear legal basis for cost estimation, appraisal, and project settlement across Hanoi through three dedicated codes:</p>
+    <ul>
+      <li><strong>TC.0001:</strong> Production of recycled backfill and leveling material from demolition waste.</li>
+      <li><strong>TC.0002:</strong> Production of recycled road-base aggregate from C&D waste for urban traffic roadbeds.</li>
+      <li><strong>TC.0003:</strong> Production of coarse recycled aggregate for concrete from demolished structures.</li>
+    </ul>
+    <h2>2. Mandatory Quality & Sorting Requirements</h2>
+    <ul>
+      <li>Incoming C&D waste must be pre-sorted prior to crushing, sized appropriately for mobile crushers (under 600mm), and <strong>strictly free of hazardous or household waste</strong>.</li>
+      <li>Finished recycled aggregates must pass laboratory testing and meet applicable technical standards before use in site leveling, roadbases, or concrete.</li>
+    </ul>
+    <h2>3. Practical Impact for Developers & Contractors</h2>
+    <p>With official norms in place, developers, project management boards, and contractors can confidently integrate Recycled Concrete Aggregate (RCA) into project budgets, saving 15–30% on materials while advancing Hanoi’s circular economy goals.</p>`
+  },
+  {
+    slug: 'chi-thi-18-ct-ubnd-ha-noi-tang-cuong-quan-ly-tai-che-ctrxd',
+    category: 'phap-ly',
+    categoryLabel: 'Circulars & Decrees',
+    docNumber: '18/CT-UBND',
+    sourceName: 'Hanoi People’s Committee',
+    date: '27/07/2026',
+    image: '/images/service-htx-tiepnhan.jpg',
+    title: 'Directive 18/CT-UBND of Hanoi Chairman: Tightening C&D Waste Management, Ending Illegal Dumping & Prioritizing Recycling',
+    excerpt: 'Enforcing the "6 Clarities, 1 Unified Ownership" principle, Directive 18/CT-UBND mandates an immediate end to illegal dumping and prioritizes on-site and centralized recycling.',
+    content: `<p>On <strong>July 27, 2026</strong>, the Chairman of the Hanoi People’s Committee signed <strong>Directive No. 18/CT-UBND</strong> to strengthen the management, processing, and recycling of construction solid waste for reuse across urban projects.</p>
+    <h2>1. The "6 Clarities, 1 Unified Ownership" Principle</h2>
+    <p>Departments and local authorities must enforce clear accountability across people, tasks, timelines, responsibilities, outputs, and results, with single-point oversight across the entire waste lifecycle.</p>
+    <h2>2. Ending Illegal Dumping & Local Accountability</h2>
+    <ul>
+      <li>Ward and commune authorities bear direct accountability if illegal C&D waste dumping occurs on vacant lots, riverbanks, dikes, or drainage corridors.</li>
+      <li>Project owners and contractors must contract licensed transport operators and formal reception yards with full handover records.</li>
+    </ul>
+    <h2>3. Prioritizing Source Recycling for Urban Infrastructure</h2>
+    <p>The city strongly promotes sorting and crushing debris on-site or at licensed recycling yards to supply leveling and roadbase aggregates directly to Hanoi’s key infrastructure projects.</p>`
+  },
+  {
+    slug: 'nghi-dinh-05-2025-nd-cp-va-thong-tu-07-2025-tt-btnmt-luat-bvmt',
+    category: 'phap-ly',
+    categoryLabel: 'Circulars & Decrees',
+    docNumber: '05/2025/ND-CP & 07/2025/TT-BTNMT',
+    sourceName: 'Government • MONRE',
+    date: '28/02/2025',
+    image: '/images/quality-lab.jpg',
+    title: 'Key Updates in Decree 05/2025/ND-CP & Circular 07/2025/TT-BTNMT on Environmental Dossiers & Construction Waste Control',
+    excerpt: 'Amending Decree 08/2022/ND-CP and Circular 02/2022/TT-BTNMT: Decentralizing EIA approvals, strengthening temporary C&D waste storage declarations, and tightening site compliance.',
+    content: `<p>In early 2025, the Government issued <strong>Decree No. 05/2025/ND-CP</strong> (effective January 6, 2025, amending Decree 08/2022/ND-CP) alongside <strong>Circular No. 07/2025/TT-BTNMT</strong> (February 28, 2025, amending Circular 02/2022/TT-BTNMT) to refine implementation of the <strong>2020 Law on Environmental Protection</strong>.</p>
+    <h2>1. Highlights of Decree 05/2025/ND-CP</h2>
+    <ul>
+      <li><strong>Administrative Reform & Decentralization:</strong> Delegates Environmental Impact Assessment (EIA) appraisal authority from ministerial level to provincial People’s Committees for numerous public investment and infrastructure projects.</li>
+      <li><strong>Stricter On-Site Waste Storage Standards:</strong> Clarifies environmental permit documentation and requirements for temporary storage zones separating ordinary C&D waste from hazardous waste.</li>
+    </ul>
+    <h2>2. Reporting Obligations under Circular 07/2025/TT-BTNMT</h2>
+    <ul>
+      <li>Project environmental dossiers must specify the scale, location, and pollution-control measures of temporary storage areas for solid waste generated during surveys, demolition, renovation, and construction.</li>
+      <li>Encourages enterprises to conduct periodic internal environmental audits on waste handling and resource efficiency.</li>
+    </ul>`
+  },
+  {
+    slug: 'nghi-dinh-45-2022-nd-cp-xu-phat-do-trom-ctrxd',
+    category: 'phap-ly',
+    categoryLabel: 'Circulars & Decrees',
+    docNumber: '45/2022/ND-CP',
+    sourceName: 'Government • 2020 Env. Law',
+    date: '15/05/2025',
+    image: '/images/service-htx-vanchuyen.jpg',
+    title: 'Article 26 of Decree 45/2022/ND-CP: Heavy Administrative Penalties for Illegal C&D Waste Dumping & Uncovered Haulage',
+    excerpt: 'Organizations face fines double those of individuals (reaching hundreds of millions of VND), mandatory site remediation, and full liability for lawful collection and disposal costs.',
+    content: `<p>Under <strong>Article 64 of the 2020 Law on Environmental Protection</strong>, developers and contractors must collect, transport, and deliver C&D waste strictly to planned, licensed facilities. Violations incur severe penalties under <strong>Decree No. 45/2022/ND-CP</strong>.</p>
+    <h2>1. Penalty Framework under Article 26 of Decree 45/2022/ND-CP</h2>
+    <ul>
+      <li>Unlawful dumping or burial of ordinary solid waste (including construction rubble, concrete, and excavated soil) incurs progressive fines based on volume, reaching <strong>hundreds of millions of VND</strong> for large quantities or dumping in sensitive areas (sidewalks, roads, lakes, river corridors).</li>
+      <li><strong>Double Penalties for Organizations:</strong> Corporate entities and contractors are fined <strong>twice the amount</strong> imposed on individuals for the same violation.</li>
+      <li>Trucks hauling construction waste without secure tarps that spill debris onto public roads also face separate environmental and traffic fines.</li>
+    </ul>
+    <h2>2. Mandatory Remedial Measures</h2>
+    <ul>
+      <li>Mandatory restoration of the affected site to its original environmental condition.</li>
+      <li>Full financial responsibility for excavating, transporting, and disposing of dumped waste at a state-licensed facility.</li>
+    </ul>
+    <p>Partnering with compliant haulers and licensed facilities such as <strong>Green Planet’s Alley 46 Lien Mac Yard</strong> ensures complete handover records, VAT invoices, and zero legal risk.</p>`
+  },
+  {
+    slug: 'thong-tu-08-2017-tt-bxd-nguyen-tac-phan-loai-quan-ly-ctrxd',
+    category: 'phap-ly',
+    categoryLabel: 'Circulars & Decrees',
+    docNumber: '08/2017/TT-BXD',
+    sourceName: 'Ministry of Construction',
+    date: '10/03/2025',
+    image: '/images/service-htx-thugom.jpg',
+    title: 'Circular 08/2017/TT-BXD & Core Principles for On-Site Sorting, Storage & Transfer of Construction Solid Waste',
+    excerpt: 'Technical guidelines on source-sorting into three streams (recyclable/reusable, landfill, hazardous), non-mixing rules, and compliant enclosed transport.',
+    content: `<p><strong>Circular No. 08/2017/TT-BXD</strong> issued by the Ministry of Construction established foundational technical principles for managing construction solid waste, which continue to guide provincial C&D waste regulations alongside the 2020 Law on Environmental Protection.</p>
+    <h2>1. Mandatory Source Sorting into Three Streams</h2>
+    <ul>
+      <li><strong>Recyclable & Reusable Stream:</strong> Concrete blocks, broken bricks, stone, rebar, metals, clean wood, and plastics — prioritized for crushing into Recycled Concrete Aggregate (RCA) or reuse.</li>
+      <li><strong>Non-Recyclable Stream:</strong> Contaminated soil or unusable inert debris directed to authorized disposal sites.</li>
+      <li><strong>Hazardous Construction Waste:</strong> Oily rags, paint cans, chemical containers, and fluorescent lamps — <em>must never be mixed</em> with ordinary C&D waste, otherwise the entire mixed load must be treated as hazardous waste.</li>
+    </ul>
+    <h2>2. Compliant Storage & Lawful Handover</h2>
+    <p>Debris must be neatly staged within project boundaries with dust covers—never on sidewalks or drains—and hauled in tarped vehicles during authorized hours to licensed reception and recycling yards.</p>`
+  },
+  {
+    slug: 'ha-noi-3400-tan-ctrxd-ngay-lo-trinh-2030-bat-buoc-vat-lieu-tai-che',
+    category: 'bao-chi',
+    categoryLabel: 'Press & Media',
+    sourceName: 'Construction Newspaper • Hanoi Portal • Thanh Nien',
+    date: '25/11/2026',
+    image: '/images/banner-htx-international-team.jpg',
+    title: 'Hanoi Generates 3,000–3,400 Tons of C&D Waste Daily: 2030 Roadmap Mandates 100% Public Projects Use Recycled Materials',
+    excerpt: 'Under Hanoi’s Master Scheme for C&D Waste Management to 2030 reported by national press, the capital targets 90% collection, at least 60% recycling, and mandatory recycled materials in state-funded works.',
+    content: `<p>As reported by the <strong>Construction Newspaper (Bao Xay Dung)</strong>, <strong>Hanoi Official Portal</strong>, and <strong>Thanh Nien</strong>, rapid infrastructure and urban redevelopment across Hanoi generate approximately <strong>3,000 to 3,400 tons of construction solid waste every day</strong>, predominantly inert concrete, bricks, and excavation rubble.</p>
+    <h2>1. Key 2030 Master Scheme Targets</h2>
+    <ul>
+      <li>Collect and properly treat <strong>90%</strong> of all urban construction solid waste generated across Hanoi.</li>
+      <li>Achieve a recycling rate of <strong>at least 60%</strong> into leveling materials, road-base aggregates, and recycled concrete aggregates.</li>
+      <li>Establish a mandatory roadmap requiring <strong>100% of state-budget construction projects</strong> to use recycled C&D materials in place of virgin quarried aggregates, while actively encouraging private-sector adoption.</li>
+    </ul>
+    <h2>2. Turning Environmental Pressure into Secondary Resources</h2>
+    <p>Paired with Directive 18/CT-UBND and Decision 164/2026/QD-UBND in 2026, Hanoi’s policy push is unlocking rapid growth for construction waste recycling and easing sand and stone shortages for major ring-road and urban infrastructure projects.</p>`
+  },
   {
     slug: 'giai-phap-tai-che-chat-thai-ran-xay-dung-ha-noi',
-    title: 'Circular Economy Solutions for Construction Waste Collection & Recycling in Hanoi',
+    category: 'bao-chi',
+    categoryLabel: 'Press & Media',
+    sourceName: 'Construction Newspaper • Circular Economy',
     date: '08/11/2026',
     image: '/images/banner-htx-engineers-crusher.jpg',
-    excerpt: 'Hanoi accelerates mobile crushing and screening technologies to recycle construction debris into standard aggregates and relieve pressure on landfills.',
-    content: 'Rapid urbanization across the capital generates millions of tons of construction and demolition waste each year. Green Planet’s mobile jaw crushing and multi-deck screening lines recycle up to 85% of concrete debris into high-quality aggregates for site leveling and road infrastructure.',
+    title: 'Circular Economy Solutions for Construction Waste Collection & Recycling in Hanoi',
+    excerpt: 'Mobile jaw crushers and multi-deck vibrating screens enable up to 85% of concrete demolition debris to be recycled into standard aggregates, relieving landfill pressure.',
+    content: `<p>Amid rising landfill constraints and dwindling natural quarry reserves, the <strong>circular economy in construction</strong> is widely recognized by industry media and associations as the sustainable path forward.</p>
+    <h2>Closed-Loop Crushing & Screening Technology</h2>
+    <p>Deploying hydraulic grapple excavators, 120–180 T/h mobile jaw crushers, magnetic rebar separators, and 3-deck vibrating screens, <strong>Green Planet (HTX Group)</strong> recycles up to <strong>85%</strong> of concrete debris into clean 0–5mm, 10–25mm, and road-base aggregates.</p>
+    <p>This turnkey model helps contractors clear sites rapidly with full legal compliance while supporting carbon-reduction goals and green building certifications (LOTUS, LEED, ESG).</p>`
   },
   {
     slug: 'cong-bo-diem-tap-ket-ctrxd-lien-mac-tay-ho',
-    title: 'Announcement of Licensed C&D Waste Reception Yard at Alley 46 Lien Mac, Thuong Cat, Hanoi',
+    category: 'hoat-dong',
+    categoryLabel: 'HTX Updates',
+    sourceName: 'Green Planet (HTX Group)',
     date: '05/11/2026',
     image: '/images/banner-htx-facility-eco.jpg',
+    title: 'Announcement of Licensed C&D Waste Reception Yard at Alley 46 Lien Mac, Thuong Cat, Hanoi',
     excerpt: 'Licensed 24/7 reception and transfer facility serving urban construction and renovation projects across Hanoi.',
-    content: 'To provide project owners and contractors with a transparent, compliant drop-off destination, Green Planet Solutions operates its licensed reception yard at Alley 46 Lien Mac, Thuong Cat, Hanoi, complete with environmental documentation, mist dust suppression, and specialized sorting machinery.',
+    content: `<p>To provide project owners and contractors with a transparent, compliant drop-off destination, <strong>Green Planet Solutions Trading & Service Co., Ltd</strong> operates its licensed reception yard at <strong>Alley 46 Lien Mac, Thuong Cat Ward, Hanoi</strong>.</p>
+    <h2>Integrated 24/7 Reception Infrastructure</h2>
+    <ul>
+      <li>Spacious facility along Lien Mac dike road with smooth 24/7 access for 2.5T, 3-axle, 4-axle dump trucks, and tractor-trailers.</li>
+      <li>Equipped with high-pressure mist dust suppression and strict intake sorting controls.</li>
+      <li>Complete handover minutes, waste acceptance certificates, and valid VAT invoices for seamless project settlement.</li>
+    </ul>`
   },
   {
     slug: 'ung-dung-cot-lieu-be-tong-tai-che-rca',
-    title: 'Applying Recycled Concrete Aggregate (RCA) in Road Pavements & Infrastructure',
+    category: 'hoat-dong',
+    categoryLabel: 'HTX Updates',
+    sourceName: 'Green Planet (HTX Group)',
     date: '01/11/2026',
     image: '/images/materials-cotlieutaiche.jpg',
-    excerpt: 'RCA delivers compelling economic value, saving 25–30% in material costs while lowering project carbon emissions.',
-    content: 'After removing steel and impurities and grading particles according to TCVN 8859, Recycled Concrete Aggregate (RCA) achieves compressive strength and load-bearing performance comparable to natural crushed stone, making it an ideal choice for sub-base layers and internal roads.',
-  },
+    title: 'Applying Recycled Concrete Aggregate (RCA) in Road Pavements & Infrastructure',
+    excerpt: 'RCA delivers compelling economic value, saving 15–30% in material costs while lowering project carbon emissions.',
+    content: `<p><strong>Recycled Concrete Aggregate (RCA)</strong> is manufactured from demolished concrete debris after complete steel extraction, impurity removal, and precision particle grading.</p>
+    <h2>Proven Engineering & Economic Value</h2>
+    <ul>
+      <li>Reliable compressive strength and load-bearing performance ideal for site leveling, road sub-base layers, internal roads, parking lots, and factory foundations.</li>
+      <li>Helps developers and contractors <strong>save 15%–30% in material costs</strong> compared to distant virgin quarries.</li>
+      <li>Fully aligned with recycled material mandates under Hanoi’s Decision 164/2026/QD-UBND and 2030 Master Scheme.</li>
+    </ul>`
+  }
 ]

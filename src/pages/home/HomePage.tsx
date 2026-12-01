@@ -27,6 +27,7 @@ export function HomePage() {
     productsData,
     equipmentData,
     partnersData,
+    newsArticles,
     companyInfo,
   } = useSiteData()
 
@@ -332,10 +333,10 @@ export function HomePage() {
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 mb-12">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#064D35] bg-emerald-100 px-3.5 py-1 rounded-full">
-                {t('Sản phẩm hạt nhân', 'Core Products')}
+                {t('Danh Mục Sản Phẩm', 'Product Catalog')}
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase text-[#064D35] tracking-tight mt-3">
-                {t('DANH MỤC VẬT LIỆU XÂY DỰNG & CỐT LIỆU TÁI CHẾ', 'CONSTRUCTION MATERIALS & RECYCLED AGGREGATES')}
+                {t('VẬT LIỆU XÂY DỰNG & CỐT LIỆU TÁI CHẾ', 'CONSTRUCTION MATERIALS & RECYCLED AGGREGATES')}
               </h2>
               <p className="mt-2 text-xs sm:text-sm text-gray-600">
                 {t(
@@ -649,6 +650,92 @@ export function HomePage() {
                 'Growing enduring partnerships built on credibility, transparency, and mutual long-term value.'
               )}
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 9.5. TIN TỨC BÁO CHÍ & THÔNG TƯ NGHỊ ĐỊNH MỚI NHẤT */}
+      <section className="py-16 bg-white border-t border-emerald-900/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 mb-10">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#064D35] bg-emerald-100 px-3.5 py-1 rounded-full">
+                {t('Pháp lý & Báo chí', 'Regulations & Press')}
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold uppercase text-[#064D35] tracking-tight mt-3">
+                {t('THÔNG TƯ, NGHỊ ĐỊNH & TIN TỨC CTRXD MỚI NHẤT', 'LATEST C&D WASTE REGULATIONS & PRESS UPDATES')}
+              </h2>
+              <p className="mt-2 text-xs sm:text-sm text-gray-600 max-w-2xl">
+                {t(
+                  'Cập nhật liên tục các quyết định, chỉ thị, nghị định mới nhất của Chính phủ và UBND TP Hà Nội cùng điểm tin báo chí về tái chế chất thải rắn xây dựng.',
+                  'Stay updated with the latest Government decrees, circulars, Hanoi People’s Committee directives, and industry press on construction waste recycling.'
+                )}
+              </p>
+            </div>
+
+            <Link
+              to="/tin-tuc"
+              className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#064D35] text-[#064D35] hover:bg-emerald-50 rounded-xl text-xs font-bold uppercase tracking-wider transition shrink-0"
+            >
+              <span>{t('Xem tất cả tin tức & văn bản', 'View All News & Legal Docs')}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {newsArticles
+              .filter((a) =>
+                [
+                  'quyet-dinh-164-2026-qd-ubnd-ha-noi-dinh-muc-tai-che-ctrxd',
+                  'nghi-dinh-05-2025-nd-cp-va-thong-tu-07-2025-tt-btnmt-luat-bvmt',
+                  'ha-noi-3400-tan-ctrxd-ngay-lo-trinh-2030-bat-buoc-vat-lieu-tai-che',
+                ].includes(a.slug)
+              )
+              .map((article) => (
+                <article
+                  key={article.slug}
+                  className="bg-[#FFFCF6] rounded-2xl overflow-hidden border border-emerald-900/10 shadow-2xs hover:shadow-md transition flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="relative h-44 bg-gray-100 overflow-hidden">
+                      <img
+                        src={article.image}
+                        alt={article.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <span className="absolute top-2.5 left-2.5 px-2.5 py-1 bg-[#064D35]/95 text-[#B2E5C0] text-[10px] font-bold uppercase rounded-md shadow-xs">
+                        {article.categoryLabel}
+                      </span>
+                      {article.docNumber && (
+                        <span className="absolute bottom-2 right-2 px-2 py-0.5 bg-black/70 text-white text-[10px] font-mono font-bold rounded backdrop-blur-xs">
+                          {article.docNumber}
+                        </span>
+                      )}
+                    </div>
+                    <div className="p-5 space-y-2">
+                      <div className="flex items-center justify-between text-[11px] text-gray-500">
+                        <span className="font-semibold text-emerald-800 truncate">{article.sourceName}</span>
+                        <span className="shrink-0 ml-2">{article.date}</span>
+                      </div>
+                      <h3 className="font-bold text-sm text-gray-900 group-hover:text-[#064D35] transition line-clamp-2 leading-snug">
+                        <Link to={`/${article.slug}`}>{article.title}</Link>
+                      </h3>
+                      <p className="text-xs text-gray-600 line-clamp-3 leading-relaxed">
+                        {article.excerpt}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="px-5 pb-5 pt-2">
+                    <Link
+                      to={`/${article.slug}`}
+                      className="inline-flex items-center gap-1 text-xs font-bold uppercase text-[#064D35] hover:text-emerald-700"
+                    >
+                      <span>{t('Đọc chi tiết', 'Read Details')}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
           </div>
         </div>
       </section>

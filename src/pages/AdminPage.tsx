@@ -1013,7 +1013,7 @@ export function AdminPage() {
         {activeTab === 'products' && (
           <div className="bg-white rounded-2xl border border-gray-200 shadow-xs p-6 space-y-4">
             <h3 className="font-bold text-sm text-gray-900 uppercase">
-              Danh mục 06 hạt nhân vật liệu (product-seeds.json)
+              Danh mục 06 sản phẩm vật liệu (product-seeds.json)
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {productsData.map((p) => (
