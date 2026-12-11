@@ -54,15 +54,17 @@ export function PressPage() {
                 {article.image ? (
                   <Link
                     to={`/${article.slug}`}
-                    className="block h-52 overflow-hidden relative bg-gray-100"
+                    className={`block h-52 overflow-hidden relative ${article.imageCaption ? 'bg-[#F4F9F6]' : 'bg-gray-100'}`}
                   >
                     <img
                       src={article.image}
-                      alt={article.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                      alt={article.imageAlt || article.title}
+                      className={`w-full h-full ${article.imageCaption ? 'object-contain' : 'object-cover group-hover:scale-105'} transition duration-500`}
                     />
                     <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#064D35]/95 text-[#B2E5C0] text-[10px] font-bold uppercase rounded-md shadow-xs">
-                      {t('Nguồn:', 'Source:')} {article.sourceName}
+                      {article.imageCaption
+                        ? t('Đồ họa minh họa', 'Editorial Graphic')
+                        : `${t('Nguồn:', 'Source:')} ${article.sourceName}`}
                     </span>
                   </Link>
                 ) : (
@@ -72,7 +74,7 @@ export function PressPage() {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="px-2.5 py-1 bg-white/15 text-[#B2E5C0] text-[10px] font-bold uppercase rounded-md">
-                        {t('Nguồn:', 'Source:')} {article.sourceName}
+                        {t('Nguồn tin:', 'Source:')} {article.sourceName}
                       </span>
                       <Newspaper className="w-5 h-5 text-[#B2E5C0]/80 shrink-0" />
                     </div>
@@ -87,9 +89,9 @@ export function PressPage() {
                   </Link>
                 )}
                 <div className="p-5 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2 text-[11px] text-gray-500">
-                    <span className="font-bold text-emerald-800 truncate">
-                      {t('Nguồn:', 'Source:')} {article.sourceName}
+                  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-gray-500">
+                    <span className="font-bold text-emerald-800">
+                      {t('Nguồn tin:', 'Source:')} {article.sourceName}
                     </span>
                     <span className="flex items-center gap-1 shrink-0">
                       <Calendar className="w-3.5 h-3.5" />

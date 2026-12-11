@@ -441,6 +441,8 @@ export interface NewsArticle {
   sourceName?: string
   date: string
   image?: string
+  imageAlt?: string
+  imageCaption?: string
   title: string
   excerpt: string
   content: string
@@ -452,8 +454,11 @@ export const newsArticles: NewsArticle[] = [
     slug: 'ha-noi-thong-qua-chinh-sach-thuc-day-su-dung-vat-lieu-tai-che-tu-chat-thai-xay-dung',
     category: 'bao-chi',
     categoryLabel: 'Báo chí',
-    sourceName: 'Báo Xây dựng & Hà Nội Mới',
+    sourceName: 'Báo Xây dựng, Hà Nội Mới',
     date: '08/12/2026',
+    image: '/images/press/do-hoa-ctrxd-vat-lieu-tai-che-hdnd-ha-noi.svg',
+    imageAlt: 'Đồ họa minh họa dòng tuần hoàn CTRXD thành vật liệu tái chế dùng cho dự án đầu tư công – Hành Tinh Xanh',
+    imageCaption: 'Đồ họa minh họa: Hành Tinh Xanh',
     title: 'Hà Nội thông qua chính sách thúc đẩy sử dụng vật liệu tái chế từ chất thải xây dựng',
     excerpt: 'Tại kỳ họp ngày 8/12, HĐND thành phố Hà Nội đã biểu quyết thông qua nghị quyết thúc đẩy tái chế chất thải rắn xây dựng và sử dụng vật liệu tái chế, tập trung vào bố trí quỹ đất sử dụng tạm thời và đưa vật liệu tái chế phù hợp vào dự án đầu tư công.',
     content: `<p>Tại kỳ họp ngày 8/12, HĐND thành phố Hà Nội đã biểu quyết thông qua nghị quyết thúc đẩy tái chế chất thải rắn xây dựng và sử dụng vật liệu tái chế. Theo thông tin do Báo Xây dựng và Hà Nội Mới đăng tải, nghị quyết tập trung vào hai việc: bố trí quỹ đất sử dụng tạm thời cho hoạt động tái chế và đưa vật liệu tái chế phù hợp vào các dự án đầu tư công thuộc phạm vi áp dụng.</p>

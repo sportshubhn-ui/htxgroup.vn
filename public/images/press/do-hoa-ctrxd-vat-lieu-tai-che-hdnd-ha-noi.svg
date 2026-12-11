@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="title desc">
+  <title id="title">Đồ họa minh họa dòng tuần hoàn CTRXD thành vật liệu tái chế – Hành Tinh Xanh</title>
+  <desc id="desc">Sơ đồ tối giản 3 bước: Chất thải rắn xây dựng phá dỡ, phân loại và tái chế tại quỹ đất tạm, tạo thành vật liệu tái chế cho dự án đầu tư công.</desc>
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4F9F6"/>
+      <stop offset="100%" stop-color="#E7F2EC"/>
+    </linearGradient>
+    <linearGradient id="nodeFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F9FCFA"/>
+    </linearGradient>
+    <pattern id="subtleGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#064D35" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#064D35" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background (matches container #F4F9F6 seamlessly across all aspect ratios) -->
+  <rect width="1200" height="675" fill="#F4F9F6"/>
+  <rect width="1200" height="675" fill="url(#subtleGrid)"/>
+
+  <!-- Subtle decorative circular arc (top-right, stays cleanly in background) -->
+  <circle cx="1140" cy="70" r="170" fill="none" stroke="#064D35" stroke-opacity="0.06" stroke-width="2"/>
+  <circle cx="1140" cy="70" r="120" fill="none" stroke="#064D35" stroke-opacity="0.06" stroke-width="1.5" stroke-dasharray="6 8"/>
+
+  <!-- Header section (kept within safe vertical zone y >= 115 so 2.1:1 crop & top-left card badge never overlap) -->
+  <g font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="138" font-size="17" font-weight="700" letter-spacing="2.6" fill="#0B6B4A">
+      CHÍNH SÁCH TUẦN HOÀN CHẤT THẢI RẮN XÂY DỰNG • HÀ NỘI
+    </text>
+    <text x="600" y="182" font-size="31" font-weight="800" fill="#063B29">
+      Dòng CTRXD → Vật liệu tái chế
+    </text>
+    <rect x="520" y="198" width="160" height="4" rx="2" fill="#0B6B4A"/>
+  </g>
+
+  <!-- Flow Nodes (Centered horizontally in x: 100..1100, vertically in y: 245..495) -->
+  <!-- NODE 1: CTRXD Phá dỡ -->
+  <g filter="url(#cardShadow)">
+    <rect x="100" y="245" width="280" height="250" rx="20" fill="url(#nodeFill)" stroke="#064D35" stroke-opacity="0.16" stroke-width="1.5"/>
+  </g>
+  <g>
+    <!-- Step badge -->
+    <rect x="124" y="268" width="66" height="26" rx="13" fill="#E3F2EA"/>
+    <text x="157" y="286" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="800" fill="#064D35" text-anchor="middle">01</text>
+
+    <!-- Minimal geometric debris / concrete blocks icon -->
+    <g transform="translate(206, 296)" stroke="#064D35" stroke-width="2.5" stroke-linejoin="round" fill="none">
+      <polygon points="34,6 64,20 34,34 4,20" fill="#D5ECE0"/>
+      <polygon points="4,20 34,34 34,54 4,40" fill="#EBF6F0"/>
+      <polygon points="64,20 34,34 34,54 64,40" fill="#B2E5C0"/>
+      <rect x="14" y="58" width="18" height="12" rx="2" fill="#EBF6F0"/>
+      <rect x="38" y="56" width="20" height="14" rx="2" fill="#D5ECE0"/>
+    </g>
+
+    <g font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif" text-anchor="middle">
+      <text x="240" y="410" font-size="21" font-weight="800" fill="#063B29">CTRXD phá dỡ</text>
+      <text x="240" y="440" font-size="15" font-weight="500" fill="#466358">Thu gom &amp; phân loại</text>
+      <text x="240" y="464" font-size="15" font-weight="500" fill="#466358">từ công trình xây dựng</text>
+    </g>
+  </g>
+
+  <!-- ARROW 1 -->
+  <g stroke="#064D35" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="398" y1="370" x2="442" y2="370"/>
+    <polyline points="429,357 444,370 429,383"/>
+  </g>
+
+  <!-- NODE 2: Tái chế & Quỹ đất tạm -->
+  <g filter="url(#cardShadow)">
+    <rect x="460" y="245" width="280" height="250" rx="20" fill="#064D35"/>
+  </g>
+  <g>
+    <!-- Step badge -->
+    <rect x="484" y="268" width="66" height="26" rx="13" fill="#B2E5C0" fill-opacity="0.22"/>
+    <text x="517" y="286" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="800" fill="#B2E5C0" text-anchor="middle">02</text>
+
+    <!-- Minimal circular recycling arrows icon -->
+    <g transform="translate(566, 298)" stroke="#B2E5C0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M 34 8 A 28 28 0 0 1 59 24"/>
+      <polyline points="59,13 60,25 48,24"/>
+      <path d="M 60 44 A 28 28 0 0 1 20 60"/>
+      <polyline points="29,63 18,60 22,49"/>
+      <path d="M 8 44 A 28 28 0 0 1 22 11"/>
+      <polyline points="12,13 23,10 23,21"/>
+      <circle cx="34" cy="36" r="8" fill="#B2E5C0" fill-opacity="0.25" stroke="#B2E5C0" stroke-width="2"/>
+    </g>
+
+    <g font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif" text-anchor="middle">
+      <text x="600" y="410" font-size="21" font-weight="800" fill="#FFFFFF">Xử lý &amp; tái chế</text>
+      <text x="600" y="440" font-size="15" font-weight="500" fill="#C9ECD4">Bố trí quỹ đất tạm thời</text>
+      <text x="600" y="464" font-size="15" font-weight="500" fill="#C9ECD4">nghiền sàng đạt chuẩn</text>
+    </g>
+  </g>
+
+  <!-- ARROW 2 -->
+  <g stroke="#064D35" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="758" y1="370" x2="802" y2="370"/>
+    <polyline points="789,357 804,370 789,383"/>
+  </g>
+
+  <!-- NODE 3: Vật liệu tái chế -->
+  <g filter="url(#cardShadow)">
+    <rect x="820" y="245" width="280" height="250" rx="20" fill="url(#nodeFill)" stroke="#064D35" stroke-opacity="0.16" stroke-width="1.5"/>
+  </g>
+  <g>
+    <!-- Step badge -->
+    <rect x="844" y="268" width="66" height="26" rx="13" fill="#E3F2EA"/>
+    <text x="877" y="286" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="800" fill="#064D35" text-anchor="middle">03</text>
+
+    <!-- Minimal graded aggregate & infrastructure layers icon -->
+    <g transform="translate(926, 298)" stroke="#064D35" stroke-width="2.5" stroke-linejoin="round" fill="none">
+      <rect x="6" y="46" width="56" height="16" rx="4" fill="#B2E5C0"/>
+      <rect x="12" y="28" width="44" height="14" rx="4" fill="#D5ECE0"/>
+      <rect x="20" y="10" width="28" height="14" rx="4" fill="#EBF6F0"/>
+      <circle cx="18" cy="54" r="2" fill="#064D35" stroke="none"/>
+      <circle cx="34" cy="54" r="2" fill="#064D35" stroke="none"/>
+      <circle cx="50" cy="54" r="2" fill="#064D35" stroke="none"/>
+    </g>
+
+    <g font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif" text-anchor="middle">
+      <text x="960" y="410" font-size="21" font-weight="800" fill="#063B29">Vật liệu tái chế</text>
+      <text x="960" y="440" font-size="15" font-weight="500" fill="#466358">Ứng dụng phù hợp vào</text>
+      <text x="960" y="464" font-size="15" font-weight="500" fill="#466358">dự án đầu tư công</text>
+    </g>
+  </g>
+
+  <!-- Subtle bottom editorial credit inside safe vertical zone (y = 548) -->
+  <g font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+    <line x1="100" y1="525" x2="1100" y2="525" stroke="#064D35" stroke-opacity="0.14" stroke-width="1"/>
+    <text x="100" y="553" font-size="15" font-weight="600" fill="#3B5B4E">
+      Đồ họa minh họa: Hành Tinh Xanh
+    </text>
+    <text x="1100" y="553" font-size="14" font-weight="600" fill="#547366" text-anchor="end">
+      htxgroup.vn
+    </text>
+  </g>
+</svg>

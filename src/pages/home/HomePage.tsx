@@ -706,15 +706,17 @@ export function HomePage() {
                     {article.image ? (
                       <Link
                         to={`/${article.slug}`}
-                        className="block relative h-44 bg-gray-100 overflow-hidden"
+                        className={`block relative h-44 overflow-hidden ${article.imageCaption ? 'bg-[#F4F9F6]' : 'bg-gray-100'}`}
                       >
                         <img
                           src={article.image}
-                          alt={article.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          alt={article.imageAlt || article.title}
+                          className={`w-full h-full ${article.imageCaption ? 'object-contain' : 'object-cover group-hover:scale-105'} transition-transform duration-500`}
                         />
                         <span className="absolute top-2.5 left-2.5 px-2.5 py-1 bg-[#064D35]/95 text-[#B2E5C0] text-[10px] font-bold uppercase rounded-md shadow-xs">
-                          {t('Nguồn:', 'Source:')} {article.sourceName}
+                          {article.imageCaption
+                            ? t('Đồ họa minh họa', 'Editorial Graphic')
+                            : `${t('Nguồn:', 'Source:')} ${article.sourceName}`}
                         </span>
                       </Link>
                     ) : (
@@ -724,7 +726,7 @@ export function HomePage() {
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="px-2.5 py-1 bg-white/15 text-[#B2E5C0] text-[10px] font-bold uppercase rounded-md">
-                            {t('Nguồn:', 'Source:')} {article.sourceName}
+                            {t('Nguồn tin:', 'Source:')} {article.sourceName}
                           </span>
                           <Newspaper className="w-4 h-4 text-[#B2E5C0]/80 shrink-0" />
                         </div>
@@ -739,11 +741,11 @@ export function HomePage() {
                       </Link>
                     )}
                     <div className="p-5 space-y-2">
-                      <div className="flex items-center justify-between text-[11px] text-gray-500">
-                        <span className="font-semibold text-emerald-800 truncate">
-                          {t('Nguồn:', 'Source:')} {article.sourceName}
+                      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-gray-500">
+                        <span className="font-semibold text-emerald-800">
+                          {t('Nguồn tin:', 'Source:')} {article.sourceName}
                         </span>
-                        <span className="shrink-0 ml-2">{article.date}</span>
+                        <span className="shrink-0">{article.date}</span>
                       </div>
                       <h3 className="font-bold text-sm text-gray-900 group-hover:text-[#064D35] transition line-clamp-3 leading-snug">
                         <Link to={`/${article.slug}`}>

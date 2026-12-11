@@ -80,7 +80,7 @@ export function NewsDetailPage() {
 
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-gray-500 pb-4 mb-6 border-b border-gray-100">
             <span>
-              {isPress ? t('Nguồn:', 'Source:') : t('Nguồn / Cơ quan ban hành:', 'Source / Issuing Authority:')}{' '}
+              {isPress ? t('Nguồn tin:', 'Source:') : t('Nguồn / Cơ quan ban hành:', 'Source / Issuing Authority:')}{' '}
               <strong className="text-gray-800">{article.sourceName || companyInfo.name}</strong>
             </span>
             <div className="flex items-center gap-3">
@@ -104,17 +104,23 @@ export function NewsDetailPage() {
             </div>
           </div>
 
-          {/* Only render image when an authentic image is attached */}
+          {/* Only render image when an authentic image or verified editorial graphic is attached */}
           {article.image && (
-            <figure className="mb-8 rounded-2xl overflow-hidden border border-gray-100 shadow-xs bg-gray-50">
+            <figure className="mb-8 rounded-2xl overflow-hidden border border-gray-100 shadow-xs bg-[#F4F9F6]">
               <img
                 src={article.image}
-                alt={article.title}
-                className="w-full h-auto max-h-[460px] object-cover mx-auto"
+                alt={article.imageAlt || article.title}
+                className={
+                  article.imageCaption
+                    ? 'w-full h-auto object-contain mx-auto'
+                    : 'w-full h-auto max-h-[460px] object-cover mx-auto'
+                }
               />
-              {isPress && article.sourceName && (
-                <figcaption className="px-4 py-2 text-[11px] text-gray-500 italic text-right border-t border-gray-100">
-                  {t('Ảnh tư liệu — Nguồn:', 'Press photo — Source:')} {article.sourceName}
+              {(article.imageCaption || (isPress && article.sourceName)) && (
+                <figcaption className="px-4 py-2 text-[11px] text-gray-500 italic text-right border-t border-gray-100 bg-gray-50">
+                  {article.imageCaption
+                    ? article.imageCaption
+                    : `${t('Ảnh tư liệu — Nguồn:', 'Press photo — Source:')} ${article.sourceName}`}
                 </figcaption>
               )}
             </figure>

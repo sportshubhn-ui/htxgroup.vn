@@ -426,8 +426,11 @@ export const newsArticlesEn: NewsArticle[] = [
     slug: 'ha-noi-thong-qua-chinh-sach-thuc-day-su-dung-vat-lieu-tai-che-tu-chat-thai-xay-dung',
     category: 'bao-chi',
     categoryLabel: 'Press',
-    sourceName: 'Construction Newspaper & Hanoi Moi (Báo Xây dựng & Hà Nội Mới)',
+    sourceName: 'Báo Xây dựng, Hà Nội Mới',
     date: '08/12/2026',
+    image: '/images/press/do-hoa-ctrxd-vat-lieu-tai-che-hdnd-ha-noi.svg',
+    imageAlt: 'Editorial graphic illustrating the circular flow from construction solid waste to recycled building materials – Green Planet',
+    imageCaption: 'Editorial illustration: Green Planet (Đồ họa minh họa: Hành Tinh Xanh)',
     title: 'Hanoi Adopts Policy Promoting Recycled Materials from Construction Waste',
     excerpt: 'At its December 8 session, the Hanoi People’s Council voted to adopt a resolution promoting construction solid waste recycling and recycled material use, focusing on temporary land allocation and suitable use in public investment projects.',
     content: `<p>At its December 8 session, the Hanoi People’s Council voted to adopt a resolution promoting construction solid waste recycling and the use of recycled materials. According to reports published by Construction Newspaper (Báo Xây dựng) and Hanoi Moi (Hà Nội Mới), the resolution focuses on two pillars: allocating temporary land for recycling activities and incorporating suitable recycled materials into public investment projects within its scope of application.</p>
