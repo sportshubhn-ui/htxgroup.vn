@@ -240,7 +240,7 @@ export function NewsPage() {
                   className="bg-white rounded-2xl overflow-hidden border border-emerald-900/10 shadow-xs hover:shadow-lg transition flex flex-col justify-between group"
                 >
                   <div>
-                    {article.image && (
+                    {article.image ? (
                       <div className="h-48 overflow-hidden relative bg-gray-100">
                         <Link to={`/${article.slug}`} className="block w-full h-full">
                           <img
@@ -255,7 +255,27 @@ export function NewsPage() {
                             : article.sourceName || article.categoryLabel}
                         </span>
                       </div>
-                    )}
+                    ) : isPress ? (
+                      <Link
+                        to={`/${article.slug}`}
+                        className="flex flex-col justify-between h-48 p-5 bg-gradient-to-br from-[#064D35] via-[#043826] to-[#022016] text-white"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="px-2.5 py-1 bg-white/15 text-[#B2E5C0] text-[10px] font-bold uppercase rounded-md">
+                            {t('Nguồn:', 'Source:')} {article.sourceName}
+                          </span>
+                          <Newspaper className="w-5 h-5 text-[#B2E5C0]/80 shrink-0" />
+                        </div>
+                        <div className="space-y-1">
+                          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#B2E5C0]">
+                            {t('Bản tin biên tập • Chính sách CTRXD', 'Edited Press Brief • C&D Waste Policy')}
+                          </span>
+                          <p className="text-sm font-extrabold leading-snug line-clamp-3 text-white group-hover:text-[#B2E5C0] transition">
+                            {article.title}
+                          </p>
+                        </div>
+                      </Link>
+                    ) : null}
                     <div className="p-5">
                       <div className="flex items-center justify-between gap-2 text-[11px] text-emerald-800 font-semibold mb-2">
                         <span className="truncate">

@@ -11,7 +11,8 @@ import {
   Send,
   Layers,
   Sparkles,
-  ExternalLink
+  ExternalLink,
+  Newspaper
 } from 'lucide-react'
 import { useSiteData } from '@/hooks/useSiteData'
 import { SEO } from '@/components/common/SEO'
@@ -702,19 +703,41 @@ export function HomePage() {
                   className="bg-[#FFFCF6] rounded-2xl overflow-hidden border border-emerald-900/10 shadow-2xs hover:shadow-md transition flex flex-col justify-between group"
                 >
                   <div>
-                    <Link
-                      to={`/${article.slug}`}
-                      className="block relative h-44 bg-gray-100 overflow-hidden"
-                    >
-                      <img
-                        src={article.image}
-                        alt={article.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <span className="absolute top-2.5 left-2.5 px-2.5 py-1 bg-[#064D35]/95 text-[#B2E5C0] text-[10px] font-bold uppercase rounded-md shadow-xs">
-                        {t('Nguồn:', 'Source:')} {article.sourceName}
-                      </span>
-                    </Link>
+                    {article.image ? (
+                      <Link
+                        to={`/${article.slug}`}
+                        className="block relative h-44 bg-gray-100 overflow-hidden"
+                      >
+                        <img
+                          src={article.image}
+                          alt={article.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <span className="absolute top-2.5 left-2.5 px-2.5 py-1 bg-[#064D35]/95 text-[#B2E5C0] text-[10px] font-bold uppercase rounded-md shadow-xs">
+                          {t('Nguồn:', 'Source:')} {article.sourceName}
+                        </span>
+                      </Link>
+                    ) : (
+                      <Link
+                        to={`/${article.slug}`}
+                        className="flex flex-col justify-between h-44 p-4 bg-gradient-to-br from-[#064D35] via-[#043826] to-[#022016] text-white"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="px-2.5 py-1 bg-white/15 text-[#B2E5C0] text-[10px] font-bold uppercase rounded-md">
+                            {t('Nguồn:', 'Source:')} {article.sourceName}
+                          </span>
+                          <Newspaper className="w-4 h-4 text-[#B2E5C0]/80 shrink-0" />
+                        </div>
+                        <div className="space-y-1">
+                          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#B2E5C0]">
+                            {t('Bản tin biên tập • Chính sách CTRXD', 'Edited Press Brief • C&D Waste Policy')}
+                          </span>
+                          <p className="text-xs sm:text-sm font-extrabold leading-snug line-clamp-2 text-white group-hover:text-[#B2E5C0] transition">
+                            {article.title}
+                          </p>
+                        </div>
+                      </Link>
+                    )}
                     <div className="p-5 space-y-2">
                       <div className="flex items-center justify-between text-[11px] text-gray-500">
                         <span className="font-semibold text-emerald-800 truncate">

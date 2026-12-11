@@ -51,19 +51,41 @@ export function PressPage() {
               className="bg-white rounded-2xl overflow-hidden border border-emerald-900/10 shadow-xs hover:shadow-lg transition flex flex-col justify-between group"
             >
               <div>
-                <Link
-                  to={`/${article.slug}`}
-                  className="block h-52 overflow-hidden relative bg-gray-100"
-                >
-                  <img
-                    src={article.image}
-                    alt={article.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                  />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#064D35]/95 text-[#B2E5C0] text-[10px] font-bold uppercase rounded-md shadow-xs">
-                    {t('Nguồn:', 'Source:')} {article.sourceName}
-                  </span>
-                </Link>
+                {article.image ? (
+                  <Link
+                    to={`/${article.slug}`}
+                    className="block h-52 overflow-hidden relative bg-gray-100"
+                  >
+                    <img
+                      src={article.image}
+                      alt={article.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    />
+                    <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#064D35]/95 text-[#B2E5C0] text-[10px] font-bold uppercase rounded-md shadow-xs">
+                      {t('Nguồn:', 'Source:')} {article.sourceName}
+                    </span>
+                  </Link>
+                ) : (
+                  <Link
+                    to={`/${article.slug}`}
+                    className="flex flex-col justify-between h-52 p-5 bg-gradient-to-br from-[#064D35] via-[#043826] to-[#022016] text-white relative overflow-hidden"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2.5 py-1 bg-white/15 text-[#B2E5C0] text-[10px] font-bold uppercase rounded-md">
+                        {t('Nguồn:', 'Source:')} {article.sourceName}
+                      </span>
+                      <Newspaper className="w-5 h-5 text-[#B2E5C0]/80 shrink-0" />
+                    </div>
+                    <div className="space-y-1">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#B2E5C0]">
+                        {t('Bản tin biên tập • Chính sách CTRXD', 'Edited Press Brief • C&D Waste Policy')}
+                      </span>
+                      <p className="text-sm font-extrabold leading-snug line-clamp-3 text-white group-hover:text-[#B2E5C0] transition">
+                        {article.title}
+                      </p>
+                    </div>
+                  </Link>
+                )}
                 <div className="p-5 space-y-2.5">
                   <div className="flex items-center justify-between gap-2 text-[11px] text-gray-500">
                     <span className="font-bold text-emerald-800 truncate">

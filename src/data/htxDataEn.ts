@@ -423,6 +423,19 @@ export const faqListEn = [
 export const newsArticlesEn: NewsArticle[] = [
   // === PRESS COVERAGE (ORIGINAL HEADLINE, AUTHENTIC PHOTO & SOURCE CITATION — READ ON-SITE) ===
   {
+    slug: 'ha-noi-thong-qua-chinh-sach-thuc-day-su-dung-vat-lieu-tai-che-tu-chat-thai-xay-dung',
+    category: 'bao-chi',
+    categoryLabel: 'Press',
+    sourceName: 'Construction Newspaper & Hanoi Moi (Báo Xây dựng & Hà Nội Mới)',
+    date: '08/12/2026',
+    title: 'Hanoi Adopts Policy Promoting Recycled Materials from Construction Waste',
+    excerpt: 'At its December 8 session, the Hanoi People’s Council voted to adopt a resolution promoting construction solid waste recycling and recycled material use, focusing on temporary land allocation and suitable use in public investment projects.',
+    content: `<p>At its December 8 session, the Hanoi People’s Council voted to adopt a resolution promoting construction solid waste recycling and the use of recycled materials. According to reports published by Construction Newspaper (Báo Xây dựng) and Hanoi Moi (Hà Nội Mới), the resolution focuses on two pillars: allocating temporary land for recycling activities and incorporating suitable recycled materials into public investment projects within its scope of application.</p>
+    <p>For contractors and material suppliers, key points to monitor include the technical requirements of each project and the scope of covered projects. Any temporary land-use arrangement must meet the conditions and procedures set by competent authorities; the People’s Council’s passage of the resolution does not constitute approval for any specific site.</p>
+    <p>At the time of publication, the official signed text and appendices have not yet been verified. This news brief will be updated once the official document is available.</p>
+    <p><strong>Sources:</strong> Báo Xây dựng (<a href="https://baoxaydung.vn/ha-noi-thuc-day-san-xuat-va-su-dung-vat-lieu-tai-che-tu-chat-thai-ran-xay-dung-192261208133703418.htm" target="_blank" rel="noopener noreferrer" class="text-[#064D35] underline break-all hover:text-emerald-700">https://baoxaydung.vn/ha-noi-thuc-day-san-xuat-va-su-dung-vat-lieu-tai-che-tu-chat-thai-ran-xay-dung-192261208133703418.htm</a>) and Hà Nội Mới (<a href="https://hanoimoi.vn/ha-noi-thuc-day-su-dung-vat-lieu-tai-che-trong-cac-du-an-dau-tu-cong-1769535.html" target="_blank" rel="noopener noreferrer" class="text-[#064D35] underline break-all hover:text-emerald-700">https://hanoimoi.vn/ha-noi-thuc-day-su-dung-vat-lieu-tai-che-trong-cac-du-an-dau-tu-cong-1769535.html</a>).</p>`
+  },
+  {
     slug: 'congluan-ha-noi-tim-loi-giai-dua-vat-lieu-tai-che-vao-cong-trinh-xay-dung',
     category: 'bao-chi',
     categoryLabel: 'Press',

@@ -449,6 +449,19 @@ export interface NewsArticle {
 export const newsArticles: NewsArticle[] = [
   // === THÔNG TIN BÁO CHÍ (GIỮ NGUYÊN TIÊU ĐỀ, ẢNH THẬT & TRÍCH DẪN NGUỒN, ĐỌC TRỰC TIẾP TRÊN WEBSITE) ===
   {
+    slug: 'ha-noi-thong-qua-chinh-sach-thuc-day-su-dung-vat-lieu-tai-che-tu-chat-thai-xay-dung',
+    category: 'bao-chi',
+    categoryLabel: 'Báo chí',
+    sourceName: 'Báo Xây dựng & Hà Nội Mới',
+    date: '08/12/2026',
+    title: 'Hà Nội thông qua chính sách thúc đẩy sử dụng vật liệu tái chế từ chất thải xây dựng',
+    excerpt: 'Tại kỳ họp ngày 8/12, HĐND thành phố Hà Nội đã biểu quyết thông qua nghị quyết thúc đẩy tái chế chất thải rắn xây dựng và sử dụng vật liệu tái chế, tập trung vào bố trí quỹ đất sử dụng tạm thời và đưa vật liệu tái chế phù hợp vào dự án đầu tư công.',
+    content: `<p>Tại kỳ họp ngày 8/12, HĐND thành phố Hà Nội đã biểu quyết thông qua nghị quyết thúc đẩy tái chế chất thải rắn xây dựng và sử dụng vật liệu tái chế. Theo thông tin do Báo Xây dựng và Hà Nội Mới đăng tải, nghị quyết tập trung vào hai việc: bố trí quỹ đất sử dụng tạm thời cho hoạt động tái chế và đưa vật liệu tái chế phù hợp vào các dự án đầu tư công thuộc phạm vi áp dụng.</p>
+    <p>Đối với các đơn vị thi công và cung ứng vật liệu, điểm cần theo dõi là yêu cầu kỹ thuật của từng công trình và phạm vi dự án áp dụng. Phương án sử dụng đất tạm thời phải đáp ứng điều kiện và thủ tục của cơ quan có thẩm quyền; việc HĐND thông qua nghị quyết không phải là quyết định chấp thuận cho một địa điểm cụ thể.</p>
+    <p>Tại thời điểm biên tập, bản ký chính thức và các phụ lục chưa được xác minh. Bản tin sẽ được cập nhật khi có văn bản chính thức.</p>
+    <p><strong>Nguồn:</strong> Báo Xây dựng (<a href="https://baoxaydung.vn/ha-noi-thuc-day-san-xuat-va-su-dung-vat-lieu-tai-che-tu-chat-thai-ran-xay-dung-192261208133703418.htm" target="_blank" rel="noopener noreferrer" class="text-[#064D35] underline break-all hover:text-emerald-700">https://baoxaydung.vn/ha-noi-thuc-day-san-xuat-va-su-dung-vat-lieu-tai-che-tu-chat-thai-ran-xay-dung-192261208133703418.htm</a>) và Hà Nội Mới (<a href="https://hanoimoi.vn/ha-noi-thuc-day-su-dung-vat-lieu-tai-che-trong-cac-du-an-dau-tu-cong-1769535.html" target="_blank" rel="noopener noreferrer" class="text-[#064D35] underline break-all hover:text-emerald-700">https://hanoimoi.vn/ha-noi-thuc-day-su-dung-vat-lieu-tai-che-trong-cac-du-an-dau-tu-cong-1769535.html</a>).</p>`
+  },
+  {
     slug: 'congluan-ha-noi-tim-loi-giai-dua-vat-lieu-tai-che-vao-cong-trinh-xay-dung',
     category: 'bao-chi',
     categoryLabel: 'Báo chí',
